@@ -20,6 +20,8 @@ function show(){
   if(page){live.textContent=read(x);feedback.textContent=''}
  }
  if(page)verify.onclick=()=>{if(check(x)){mark();feedback.textContent='✓ '+why}else feedback.textContent='আবার দেখো। '+hint}
+ document.querySelector('.primary').hidden=page>0
+ document.querySelector('aside small').hidden=page>0
  preset(page?start:'L')
  prev.disabled=!page;next.disabled=page===lessons.length-1
  updateProgress()
