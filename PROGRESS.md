@@ -10,3 +10,4 @@ Module 7 complete (39/72). 38 challenges passed. Next derivatives.
 Module 8 complete (46/72). 45 challenges passed. Next L/T training.
 Module 9 and project 3 complete (52/72). Learn cells and 51 challenges passed. Next A-Z.
 Module 10 (60/72). Four numerical gradient checks passed on synthetic examples. Next tuning.
+Module 11 (66/72). Three validation trials completed. Next export and browser app.
