@@ -7,7 +7,7 @@ with sync_playwright() as pw:
  errors=[]
  p.on("pageerror",lambda e:errors.append(str(e)))
  url=Path("index.html").resolve().as_uri()
- for width in [360,1200]:
+ for width in [320,360,390,1200]:
   p.set_viewport_size(dict(width=width,height=800))
   p.goto(url+"#story-1")
   for j in range(18):
@@ -15,7 +15,9 @@ with sync_playwright() as pw:
    assert p.evaluate("document.body.scrollWidth<=innerWidth"),j
    if j==10:
     p.get_by_text("শুরু থেকে",exact=True).click()
-    for _ in range(2): p.get_by_text("এক ধাপ শেখাও").click()
+    p.get_by_text("এক ধাপ শেখাও").click()
+    assert p.evaluate("w")==[.5,0]
+    p.get_by_text("এক ধাপ শেখাও").click()
     assert p.evaluate("w")==[.5,-.5]
    if j==17:
     for l in "EA":p.get_by_role("button",name=l,exact=True).click()
