@@ -3,7 +3,7 @@ from pathlib import Path
 import os
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH"))
- p=b.new_page()
+ p=b.new_page(has_touch=True)
  errors=[]
  p.on("pageerror",lambda e:errors.append(str(e)))
  url=Path("index.html").resolve().as_uri()
@@ -19,10 +19,18 @@ with sync_playwright() as pw:
     assert p.evaluate("w")==[.5,0]
     p.get_by_text("এক ধাপ শেখাও").click()
     assert p.evaluate("w")==[.5,-.5]
+   if j==14:
+    p.get_by_role("slider").press("ArrowLeft")
+    assert "৭.২৯" in p.locator("output").inner_text()
+    assert "১৬.২" in p.locator("output").inner_text()
    if j==17:
     for l in "EA":p.get_by_role("button",name=l,exact=True).click()
     assert "T E A" in p.locator("output").inner_text()
-   p.locator("#forward").click()
+   if width<400:
+    p.locator("#forward").tap()
+   else:
+    p.locator("#forward").press("Enter")
+   p.wait_for_function("i=="+str((j+1)%18)+" && document.activeElement.id==='title'")
  p.goto(url+"#32")
  p.wait_for_url("**/practice.html#32")
  assert p.evaluate("page")==31
