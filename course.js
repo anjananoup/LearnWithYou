@@ -82,5 +82,10 @@ function tinyNetwork(){
   ].join('\n')
   box.querySelector('meter').value=p
  }
+ if(page>=57){
+ const explain=document.createElement('p')
+ explain.textContent='ওজন ১ বসাও। L পায় প্রায় ০.৭৩ ভাগ। লক্ষ্য ১। তাই L স্কোরের ঢাল ০.৭৩ − ১ = −০.২৭। সক্রিয় ReLU-এর ঢাল ১, প্রথম ঘরের মানও ১। গুণ করলে প্রথম ওজনের ঢাল −০.২৭। হার ০.১ হলে নতুন ওজন প্রায় ১.০২৭। এবার ওজন ১.১ করে দেখো, লস কমল? দ্বিতীয় ঘর খালি বলে তার ওজনের ঢাল ০।'
+ box.append(explain)
+ }
  lesson.append(box);slider.oninput()
 }
