@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>বুঝিনাই · বাংলায় AI শেখা</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:0 5%;background:#faf8ef;color:#183831;font:18px/1.75 "Nirmala UI",sans-serif}header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{padding:20px 0;border-bottom:2px solid}header b{font-size:27px}a{color:inherit;text-underline-offset:5px}nav,small{font-size:16px}h1{font-size:clamp(34px,5vw,56px);line-height:1.35;margin:12px 0}main{padding:42px 0}h2,p{margin:8px 0 16px}small{color:#865126;font-weight:bold}section{margin:36px 0;scroll-margin:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}.lab{background:#143e36;color:white;border-radius:20px;padding:26px}.lab strong{color:#e8fa8b}input{width:100%;accent-color:#e8fa8b;cursor:pointer}svg{display:block;width:100%;max-height:180px}summary,button{cursor:pointer;font:inherit;font-weight:bold}button{border:0;background:#e8fa8b;color:#143e36;border-radius:10px;padding:8px 16px}details,footer,#new{border-top:1px solid #adc0b2;padding:18px 0}details p{margin:12px 0 0}code{font-size:17px}footer{font-size:15px}@media(max-width:720px){.grid{grid-template-columns:auto}main{padding:26px 0}}
+</style>
+<header><b>বুঝিনাই<span style="color:#b35428">?</span></b><nav><a href="#lab">পরীক্ষা</a><a href="#new">নতুন ডেটা</a><a href="#quiz">অনুশীলন</a></nav></header>
+<main><small>বাংলায় AI শেখা　/　পাঠ ০১　/　ক্যালকুলাস</small>
+<h1>ভুল কমাতে কোন দিকে যাব?</h1>
+<p>একটা ফাইল পাঠাতে কত সময় লাগবে, সেটাই আন্দাজ করবে আমাদের প্রথম মডেল।</p>
+<section class="grid" id="lab"><article><h2>কোন সংখ্যাটা বদলাব?</h2>
+<p>ধরো, ২ এমবি পাঠাতে ৬ সেকেন্ড লেগেছে। মডেল ধরে নিচ্ছে, প্রতি এমবিতে লাগে <b>w</b> সেকেন্ড। তাই তার অনুমান <b>২ × w</b> সেকেন্ড।</p>
+<p>এখানে ২ আর ৬ স্থির। স্লাইডারে শুধু <b>w</b> বদলাও। ভুল মাপতে অনুমান আর আসল সময়ের পার্থক্য বর্গ করি। এই মাপটাকে বলি <b>লস</b>।</p>
+<p><b>লস = (২w − ৬)²</b></p>
+<p>এখনকার মান থেকে w সামান্য বাড়ালে লস কী হারে বদলাবে? সেই হারই <b>w-এর সাপেক্ষে লসের ডেরিভেটিভ</b>। গ্রাফে এটাই বিন্দুটির ঢাল।</p>
+<details><summary>ঢালের হিসাবটা দেখি</summary><p>ভুলকে e বললে e = ২w − ৬। w-এর সাপেক্ষে e বদলায় ২ হারে। e-এর সাপেক্ষে e² বদলায় ২e হারে। চেইন রুলে হার দুটো গুণ করি। তাই ঢাল = ৪(২w − ৬)।</p></details></article>
+<div class="lab"><label for="w">প্রতি এমবিতে <strong id="val">১</strong> সেকেন্ড</label>
+<input id="w" type="range" min="0" max="6" step=".1" value="1">
+<svg viewBox="0 0 300 155" aria-hidden="true"><path d="M30 15V125H275" fill="none" stroke="#90b2a8"/><path d="M30 25Q150 225 270 25" fill="none" stroke="#e8fa8b" stroke-width="3"/><g fill="white" font-size="13"><text x="0" y="14">লস</text><text x="26" y="147">০</text><text x="146" y="147">৩</text><text x="266" y="147">৬</text><text x="285" y="128">w</text></g><circle id="dot" cx="70" cy="80.56" r="7" fill="#ff9970" stroke="white" stroke-width="2"/></svg>
+<div aria-live="polite"><div class="row"><span>অনুমান <strong id="pred"></strong> সেকেন্ড</span><span>লস <strong id="loss"></strong></span></div><p id="hint"></p></div>
+<button id="reset">শুরুতে ফিরি</button><noscript>স্লাইডার চালাতে JavaScript চালু করো।</noscript></div></section>
+<section id="new"><h2>নতুন ফাইলের সময় তো জানি না!</h2><p>প্রথম উদাহরণে w = ৩ হলে লস শূন্য। এবার ৫ এমবির ফাইল এলে শেখা মান দিয়েই বলি, ৫ × ৩ = ১৫ সেকেন্ড। এই অনুমান করতে ডেরিভেটিভ লাগে না। আসল সময় মাপলে তবেই এই উদাহরণের লস বের করতে পারব।</p><p>নেটওয়ার্কের গতি বদলাতে পারে। তাই একটা ফাইলে ঠিক মিললেও আরও ফাইল দিয়ে মডেলটা যাচাই করতে হবে।</p></section>
+<section id="quiz"><h2>নিজে ভেবে দেখো</h2>
+<details><summary>w = ৪ হলে কোন দিকে সরাবে?</summary><p>অনুমান ৮ সেকেন্ড। ঢাল +৮, তাই w একটু কমালে লস কমবে। ৩.৯ দিয়ে যাচাই করো।</p></details>
+<details><summary>w = ২ আর ৪ হলে লস একই। ঢালও কি একই?</summary><p>দুই ক্ষেত্রেই লস ৪। কিন্তু ঢাল যথাক্রমে −৮ আর +৮। তাই একই পরিমাণ ভুল হলেও সংশোধনের দিক উল্টো।</p></details></section></main>
+<footer>বুঝিনাই?　·　বাংলায় AI শেখার খাতা</footer>
+<script>
+const el=id=>document.getElementById(id), bn=n=>n.toLocaleString('bn-BD',{maximumFractionDigits:2});
+function update(){
+ const w=Number(el('w').value), e=2*w-6, L=e*e;
+ for(const [id,n] of [['val',w],['pred',2*w],['loss',L]]) el(id).textContent=bn(n);
+ el('dot').setAttribute('cx',30+40*w);
+ el('dot').setAttribute('cy',125-100*L/36);
+ el('hint').textContent='ঢাল '+bn(4*e)+'। '+(e<0?'লস কমাতে w একটু বাড়াও।':e>0?'লস কমাতে w একটু কমাও।':'এই উদাহরণে অনুমান মিলে গেছে।');
+}
+el('w').oninput=update;
+el('reset').onclick=()=>{el('w').value=1;update()};
+update();
+</script></html>
