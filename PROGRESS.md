@@ -6,3 +6,4 @@ Module 3 and project 1 complete (15/72). Chrome solved all 15 at 360px without o
 Module 4 complete (21/72). Start notebook cells ran locally. Next Python matching.
 Module 5 and project 2 complete (28/72). Match cells ran locally. Next visual linear algebra.
 Module 6 complete (34/72). Matrix cells and 33 challenges passed. Next data splits.
+Module 7 complete (39/72). 38 challenges passed. Next derivatives.
