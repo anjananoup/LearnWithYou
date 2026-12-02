@@ -7,3 +7,4 @@ Module 4 complete (21/72). Start notebook cells ran locally. Next Python matchin
 Module 5 and project 2 complete (28/72). Match cells ran locally. Next visual linear algebra.
 Module 6 complete (34/72). Matrix cells and 33 challenges passed. Next data splits.
 Module 7 complete (39/72). 38 challenges passed. Next derivatives.
+Module 8 complete (46/72). 45 challenges passed. Next L/T training.
