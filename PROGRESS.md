@@ -4,3 +4,4 @@ Module 1 complete (4/72). Navigation and progress backup added. 3 challenges and
 Module 2 complete (10/72). 9 challenge tests passed. Chrome lesson 2 click and 360px width verified. Next algorithms.
 Module 3 and project 1 complete (15/72). Chrome solved all 15 at 360px without overflow. Next Colab.
 Module 4 complete (21/72). Start notebook cells ran locally. Next Python matching.
+Module 5 and project 2 complete (28/72). Match cells ran locally. Next visual linear algebra.
