@@ -4,7 +4,7 @@ const url=file=>require('url').pathToFileURL(process.cwd()+'/'+file).href
 const b=await chromium.launch({channel:'chrome',args:['--disable-gpu']})
 try{
 const p=await b.newPage({viewport:{width:360,height:800}})
-await p.goto(url('index.html'))
+await p.goto(url('practice.html'))
 const cases=[null,[8],[2],[2,7,10,11,12,13,14,17,22]]
 cases.push(...[[0,5,1,2,3],[0,1,2,3,5,6,7,8,10,11,12,13],[0,1,2],[0,1,2],[1],[0,1,2,3,4]])
 cases.push(...[[0,5,10,15,20,21,22,23,24,4],[0],[6],[5,10,15,20,21,22,23,24],[1,2,3]])

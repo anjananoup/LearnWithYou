@@ -1,40 +1,244 @@
-<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learn with YOU · ছবি থেকে সংখ্যা</title>
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn with YOU · এক কাপ চা থেকে AI</title>
 <style>
-body{margin:auto;max-width:900px;padding:5vw;background:#f7f5ed;color:#173d39;font:19px/1.6 system-ui}header{border-bottom:1px solid #abc2b8;padding-bottom:14px}strong{font-size:26px}main{display:grid;grid-template-columns:1fr 350px;gap:5%;margin-top:5%}h1{line-height:1.3;font-size:clamp(28px,4vw,44px)}small{color:#90510b}aside{background:white;padding:20px;border-radius:24px;text-align:center;box-shadow:0 8px 28px #173d3914}button,summary{cursor:pointer;font:inherit;color:inherit}button{border:1px solid #799991;background:white;border-radius:10px;padding:6px 14px;margin:3px}button:focus-visible{outline:3px solid #c45500;outline-offset:1px}#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:16px auto;max-width:300px}#grid button{aspect-ratio:1;margin:0;padding:0;background:#eff5f2}#grid button[aria-pressed=true],.primary{background:#08695e;color:white}details{margin:16px 0}output{display:block} @media(max-width:700px){main{display:block}aside{margin-top:20px}}
-select,input{max-width:100%;font:inherit}nav,footer{margin-top:24px}select{padding:6px;border-radius:8px}button:disabled{opacity:.5}#grid button{min-width:0}section{min-width:0}pre{overflow:auto;background:white;padding:12px;font-size:15px}#live{font-weight:bold;color:#07564f}</style>
-<header><strong>Learn with YOU</strong></header>
-<nav aria-label="পাঠ"><select id="menu" aria-label="পাঠ বাছাই"></select> <span id="statusLine"></span></nav><main><section id="lesson"><small>প্রথম পাঠ · গুনে দেখো</small><h1>শুধু ঘর গুনে কি অক্ষর চেনা যায়?</h1>
-<p>L-এর রাঙানো ঘরগুলো গোনো। এবার আন্দাজ করো, T-তে ঘর বেশি হবে, কম হবে, নাকি সমান? T চেপে মিলিয়ে দেখো।</p>
-<details><summary>বুঝিনি</summary>L-এর বাঁ পাশে ৫টি ঘর। নিচের সারিতে আরও ৪টি। কোণার ঘরটা আগেই গুনেছ। T-তে ওপরের সারি দিয়ে শুরু করো।</details>
-<p>এবার নিচের সারির একটি রাঙানো ঘর মুছে অন্য একটি খালি ঘর রাঙাও। কী বদলাল?</p>
-<button onclick="answer(false)">ঘরের সংখ্যা</button><button onclick="answer(true)">ঘরের অবস্থান</button>
-<output id="feedback"></output></section>
-<aside><label id="amountLabel" hidden>একবারে ঘর ভরো <input type="range" id="amount" min="0" max="25"><br></label><button onclick="preset('L')">L</button><button onclick="preset('T')">T</button><button onclick="preset('')">মুছো</button>
-<div id="grid"></div><output id="count"></output><button class="primary" onclick="guess()">মডেলের অনুমান দেখো</button><output id="result"></output><small>মডেলটি শুধু এই দুই নমুনা দেখে শিখেছে।</small></aside></main><footer><p><a href="app.html">নিজের A–Z মডেল খোলো →</a></p><button id="prev">← আগের পাঠ</button><button id="next">পরের পাঠ →</button><details><summary>অগ্রগতির কপি</summary><button id="saveCopy">নামাও</button><label>কপি থেকে যোগ করো <input id="restore" type="file" accept=".json"></label><output id="msg"></output></details></footer><p><a href="slope.html">আরও দেখো · ওজন বদলালে ভুল কতটা বদলায়?</a></p>
-<script src="weights.js"></script><script src="score.js"></script>
-<script>
-let x=[]
-const bn=n=>n.toLocaleString('bn-BD')
-for(let i=0;i<25;i++){
- const b=document.createElement('button')
- b.setAttribute('aria-label','সারি '+bn(1+Math.floor(i/5))+' কলাম '+bn(1+i%5))
- b.onclick=()=>{x[i]=1-x[i];render()}
- grid.append(b)
+*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:0 5%;color:#203a38;background:#faf8f1;font:19px/1.8 "Noto Sans Bengali",system-ui,sans-serif}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid #c8d1c8}header b{font:700 21px Georgia}header b span,small{color:#a14421}select,button,input{font:inherit;color:inherit;max-width:100%}button,select{background:#fffdf8;border:1px solid #829894;border-radius:12px;padding:6px 14px;cursor:pointer;font-size:17px}button:hover{background:#e0efe8}a{color:#126357}nav{margin:26px 0 18px;font-size:16px}progress{accent-color:#146455;width:130px;height:8px}main{display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:start}article,aside{min-width:0}h1{font:700 clamp(30px,4vw,46px)/1.35 "Noto Serif Bengali",serif;margin:8px 0 18px}p{margin:0 0 16px}aside{background:#e3ede6;border-radius:24px;padding:24px;text-align:center}aside p{font-size:17px}output{display:block;margin-top:14px;overflow-wrap:anywhere;white-space:pre-line}button{margin:4px}#forward,.on{background:#12584d;color:white}footer{border-top:1px solid #ccd5cc;margin:26px 0;padding-top:16px}summary{cursor:pointer;color:#145d51}details{margin:16px 0}#paper{background:#fff8db;box-shadow:2px 6px 0 #c6cfbc;transform:rotate(-3deg);padding:10px;margin:22px auto 30px;width:85%;font:italic bold clamp(48px,7vw,78px)/1.6 Georgia;color:#563620}#board{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;max-width:230px;margin:12px auto}#board>*{background:white;border:0;border-radius:4px;aspect-ratio:1;margin:0;padding:0;display:grid;place-items:center}#board .ink{background:#15584e;color:white}#board .accent{outline:2px solid #bc591d;outline-offset:-2px}input[type=range]{display:block;width:90%;margin:18px auto;accent-color:#ac4a22}pre{overflow:auto;text-align:left;background:white;padding:12px;font-size:15px}small{font-weight:600}#bridge{margin-top:24px;border-left:3px solid #bb552d;padding-left:16px}button:focus-visible,select:focus-visible{outline:3px solid #bd5224}#extras{font-size:16px;margin-bottom:40px}svg{width:100%;max-height:190px} [hidden]{display:none!important}@media(max-width:760px){main{display:block}aside{margin-top:22px;padding:16px}body{font-size:18px}nav{margin:16px 0}header{gap:6px}}
+</style>
+<header><b>Learn with <span>YOU</span></b><select id="chapters" aria-label="গল্পের অধ্যায়"></select></header>
+<nav><span>এক কাপ চা থেকে AI</span><span id="position"></span><progress id="track" aria-label="গল্পে অবস্থান"></progress></nav>
+<main><article><small id="part"></small><h1 id="title" tabindex="-1"></h1><div id="prose"></div></article><aside aria-label="হাতে করে দেখো" id="stage"></aside></main>
+<p id="bridge"></p><footer><button id="back">← আগের পাতা</button><button id="forward">গল্প এগিয়ে নাও →</button></footer>
+<details id="extras"><summary>আরও চর্চা করতে চাই</summary><a id="practice">এই বিষয়ে অনুশীলন</a> · <a href="practice.html">সব ৭২টি অনুশীলন</a> · <a href="app.html">অক্ষর আঁকার অ্যাপ</a></details>
+<script src="demo.js"></script><script>
+const pages=[
+['দোকানের বোর্ড','শেষ অক্ষরটা কী ছিল?',1,
+'বৃষ্টির সকালে তুমি আর মীরা চায়ের দোকানে দাঁড়িয়ে। দোকানি কাগজে ইংরেজিতে কী বিক্রি করেন লিখেছেন। বৃষ্টির ফোঁটায় শেষ অক্ষরটা মুছে গেছে।',
+'মীরা পড়ল “টি”, অর্থাৎ চা। তুমি বললে, “শেষ অক্ষরটা তো দেখাই যাচ্ছে না!” মীরা হেসে কাপটা দেখাল।',
+'তোমাদের ইচ্ছে, ফোন দিয়ে বোর্ডের ছবি তুলে লেখাটা পড়াবে। শুরুটা ছোট করি। ফোন কি প্রথম অক্ষরটুকু চিনতে পারবে?',
+'কাপ আর দোকান তোমাকে একটা সূত্র দিয়েছিল। এবার শুধু কালির দাগটুকু দেখি।'],
+['চোখ ও মস্তিষ্ক','কালির দাগ থেকে কীভাবে T পড়লে?',1,
+'সাদা কাগজ থেকে অনেক আলো ফিরে আসে। কালো কালি আলো বেশি শোষণ করে। তাই কোথাও উজ্জ্বল, কোথাও অন্ধকার। চোখের লেন্স সেই আলোর ছবি ফেলে চোখের পেছনের পর্দা, রেটিনায়।',
+'সেখানকার কোষ আলোকে স্নায়ুর সংকেতে বদলায়। মস্তিষ্কের বিভিন্ন অংশ একসঙ্গে কাজ করে। কোথায় উজ্জ্বলতা বদলেছে, রেখাটা কোন দিকে, আর আগে দেখা কোন অক্ষরের সঙ্গে মিলছে—এসব তথ্য কাজে লাগে।',
+'তুমি অনেক রকম হাতের T দেখেছ। তাই একটু বাঁকা T-ও চিনতে পারো। এখানে রেখা ধরে দেখাটা বোঝার সহজ উপায়। আমাদের মডেল মস্তিষ্কের হুবহু নকল নয়।',
+'ফোনের ক্যামেরাতেও আলো ঢোকে। কিন্তু সে আলোর ছবি রেখে দেয় কীভাবে?'],
+['ছবি তৈরি','আলোর পরিমাণ লিখে রাখি',3,
+'মীরা প্রথম অক্ষরটার ছবি তুলল। ক্যামেরার লেন্স আলো ফেলে সেন্সরে। সেখানে ছোট ছোট অংশে কত আলো এসেছে তা মাপা হয়। সেই মাপ থেকে ফোন ছবির রং আর উজ্জ্বলতার সংখ্যা তৈরি করে।',
+'ছবির একেকটি ছোট ঘরকে বলে পিক্সেল। আসল ছবিতে অনেক ঘর আর অনেক রকম রং। আমরা শুধু ৫ সারি আর ৫ কলাম রাখব। ওপর থেকে নিচে সারি, বাঁ থেকে ডানে কলাম।',
+'আমাদের নিয়মে কালি থাকলে ১, খালি হলে ০। এই ১ কালির উপস্থিতি বোঝায়। বাস্তবে ধূসরও থাকে।',
+'ছবিটা এখন সংখ্যা দিয়ে লেখা যায়। সব সংখ্যা যোগ করলেই কি অক্ষর চেনা যাবে?'],
+['গোনার ভুল','নয়টি ঘর, দুটো অক্ষর',5,
+'মীরা একটা নিয়ম লিখল। “৯টি ঘর রাঙানো থাকলে T বলবে।” T-এর মাথায় ৫টি। নিচে আরও ৪টি। মোট ৫ + ৪ = ৯। সমান চিহ্ন বলে দুই পাশে একই পরিমাণ।',
+'দোকানি এবার L লিখলেন। বাঁ পাশে ৫টি, নিচে আরও ৪টি। কোণার ঘরটি দুবার গুনিনি। আবার ৯!',
+'যোগ আমাদের মোটটা দিয়েছে। কিন্তু যোগ করতে গিয়ে কোথায় কালি ছিল, সেই খবর হারিয়েছি।',
+'সবটা একসঙ্গে না গুনে ওপর আর নিচ আলাদা রাখলে কী হবে?'],
+['প্রথম নিয়ম','ওপর বেশি, নাকি নিচে?',12,
+'T-এর ওপরের সারিতে ৫টি, নিচের সারিতে ১টি। ওপর থেকে নিচের সংখ্যা বাদ দিই। ৫ − ১ = ৪। L-এর জন্য ১ − ৫ = −৪। ঋণাত্মক চিহ্ন মানে নিচে বেশি।',
+'নিয়মটা হলো, ফল শূন্যের বেশি হলে T, কম হলে L, সমান হলে “জানি না”। এমন সাজানো ধাপকে বলে অ্যালগরিদম।',
+'মীরা T-এর মাঝের দণ্ড মুছে দিল। শুধু মাথা থাকলেও নিয়মটা T বলে! কারণ মাঝের তিন সারি সে দেখেইনি।',
+'এই দুর্বল নিয়মটা আগে কোডে লিখি। তারপর সব ঘর দেখার ব্যবস্থা করব।'],
+['প্রথম কোড','মীরার নিয়মটা ফোনকে বলি',16,
+'Python-এ top নামটা ওপরের সংখ্যা ধরে রাখে। bottom রাখে নিচেরটা। কোডে = মানে ডান পাশের ফল বাঁ পাশের নামে রাখো। print সেই মান দেখায়।',
+'ওপর থেকে নিচে লাইন পড়ো। প্রথমে দুটি সংখ্যা রাখি। তারপর বিয়োগ করি। L বসালে শেষ লাইনে কী দেখাবে?',
+'নিজে চালাতে Google Colab-এ নতুন নোটবুক খোলো। কোডের বাক্সে চারটি লাইন লিখে ▶ চাপো। ইংরেজি অঙ্ক ব্যবহার করো। এখানে বোতাম চাপলে একই হিসাবের নমুনা দেখবে।',
+'দুটি সংখ্যা রাখা গেল। এবার ২৫টি ঘর কীভাবে রাখব?'],
+['ম্যাট্রিক্স','ছবিটা ভাঁজ খুলে রাখি',29,
+'৫টি সারির প্রতিটিতে ৫টি ঘর। মানে ৫ + ৫ + ৫ + ৫ + ৫, ছোট করে ৫ × ৫ = ২৫। সারি আর কলামে সাজানো সংখ্যার এমন ছকই ম্যাট্রিক্স।',
+'মীরা প্রথম সারি লিখল, তারপর তার ডান পাশে দ্বিতীয় সারি। এভাবে সব সারি জুড়লে ২৫টি মানের একটি ভেক্টর পাই। একটি মানকে বলে স্কেলার।',
+'প্রতি পাঁচটি পর নতুন সারি শুরু করলে ছবিটা ফিরে আসে। কারণ এবার প্রতিটি ঘরের জায়গা মনে রেখেছি।',
+'এখন সব ঘরের ঠিকানা আছে। সব ঘরের কথা কি সমান গুরুত্ব দিয়ে শুনব?'],
+['ওজন','কোন ঘর কাকে ভোট দেবে?',32,
+'ওপরের বাঁ ঘরটি L আর T দুটোতেই রাঙানো। কিন্তু ওপরের দ্বিতীয় ঘর শুধু T-তে। বাঁ পাশের দ্বিতীয় ঘর শুধু L-এ। আপাতত এই দুটো দেখি।',
+'বাছা দুটির প্রথম ঘর রাঙানো হলে T-এর পক্ষে ২ পয়েন্ট। দ্বিতীয়টি রাঙানো হলে বিপক্ষে ২। এই +২ আর −২ হলো ওজন। খালি ঘরের মান ০, তাই গুণ করলে তার ভোটও ০।',
+'প্রতিটি মানকে তার ওজন দিয়ে গুণ করে যোগ করাই ডট প্রোডাক্ট। ২৫টি ঘরেও একই কাজ। এই হিসাব আর ছক নিয়ে কাজ করা লিনিয়ার অ্যালজেব্রার অংশ।',
+'কিন্তু ২ পয়েন্ট কেন? মীরা চায় উদাহরণ দেখে যন্ত্র নিজেই ওজন বাছুক।'],
+['ভুলের মাপ','কতটা ভুল হলো?',42,
+'দোকানি ছবির পেছনে সঠিক নাম লিখে দিলেন। এই নামকে বলি লেবেল। হিসাবের সুবিধায় T-এর লক্ষ্য +১, L-এর −১ ধরলাম। নতুন করে দুই ওজনই ০ রাখি।',
+'T দেখালে স্কোর ০। স্কোর থেকে লক্ষ্য বাদ দিলে ০ − ১ = −১। L দেখালে পার্থক্য +১। যোগ করলে শূন্য! অথচ দুটোতেই ভুল।',
+'তাই প্রতিটি পার্থক্যকে নিজে দিয়ে গুণ করি। একে বলে বর্গ। (−১) × (−১) = ১। দুই দিকের ভুলই এখন ধরা পড়ে। এই ভুলের মাপের নাম লস।',
+'লস কমাতে কোন ওজন কোন দিকে নাড়ব?'],
+['ঢাল','একটুখানি বদলে দেখি',45,
+'T ছবিটা স্থির রাখো। বাছা দুই ঘরের মান ১ আর ০। তাই প্রথম ওজন যত, স্কোরও তত। দ্বিতীয় ওজন বদলালে কিছুই হবে না।',
+'প্রথম ওজন ০ হলে লস ১। ওজন আধা, অর্থাৎ ০.৫ করলে পার্থক্য −০.৫। বর্গ করলে ০.২৫, অর্থাৎ চার ভাগের এক ভাগ। ওজন বাড়িয়ে ভুল কমল।',
+'গ্রাফে ডানে গেলে ওজন বাড়ে, ওপরে গেলে ভুল বাড়ে। এক জায়গায় ওজন খুব সামান্য বাড়ালে লস কত দ্রুত বদলায়, সেই ঢালই ডেরিভেটিভ। অন্য ওজন স্থির রেখেছি বলে এটি আংশিক ডেরিভেটিভ।',
+'ওজন ১ পেরিয়ে দেখো। এবার ভুল কমাতে কোন দিকে ফিরবে?'],
+['শেখা','যন্ত্র নিজেই ওজন বদলাক',51,
+'বর্গের এই হিসাবে সক্রিয় ঘরের ঢাল = ২ × (স্কোর − লক্ষ্য)। T-তে শুরুতে ঢাল −২। নিচের দিকে যেতে ঢালের উল্টো দিকে চলি।',
+'ঢালের কতটুকু নেব? চার ভাগের এক ভাগ বা ০.২৫ ধরি। এটিই শেখার হার। প্রথম ওজন হবে ০ − ০.২৫ × (−২) = ০.৫। খালি ঘরের ঢাল ০।',
+'L-এ দ্বিতীয় ঘর রাঙানো। এবার তার ওজন কমবে। উদাহরণ দেখাও, ভুল মাপো, ওজন বদলাও, আবার দেখাও। এই পুনরাবৃত্তিই প্রশিক্ষণ।',
+'দোকানি এবার নাম লুকিয়ে নতুন ছবি দিলেন। সঠিক নাম ছাড়া ঢাল পাব কোথায়?'],
+['নতুন ছবি','এইবার উত্তরটা জানা নেই',52,
+'অনুমান করার সময় ঢাল লাগেই না। মীরা শেখা ওজন রেখে দিয়েছে। নতুন ছবির দুই ঘরের মান বসিয়ে আগের মতো গুণ আর যোগ করল।',
+'ধনাত্মক স্কোরে T, ঋণাত্মকে L। শূন্য হলে সিদ্ধান্ত নেই। আগের পাতায় শেখানো ওজন এখানেও আছে। সরাসরি এলে দুটো নমুনা একবার করে শেখানো আছে।',
+'এবার বাছা দুই ঘর ছাড়া সব মুছে দেখো। স্কোর বদলায়? মডেল যা দেখতে পায় না, তার ওপর নির্ভর করতেও পারে না।',
+'বোর্ডে E আর A-ও আছে। শুধু দুটো ঘর আর একটি স্কোর দিয়ে আর চলবে না।'],
+['নেটওয়ার্ক','একই ছবিকে অনেক প্রশ্ন',54,
+'এবার সব ২৫টি ঘর দেখি। এক সেট ওজন হয়তো ওপরের দাগে বেশি স্কোর দেয়। আরেক সেট হয়তো বাঁ পাশের দাগে। প্রতিটি যোগফলে একটা শুরুর মানও যোগ করতে পারি। এর নাম বায়াস।',
+'ঋণাত্মক ফলকে ০ করি, বাকিটা রাখি। এই নিয়মটির নাম ReLU। ফলে ছবি বদলালে কোন সংকেত পরের ধাপে যাবে, সেটাও বদলাতে পারে।',
+'আমাদের বড় মডেলে প্রথম ধাপে এমন ৩২টি ফল। পরের ধাপে সেগুলোকেই ওজন দিয়ে যোগ করে A থেকে Z-এর ২৬টি স্কোর। ওজনগুলো পাশাপাশি কলামে রাখলে ম্যাট্রিক্স গুণে অনেক স্কোর একসঙ্গে পাওয়া যায়।',
+'সবচেয়ে বড় স্কোরের নাম পড়ব। শেখানোর সময় সঠিক নামটা কতটা পিছিয়ে আছে তাও জানতে চাই।'],
+['সম্ভাবনা','ভুল দুটো কি সমান?',56,
+'ধরো সঠিক নাম T। একবার T পেল ১০০ ভাগে ৪০ ভাগ, আরেকবার মাত্র ১ ভাগ। দ্বিতীয়বার মডেলটি সঠিক নামকে অনেক কম গুরুত্ব দিয়েছে।',
+'স্কোর ঋণাত্মকও হয়। তাই আগে exp দিয়ে ধনাত্মক মান করি। এটি ঘাতের হিসাব। যেমন ২-এর তৃতীয় ঘাত ২ × ২ × ২। exp-এর ভিত্তি প্রায় ২.৭১৮। এবার প্রতিটি মানকে মোট দিয়ে ভাগ করি। এই নিয়ম softmax।',
+'log ঘাতের হিসাব উল্টায়। সঠিক নামের ভাগ যত ছোট, তার −log তত বড়। এটিই এবার লস। মডেলের দেওয়া ভাগ বাস্তবে ঠিক হওয়ার নিশ্চয়তা দেয় না।',
+'শেষ ধাপে ভুল মাপলাম। প্রথম ধাপের ওজন কতটা দায়ী?'],
+['পেছনে ফেরা','ভুলের খবর প্রথম ঘরে ফেরে',58,
+'একটি পথ ধরো। প্রথম ধাপে ইনপুট ১ আর ওজন ২, তাই ফল ২। দ্বিতীয় ধাপ সেটিকে ৩ গুণ করে। শেষ স্কোর ৬।',
+'প্রথম ওজন ০.১ বাড়ালে প্রথম ফলও ০.১ বাড়ে। শেষ স্কোর বাড়ে ০.৩। অর্থাৎ প্রথম ওজনের ছোট পরিবর্তন তিনগুণ হয়ে পৌঁছায়। পরপর ধাপের ঢাল গুণ করার নাম চেইন রুল।',
+'শেষ স্কোর থেকে লসের ঢালও এই গুণে আসে। একাধিক পথ থাকলে তাদের অবদান যোগ করি। শেষ থেকে শুরুতে এই হিসাব করাই ব্যাকপ্রপাগেশন। তারপর আগের মতো ওজন বদলাই।',
+'দোকানির লেখা শিখলেই কি অন্য কারও বোর্ড পড়তে পারবে?'],
+['পরীক্ষা','দোকানি বদলালে কী হয়?',64,
+'মীরা আলাদা মানুষের লেখা তিন খামে রাখল। শেখার খাম দিয়ে ওজন বদলায়। বাছাইয়ের খাম দিয়ে শেখার হার বেছে নেয়। শেষ খাম বন্ধ রাখে।',
+'১০টি ছবিতে ৮টি ঠিক হলে ৮ ÷ ১০ = ০.৮, অর্থাৎ ৮০%। কিন্তু ৮টি যদি T হয়, সব সময় T বলেও একই ফল! তাই কোন অক্ষর কার সঙ্গে গুলিয়েছে তাও গুনব।',
+'একই ছবি, একই শুরু রেখে তিনটি হার চেষ্টা করো। বাছাইয়ের ছবিগুলোর লস যোগ করে ছবির সংখ্যা দিয়ে ভাগ করলে গড় লস পাই। সবচেয়ে কম গড় লসের মডেলটি রাখব। একে বলে টিউনিং।',
+'বাছাই শেষ হলে শেষ খাম একবার খোলো। সেই ফল দেখে বারবার বদলালে খামটি আর অচেনা থাকে না।'],
+['নিজের মডেল','খাতাটা এবার তোমার',67,
+'প্রথমে ছোট খাতায় L আর T শেখাও। আগে আন্দাজ করো কোন ঘরের ওজন বাড়বে। চালিয়ে ওজনের ছক দেখে মেলাও। শুরুতে Python অপরিচিত লাগলে প্রথম কোডের খাতা থেকে শুরু করো।',
+'তারপর বড় খাতায় ছবি প্রস্তুত করো। ফাঁকা কিনারা ছেঁটে অক্ষর মাঝখানে বসাও। শেখানোর সময় আর অ্যাপে একই ক্রমে ঘর পড়বে। নইলে প্রথম ঘরের ওজন ভুল জায়গায় লাগবে।',
+'বড় খাতার তৈরি নমুনাগুলো একই ছাঁচের বদলানো ছবি। নিজের হাতে লেখা দিয়ে শেখানোর নির্দেশ অ্যাপে আছে। নতুন মানুষের লেখায় পরীক্ষা না করে বাস্তবের ফল বলা যায় না।',
+'শেষবার দোকানের বোর্ডে ফিরি। তিনটি অক্ষর মিলিয়ে কী পড়বে?'],
+['বোর্ডে ফেরা','অক্ষর থেকে শব্দ',72,
+'দোকানি বোর্ডটা আবার লিখেছেন। এবার তুমি তিনটি অক্ষর আলাদা করে বাঁ থেকে ডানে পড়তে পারো। প্রতিটি ছবিতে একই মডেল চালিয়ে নামগুলো জুড়লে একটা শব্দ পাও।',
+'প্রথম দিন শেষ দাগটা ছিল না। তুমি দোকান আর কাপ দেখে আন্দাজ করেছিলে। আমাদের অক্ষর চেনার মডেল শুধু এক টুকরো ছবি দেখে। মুছে যাওয়া অক্ষরটি তার জানার উপায় নেই।',
+'পুরো ছবির লেখা পড়ার কাজকে বলে OCR। সেখানে লাইন খোঁজা, অক্ষর বা শব্দ আলাদা করা, পড়ার ক্রম আর প্রসঙ্গ বোঝার মতো আরও সমস্যা আছে। এই গল্পে আমরা একটি করে অক্ষর চেনানো শিখেছি।',
+'এবার অ্যাপে নিজের T, E আর A আঁকো। কোনটা ভুল হলো? একটা ঘর বদলে দেখো অনুমান পাল্টায় কি না।']
+]
+const el=id=>document.getElementById(id), bn=n=>n.toLocaleString('bn-BD',{maximumFractionDigits:3})
+const shapes={T:'1111100100001000010000100',L:'1000010000100001000011111',A:'0111010001111111000110001',E:'1111110000111101000011111'}
+let i,w=[0,0],steps=0
+const panel=el('stage'),menu=el('chapters')
+function put(tag,value='',parent=panel){
+ const node=document.createElement(tag);node.textContent=value;parent.append(node);return node
 }
-function preset(letter){x=sample(letter);render()}
+function btn(label,fn){const b=put('button',label);b.onclick=fn;return b}
+function link(label,path){const a=put('a',label,put('p'));a.href=path}
+function notebook(label,name){link(label,'https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/'+name+'.ipynb')}
+function choices(labels,fn){
+ const buttons=labels.map((v,j)=>btn(v,()=>{
+ buttons.forEach((b,k)=>{b.classList.toggle('on',k===j);b.setAttribute('aria-pressed',k===j)})
+ fn(j,v)
+ }));buttons[0].click()
+}
+function slide(label,min,max,value,step,fn){
+ const a=put('input','',put('label',label))
+ Object.assign(a,{type:'range',min,max,step,value})
+ const o=put('output');a.oninput=()=>o.textContent=fn(+a.value);a.oninput()
+}
+function scene(){
+ panel.replaceChildren()
+ if(i<2){
+ const card=put('div');card.id='paper'
+ const o=put('output')
+ choices(i?['একটি রেখা','আরেকটি রেখা','বাঁকা লেখা']:['ভেজা বোর্ড','শুকনো বোর্ড'],j=>{
+ card.textContent=(i?['—','T','T']:['TE_','TEA'])[j]
+ card.style.fontStyle=j===2?'italic':'normal'
+ o.textContent=(i?['শুধু এই রেখা দিয়ে কোন অক্ষর বোঝা যায়?','মাঝখান থেকে নিচে একটি রেখা। এখন চিনতে পারছ?','রেখা হেলেছে। তবু তুমি একই নাম পড়লে।']:['শুকনো বোর্ড দেখার আগে আন্দাজ করো।','TEA মানে চা। একই TE দিয়ে TEN-ও শুরু হয়।'])[j]
+ });return
+ }
+ if(i===5){
+ const code=put('pre'),o=put('output')
+ choices(['T','L'],j=>{code.textContent='top = '+(j?1:5)+'\nbottom = '+(j?5:1)+'\ngap = top - bottom\nprint(gap)';o.textContent='ফল '+bn(j?-4:4)})
+ notebook('প্রথম কোডের খাতা ↗','Start');return
+ }
+ if(i===9){
+ panel.innerHTML='<svg viewBox="0 0 250 145" role="img" aria-label="ওজন ১ হলে লস সবচেয়ে কম"><path d="M25 10V115H235" fill="none" stroke="black"/><path d="M25 15 Q125 215 225 15" fill="none" stroke="#176553" stroke-width="3"/><text x="3" y="24">১</text><text x="21" y="138">০</text><text x="120" y="138">১</text><text x="220" y="138">২</text><circle id="point" r="6" fill="#ad4022"/></svg>'
+ slide('প্রথম ওজন বদলাও',0,2,0,.05,v=>{
+ const loss=(v-1)**2;el('point').setAttribute('cx',25+100*v);el('point').setAttribute('cy',115-100*loss)
+ return 'ওজন '+bn(v)+' · লস '+bn(loss)+'\nঢাল '+bn(2*(v-1))+' · '+(v<1?'ডানে গেলে কমবে':v>1?'বাঁয়ে গেলে কমবে':'লক্ষ্যে পৌঁছেছ')
+ });return
+ }
+ if(i===12){put('p','একটি রাঙানো ঘর। বায়াস −১। দ্বিতীয় স্তরের ওজন ২।')
+ slide('প্রথম ওজন',-2,4,0,1,v=>'১ × '+bn(v)+' − ১ = '+bn(v-1)+'\nReLU রাখে '+bn(Math.max(0,v-1))+'\nশেষ স্কোর '+bn(2*Math.max(0,v-1)));return}
+ if(i===13){put('p','দুই নামের উদাহরণ। L-এর স্কোর ০, তাই exp(০) = ১।')
+ const bar=put('meter');bar.setAttribute('aria-label','T-এর ভাগ')
+ slide('T-এর স্কোর',-5,5,0,.1,v=>{
+ const e=Math.exp(v),p=e/(e+1);bar.value=p
+ return 'স্কোর '+bn(v)+' → exp প্রায় '+bn(e)+'\nT পায় '+bn(e)+' ÷ '+bn(1+e)+' ≈ '+bn(p*100)+'%\nসঠিক নাম T হলে লস '+bn(-Math.log(p))
+ });return}
+ if(i===14){slide('প্রথম ওজন',1,3,2,.1,v=>'১ × '+bn(v)+' × ৩ = '+bn(v*3)+'\n৬ থেকে বদল '+bn(v*3-6));return}
+ if(i===15){
+ put('p','উদাহরণ · বাছাইয়ের দুই ছবির লস। কোন হার রাখবে?')
+ const o=put('output')
+ choices(['০.০৫','০.২','০.৫'],j=>o.textContent=['(১ + ৩) ÷ ২ = ২','(১ + ১) ÷ ২ = ১','(০ + ৩) ÷ ২ = ১.৫'][j])
+ const d=put('details');put('summary','মীরার সিদ্ধান্ত',d);put('p','০.২ রাখি। এর গড় লস ১। তোমার খাতায় অন্য হার জিততে পারে।',d);return}
+ if(i===16){
+ notebook('১ · Python শুরু','Start');notebook('২ · দুই অক্ষর শেখাও','Learn');notebook('৩ · A থেকে Z শেখাও','Network')
+ put('p','নিজের কপি রাখো। ওপর থেকে একটি করে সেল চালাও। শেষে model.json নামিয়ে অ্যাপে খোলো।')
+ link('মডেল খোলার অ্যাপ','app.html');return}
+ const editable=[4,7,11].includes(i),pair=[7,8,10,11].includes(i)
+ put('p',i===2?'কালির বদলে সংখ্যা বসিয়ে দেখো।':i===10?'দশ ধাপ চেষ্টা করো। প্রতি চাপে একটি ছবি। পালা করে T আর L।':editable?'ঘরে চাপ দিয়ে কালি মুছো বা বসাও।':i===17?'প্রতি অক্ষরে চাপ দিয়ে মডেলের অনুমান দেখো।':'নমুনা বদলে দেখো।')
+ const board=put('div');board.id='board'
+ const cells=Array.from({length:25},(_,k)=>{
+ const b=put(editable?'button':'span','',board)
+ if(editable){b.setAttribute('aria-label','সারি '+bn(1+Math.floor(k/5))+' কলাম '+bn(1+k%5));b.onclick=()=>{x[k]^=1;paint()}}
+ return b})
+ const o=put('output')
+ let x,name,digits=false,info='',word=['_','_','_']
+ function pick(l){name=l;x=Array.from(shapes[l],Number);paint()}
+ function paint(){
+ cells.forEach((b,k)=>{
+ b.classList.toggle('ink',!!x[k]);b.classList.toggle('accent',pair&&(k===1||k===5))
+ b.textContent=digits||i===6||pair?bn(x[k]):''
+ if(editable)b.setAttribute('aria-pressed',!!x[k])
+ })
+ const sum=a=>a.reduce((s,n)=>s+n,0),u=sum(x.slice(0,5)),d=sum(x.slice(-5))
+ const guess=n=>n>0?'T':n<0?'L':'জানি না'
+ const [a,b]=i===7?[2,-2]:i===8?[0,0]:steps?w:[.5,-.5]
+ const score=x[1]*a+x[5]*b
+ if(i===2)o.textContent=digits?'প্রথম সারির পাঁচটি ১ মিলে ওপরের দাগ।':'প্রতি ঘরে কালির উপস্থিতি দেখছি।'
+ if(i===3)o.textContent=name+' · মোট '+bn(sum(x))+'টি'
+ if(i===4)o.textContent=bn(u)+' − '+bn(d)+' = '+bn(u-d)+' → '+guess(u-d)
+ if(i===6)o.textContent=Array.from({length:5},(_,k)=>x.slice(5*k,5*k+5).map(bn).join('')).join(' · ')+'\nপ্রতি দলে এক সারি।'
+ if(pair)o.textContent='কমলা সীমানার দুই ঘর · আগে ওপরেরটি\n'+bn(x[1])+' × ('+bn(a)+') + '+bn(x[5])+' × ('+bn(b)+') = '+bn(score)+' → '+guess(score)
+ if(i===8)o.textContent+='\nলক্ষ্য '+(name==='T'?'১':'−১')+' · লস ১'
+ if(i===10)o.textContent=info+'\nওজন দুটি '+w.map(bn).join(' , ')+' · ধাপ '+bn(steps)
+ if(i===17){
+ const [W,b,V,c]=demoModel.params
+ const layer=(x,m,b)=>b.map((v,j)=>x.reduce((s,t,k)=>s+t*m[k][j],v))
+ const z=layer(layer(x,W,b).map(v=>Math.max(v,0)),V,c)
+ word['TEA'.indexOf(name)]=demoModel.letters[z.indexOf(Math.max(...z))]
+ o.textContent='নমুনা মডেল পড়েছে '+word.join(' ')
+ }
+ }
+ if(i===2)choices(['কালি','সংখ্যা'],j=>{digits=!!j;pick('T')})
+ else if(i===10){
+ pick(!steps||steps%2?'T':'L')
+ const train=btn('এক ধাপ শেখাও',()=>{
+ const j=steps%2,target=j?-1:1,old=w[j],slope=2*(old-target)
+ w[j]-=.25*slope;steps++
+ info=(j?'L':'T')+' · আগের স্কোর '+bn(old)+' · লক্ষ্য '+bn(target)+'\nঢাল '+bn(slope)+' → নতুন স্কোর '+bn(w[j])+'\nলস '+bn((old-target)**2)+' → '+bn((w[j]-target)**2)
+ pick(j?'L':'T');train.disabled=steps>=10
+ });train.disabled=steps>=10
+ btn('শুরু থেকে',()=>{steps=0;w=[0,0];scene()});notebook('এই হিসাব Python-এ চালাও ↗','Story')
+ }else{
+ for(const l of i===17?'TEA':'TL')btn(l,()=>pick(l))
+ pick('T')
+ if(i===4)btn('শুধু মাথা',()=>{x.fill(0,5);x.fill(1,0,5);paint()})
+ if(i===11)btn('শুধু দুই ঘর রাখো',()=>{x=x.map((v,k)=>k===1||k===5?v:0);paint()})
+ if(i===17)link('নিজে আঁকো →','app.html')
+ }
+}
+pages.forEach(([name],j)=>menu.add(new Option(bn(j+1)+' · '+name,j)))
+function go(j){location.hash='story-'+(j+1)}
+let saved=0
+try{saved=Number(localStorage.getItem('story-page'))}catch{}
 function render(){
- x.forEach((v,i)=>grid.children[i].setAttribute('aria-pressed',Boolean(v)))
- count.textContent='রাঙানো ঘর '+bn(x.reduce((a,b)=>a+b))
- result.textContent='';if(window.refresh)refresh()
+ if(/^#\d+$/.test(location.hash)){location.replace('practice.html'+location.hash);return}
+ const j=location.hash?Number(location.hash.slice(7))-1:saved
+ i=Number.isInteger(j)&&pages[j]?j:0
+ const [name,title,p,...body]=pages[i]
+ menu.value=i;el('title').textContent=title;el('position').textContent=bn(i+1)+' / '+bn(pages.length)
+ el('part').textContent=(i<4?'দেখা':i<8?'হিসাব':i<12?'শেখা':'পড়া')+'　/　'+name
+ el('track').max=pages.length;el('track').value=i+1
+ el('bridge').textContent=body.pop();el('prose').replaceChildren()
+ body.forEach(t=>put('p',t,el('prose')))
+ el('practice').href='practice.html#'+p
+ el('back').hidden=!i;el('forward').textContent=i===17?'শুরুতে ফিরি':'গল্প এগিয়ে নাও →'
+ el('extras').open=false
+ scene()
+ try{localStorage.setItem('story-page',i)}catch{}
 }
-function guess(){
- const s=score(x)
- result.textContent=!x.includes(1)?'আগে কিছু আঁকো।':Math.abs(s)<1e-8?'দুটির মধ্যে বেছে নিতে পারছি না।':'আমার অনুমান '+(s>0?'T':'L')
-}
-function answer(ok){
- feedback.textContent=ok?'ঠিক! দুটো অক্ষরেই ৯টি ঘর। কোথায় রং আছে, সেটাও জানতে হয়।':'একটি কমিয়ে একটি বাড়ালে মোট কত থাকে? আবার চেষ্টা করো।'
- if(ok)mark();if(ok)try{localStorage.setItem('bujhinai-1','done')}catch{}
-}
-preset('L')
-try{if(localStorage.getItem('bujhinai-1')) feedback.textContent='✓ এই পাঠের উত্তর দিয়েছ।'}catch{}
-</script><script src="lessons.js"></script><script src="course.js"></script></html>
+menu.onchange=()=>go(+menu.value)
+el('back').onclick=()=>go(i-1)
+el('forward').onclick=()=>go((i+1)%pages.length)
+window.onhashchange=()=>{render();el('title').focus({preventScroll:true});scrollTo(0,0)}
+render()
+</script></html>

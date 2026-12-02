@@ -1,0 +1,40 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learn with YOU · ছবি থেকে সংখ্যা</title>
+<style>
+body{margin:auto;max-width:900px;padding:5vw;background:#f7f5ed;color:#173d39;font:19px/1.6 system-ui}header{border-bottom:1px solid #abc2b8;padding-bottom:14px}strong{font-size:26px}main{display:grid;grid-template-columns:1fr 350px;gap:5%;margin-top:5%}h1{line-height:1.3;font-size:clamp(28px,4vw,44px)}small{color:#90510b}aside{background:white;padding:20px;border-radius:24px;text-align:center;box-shadow:0 8px 28px #173d3914}button,summary{cursor:pointer;font:inherit;color:inherit}button{border:1px solid #799991;background:white;border-radius:10px;padding:6px 14px;margin:3px}button:focus-visible{outline:3px solid #c45500;outline-offset:1px}#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:16px auto;max-width:300px}#grid button{aspect-ratio:1;margin:0;padding:0;background:#eff5f2}#grid button[aria-pressed=true],.primary{background:#08695e;color:white}details{margin:16px 0}output{display:block} @media(max-width:700px){main{display:block}aside{margin-top:20px}}
+select,input{max-width:100%;font:inherit}nav,footer{margin-top:24px}select{padding:6px;border-radius:8px}button:disabled{opacity:.5}#grid button{min-width:0}section{min-width:0}pre{overflow:auto;background:white;padding:12px;font-size:15px}#live{font-weight:bold;color:#07564f}</style>
+<a href="index.html">← গল্পে ফেরো</a><header><strong>Learn with YOU</strong></header>
+<nav aria-label="পাঠ"><select id="menu" aria-label="পাঠ বাছাই"></select> <span id="statusLine"></span></nav><main><section id="lesson"><small>প্রথম পাঠ · গুনে দেখো</small><h1>শুধু ঘর গুনে কি অক্ষর চেনা যায়?</h1>
+<p>L-এর রাঙানো ঘরগুলো গোনো। এবার আন্দাজ করো, T-তে ঘর বেশি হবে, কম হবে, নাকি সমান? T চেপে মিলিয়ে দেখো।</p>
+<details><summary>বুঝিনি</summary>L-এর বাঁ পাশে ৫টি ঘর। নিচের সারিতে আরও ৪টি। কোণার ঘরটা আগেই গুনেছ। T-তে ওপরের সারি দিয়ে শুরু করো।</details>
+<p>এবার নিচের সারির একটি রাঙানো ঘর মুছে অন্য একটি খালি ঘর রাঙাও। কী বদলাল?</p>
+<button onclick="answer(false)">ঘরের সংখ্যা</button><button onclick="answer(true)">ঘরের অবস্থান</button>
+<output id="feedback"></output></section>
+<aside><label id="amountLabel" hidden>একবারে ঘর ভরো <input type="range" id="amount" min="0" max="25"><br></label><button onclick="preset('L')">L</button><button onclick="preset('T')">T</button><button onclick="preset('')">মুছো</button>
+<div id="grid"></div><output id="count"></output><button class="primary" onclick="guess()">মডেলের অনুমান দেখো</button><output id="result"></output><small>মডেলটি শুধু এই দুই নমুনা দেখে শিখেছে।</small></aside></main><footer><p><a href="app.html">নিজের A–Z মডেল খোলো →</a></p><button id="prev">← আগের পাঠ</button><button id="next">পরের পাঠ →</button><details><summary>অগ্রগতির কপি</summary><button id="saveCopy">নামাও</button><label>কপি থেকে যোগ করো <input id="restore" type="file" accept=".json"></label><output id="msg"></output></details></footer><p><a href="slope.html">আরও দেখো · ওজন বদলালে ভুল কতটা বদলায়?</a></p>
+<script src="weights.js"></script><script src="score.js"></script>
+<script>
+let x=[]
+const bn=n=>n.toLocaleString('bn-BD')
+for(let i=0;i<25;i++){
+ const b=document.createElement('button')
+ b.setAttribute('aria-label','সারি '+bn(1+Math.floor(i/5))+' কলাম '+bn(1+i%5))
+ b.onclick=()=>{x[i]=1-x[i];render()}
+ grid.append(b)
+}
+function preset(letter){x=sample(letter);render()}
+function render(){
+ x.forEach((v,i)=>grid.children[i].setAttribute('aria-pressed',Boolean(v)))
+ count.textContent='রাঙানো ঘর '+bn(x.reduce((a,b)=>a+b))
+ result.textContent='';if(window.refresh)refresh()
+}
+function guess(){
+ const s=score(x)
+ result.textContent=!x.includes(1)?'আগে কিছু আঁকো।':Math.abs(s)<1e-8?'দুটির মধ্যে বেছে নিতে পারছি না।':'আমার অনুমান '+(s>0?'T':'L')
+}
+function answer(ok){
+ feedback.textContent=ok?'ঠিক! দুটো অক্ষরেই ৯টি ঘর। কোথায় রং আছে, সেটাও জানতে হয়।':'একটি কমিয়ে একটি বাড়ালে মোট কত থাকে? আবার চেষ্টা করো।'
+ if(ok)mark();if(ok)try{localStorage.setItem('bujhinai-1','done')}catch{}
+}
+preset('L')
+try{if(localStorage.getItem('bujhinai-1')) feedback.textContent='✓ এই পাঠের উত্তর দিয়েছ।'}catch{}
+</script><script src="lessons.js"></script><script src="course.js"></script></html>
