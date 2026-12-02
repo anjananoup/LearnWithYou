@@ -22,6 +22,13 @@ function show(){
  if(!Number.isInteger(page)||!lessons[page])page=0
  const [title,body,start,read,check,hint,why]=lessons[page]
  lesson.innerHTML=page?'<small>পাঠ '+bn(page+1)+'</small><h1>'+title+'</h1>'+body+'<output id="live"></output><details><summary>বুঝিনি</summary>'+hint+'</details><button id="verify">মিলিয়ে দেখো</button><output id="feedback"></output>':first
+ if(page>=54&&page<=59)tinyNetwork()
+ if(page>=52){
+ const link=document.createElement('a')
+ link.href='app.html';link.target='_blank';link.rel='noopener'
+ link.textContent='অক্ষর আঁকার অ্যাপ ↗'
+ lesson.append(document.createElement('p'),link)
+ }
  const numeric=(page>=15&&page<=33&&page!==31&&page!==32)||page>=39
  amountLabel.hidden=!numeric
  amount.oninput=()=>{x=x.map((_,i)=>Number(i<Number(amount.value)));render()}
@@ -58,3 +65,22 @@ restore.onchange=async()=>{
 }
 window.onhashchange=show
 show()
+// Optional two-input example, independent of the exercise answer.
+function tinyNetwork(){
+ const box=document.createElement('details')
+ box.innerHTML='<summary>দুই ঘর দিয়ে নেটওয়ার্ক দেখো</summary><p>এখানে প্রথম ঘর রাঙানো, দ্বিতীয়টি খালি। লক্ষ্য L। প্রথম ওজন বাড়ালে L-এর ভাগ কী হবে?</p><label>প্রথম ওজন <input type="range" min="-3" max="3" step="0.1" value="1"></label><output></output><meter min="0" max="1" aria-label="L-এর ভাগ"></meter>'
+ const slider=box.querySelector('input')
+ slider.oninput=()=>{
+  const w=Number(slider.value),h=Math.max(0,w),p=1/(1+Math.exp(-h))
+  box.querySelector('output').innerText=[
+   '১ × ('+bn(w)+') + ০ × ২ = '+bn(w),
+   'ReLU রাখে '+bn(h),
+   'স্কোর · L '+bn(h)+' · T ০',
+   'L-এর ভাগ '+bn(100*p)+'%',
+   'লস '+bn(-Math.log(p)),
+   w===0?'এই বাঁকে আমরা ঢাল ০ ধরি।':'প্রথম ওজনের ঢাল '+bn(w>0?p-1:0)
+  ].join('\n')
+  box.querySelector('meter').value=p
+ }
+ lesson.append(box);slider.oninput()
+}
