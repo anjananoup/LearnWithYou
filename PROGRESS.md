@@ -1,2 +1,3 @@
 # Learn with YOU
-First interactive lesson and NumPy L/T prototype implemented. Run python train.py then node test.cjs. 50 single-cell perturbations passed. Browser UI and hosted Colab unverified. Next: course navigation and lessons 2–4. Preserve slope.html.
+Run python train.py, node test.cjs and node lesson-test.cjs. Browser, hosted Colab and human trials pending. Preserve slope.html.
+Module 1 complete (4/72). Navigation and progress backup added. 3 challenges and 50 score checks passed. Next module 2.

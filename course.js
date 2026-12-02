@@ -1,0 +1,47 @@
+const first=lesson.innerHTML,done=new Set()
+let page=0
+try{for(const i of JSON.parse(localStorage.getItem('learn-you')||'[]'))done.add(i)
+if(localStorage.getItem('bujhinai-1'))done.add(0)}catch{}
+function updateProgress(){
+ menu.replaceChildren()
+ lessons.forEach(([title],i)=>menu.add(new Option((done.has(i)?'✓ ':'')+bn(i+1)+' · '+title,i)))
+ menu.value=page
+ statusLine.textContent=bn(done.size)+' / ৭২ শেষ'
+ try{localStorage.setItem('learn-you',JSON.stringify([...done]))}catch{msg.textContent='এই ব্রাউজারে রাখা যাচ্ছে না। কপি নামাও।'}
+}
+function mark(){done.add(page);updateProgress()}
+function show(){
+ page=Number(location.hash.slice(1))-1
+ if(!Number.isInteger(page)||!lessons[page])page=0
+ const [title,body,start,read,check,hint,why]=lessons[page]
+ lesson.innerHTML=page?'<small>পাঠ '+bn(page+1)+'</small><h1>'+title+'</h1>'+body+'<output id="live"></output><details><summary>বুঝিনি</summary>'+hint+'</details><button id="verify">মিলিয়ে দেখো</button><output id="feedback"></output>':first
+ window.refresh=()=>{
+  Array.from(grid.children).forEach((b,i)=>b.textContent=page>=2?bn(x[i]):'')
+  if(page){live.textContent=read(x);feedback.textContent=''}
+ }
+ if(page)verify.onclick=()=>{if(check(x)){mark();feedback.textContent='✓ '+why}else feedback.textContent='আবার দেখো। '+hint}
+ preset(page?start:'L')
+ prev.disabled=!page;next.disabled=page===lessons.length-1
+ updateProgress()
+ document.title=title+' · Learn with YOU'
+ window.scrollTo(0,0)
+}
+menu.onchange=()=>location.hash=Number(menu.value)+1
+prev.onclick=()=>location.hash=page
+next.onclick=()=>location.hash=page+2
+saveCopy.onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({learnYOU:[...done]})],{type:'application/json'}))
+ a.download='learn-you.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+restore.onchange=async()=>{
+ try{
+ const file=restore.files[0];if(!file)return
+ if(file.size>4096)throw Error()
+ const ids=JSON.parse(await file.text()).learnYOU
+ if(!Array.isArray(ids)||!ids.every(i=>Number.isInteger(i)&&i>=0&&i<72))throw Error()
+ ids.forEach(i=>done.add(i));msg.textContent='যোগ হয়েছে।';updateProgress()
+ }catch{msg.textContent='এই কপি পড়া যায়নি।'}restore.value=''
+}
+window.onhashchange=show
+show()
