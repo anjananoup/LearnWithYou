@@ -4,9 +4,16 @@ try{for(const i of JSON.parse(localStorage.getItem('learn-you')||'[]'))done.add(
 if(localStorage.getItem('bujhinai-1'))done.add(0)}catch{}
 function updateProgress(){
  menu.replaceChildren()
- lessons.forEach(([title],i)=>menu.add(new Option((done.has(i)?'✓ ':'')+bn(i+1)+' · '+title,i)))
+ let group
+ const starts=[0,4,10,15,21,28,34,39,46,52,60,66]
+ const names=['ছবি','পাটিগণিত','নিয়ম','Colab','Python','ম্যাট্রিক্স','ডেটা','ঢাল','L ও T','নেটওয়ার্ক','টিউনিং','অ্যাপ']
+ lessons.forEach(([title],i)=>{
+ const j=starts.indexOf(i)
+ if(j>=0){group=document.createElement('optgroup');group.label=bn(j+1)+' · '+names[j];menu.append(group)}
+ group.append(new Option((done.has(i)?'✓ ':'')+bn(i+1)+' · '+title,i))
+ })
  menu.value=page
- statusLine.textContent=bn(done.size)+' / ৭২ শেষ'
+ statusLine.textContent=bn(done.size)+' / ৭২ উত্তর মিলেছে'
  try{localStorage.setItem('learn-you',JSON.stringify([...done]))}catch{msg.textContent='এই ব্রাউজারে রাখা যাচ্ছে না। কপি নামাও।'}
 }
 function mark(){done.add(page);updateProgress()}
@@ -15,7 +22,11 @@ function show(){
  if(!Number.isInteger(page)||!lessons[page])page=0
  const [title,body,start,read,check,hint,why]=lessons[page]
  lesson.innerHTML=page?'<small>পাঠ '+bn(page+1)+'</small><h1>'+title+'</h1>'+body+'<output id="live"></output><details><summary>বুঝিনি</summary>'+hint+'</details><button id="verify">মিলিয়ে দেখো</button><output id="feedback"></output>':first
+ const numeric=(page>=15&&page<=33&&page!==31&&page!==32)||page>=39
+ amountLabel.hidden=!numeric
+ amount.oninput=()=>{x=x.map((_,i)=>Number(i<Number(amount.value)));render()}
  window.refresh=()=>{
+  amount.value=sum(x)
   Array.from(grid.children).forEach((b,i)=>b.textContent=page>=2?bn(x[i]):'')
   if(page){live.textContent=read(x);feedback.textContent=''}
  }
