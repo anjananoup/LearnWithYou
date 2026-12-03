@@ -161,6 +161,14 @@ function scene(){
  choices(['০.০৫','০.২','০.৫'],j=>o.textContent=['(১ + ৩) ÷ ২ = ২','(১ + ১) ÷ ২ = ১','(০ + ৩) ÷ ২ = ১.৫'][j])
  const d=put('details');put('summary','রবার্টের সিদ্ধান্ত',d);put('p','০.২ রাখি। এর গড় লস ১। তোমার খাতায় অন্য হার জিততে পারে।',d);return}
  if(i===16){
+ put('p','নীলা ছোট একটি L এঁকে ডান দিকে সরাল। একই লেখা হলেও কালি এখন অন্য ঘরে। আগে আন্দাজ করো, মাঝখানে বসালে কোন ঘরগুলো মিলবে?')
+ const diagram=put('pre'),result=put('output')
+ choices(['বাঁয়ে আঁকা','ডানে আঁকা'],side=>{
+  const start=side?3:0
+  const row=(r,c)=>Array.from({length:5},(_,k)=>((k===c&&r>=1&&r<=3)||(r===3&&k===c+1))?'১':'০').join(' ')
+  diagram.textContent='আঁকা ছবিটি      মাঝখানে বসালে\n'+Array.from({length:5},(_,r)=>row(r,start)+'     '+row(r,1)).join('\n')
+  result.textContent='চারটি কালির ঘরই রইল। দুই ছবিতে ফাঁকা কিনারা বাদ দিয়ে একই মাপে বসালে ডান পাশের ছক মেলে। কালি ১, ফাঁকা ০। শেখার খাতা আর অ্যাপ দুটোতেই এই নিয়ম।'
+ })
  notebook('১ · Python শুরু','Start');notebook('২ · দুই অক্ষর শেখাও','Learn');notebook('৩ · A থেকে Z শেখাও','Network')
  put('p','নিজের কপি রাখো। ওপর থেকে একটি করে সেল চালাও। শেষে model.json নামিয়ে অ্যাপে খোলো।')
  link('মডেল খোলার অ্যাপ','app.html');return}
