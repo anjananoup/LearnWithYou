@@ -13,6 +13,13 @@ with sync_playwright() as pw:
   for j in range(18):
    p.wait_for_function("i=="+str(j))
    assert p.evaluate("document.body.scrollWidth<=innerWidth"),j
+   if j==3:
+    cell=p.get_by_role("button",name="সারি ১ কলাম ১",exact=True)
+    for action,count,state in [("remove","৮","false"),("restore","৯","true")]:
+     if width<400: cell.tap()
+     else: cell.press("Space")
+     assert cell.get_attribute("aria-pressed")==state,action
+     assert count+"টি" in p.locator("output").inner_text(),action
    if j==10:
     p.get_by_text("শুরু থেকে",exact=True).click()
     p.get_by_text("এক ধাপ শেখাও").click()
