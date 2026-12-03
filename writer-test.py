@@ -16,6 +16,16 @@ with tempfile.TemporaryDirectory() as tmp:
         for code in codes:
             if "final_loss,accuracy" not in code: exec(code,env)
         assert len(env["paths"])==3 and Path("model.json").exists()
-        print("Three simulated writer files passed")
+        records=json.loads(Path("writer0.json").read_text())
+        label,pixels=records[0]
+        records.append(["B" if label=="A" else "A", pixels])
+        Path("writer0.json").write_text(json.dumps(records))
+        try:
+            exec(codes[0],{})
+        except ValueError as error:
+            assert "Same drawing labeled both" in str(error)
+        else:
+            raise AssertionError("Conflicting writer labels were accepted")
+        print("Three simulated writers passed; conflicting labels rejected")
     finally:
         os.chdir(root)
