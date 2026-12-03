@@ -24,8 +24,8 @@ with sync_playwright() as pw:
     assert "৭.২৯" in p.locator("output").inner_text()
     assert "১৬.২" in p.locator("output").inner_text()
    if j==17:
-    for l in "EA":p.get_by_role("button",name=l,exact=True).click()
-    assert "T E A" in p.locator("output").inner_text()
+    for l in "AB":p.get_by_role("button",name=l,exact=True).click()
+    assert "L A B" in p.locator("output").inner_text()
    if width<400:
     p.locator("#forward").tap()
    else:
@@ -35,4 +35,4 @@ with sync_playwright() as pw:
  p.wait_for_url("**/practice.html#32")
  assert p.evaluate("page")==31
  assert not errors,errors
- print("18 chapters, training, TEA, legacy navigation passed")
+ print("18 chapters, training, LAB, legacy navigation passed")
