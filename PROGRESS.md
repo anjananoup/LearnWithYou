@@ -25,3 +25,5 @@ Replaced the tea-shop setting throughout the 18-chapter homepage with Robert and
 Science fair story passed Chromium 133 at 320/360/390/1200px. Added touch and keyboard pixel toggles checking 9 → 8 → 9 and accessible pressed state. Next review remaining lesson interactions and inference preprocessing. Physical devices, screen readers, hosted Colab and human trials pending.
 
 Chapter 17 now compares a small L drawn at opposite edges and its centered binary grid before opening the notebooks. Chromium 133 passed story-test.py at 320/360/390/1200 including both positions. Next audit actual preprocessing parity on translated glyphs and coverage of all 72 practice lessons. Human trials and hosted Colab remain unverified.
+
+Compared actual notebook preprocessing and browser centering cell by cell for 63 inputs, including the small story L at all 12 translations. All 26 scores agreed within 8e-15. Browser practice suite and four-width story suite passed. Next audit lesson-specific predictions, feedback and hints across the 72 lessons. Physical devices, screen readers, hosted Colab, real writers and human trials pending.
