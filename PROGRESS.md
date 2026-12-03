@@ -23,3 +23,5 @@ Ran all 50 code cells in seven notebooks in isolated directories (local Python/N
 Replaced the tea-shop setting throughout the 18-chapter homepage with Robert and Nila at the science fair. Added chapter-specific field notes, an editable count experiment, a reader guide and LAB finale. Simulated DOM exercised all 18 scenes; bundled model decoded L A B. Updated Story notebook and browser expectations. Fresh browser/mobile rerun, hosted Colab and human trials pending.
 
 Science fair story passed Chromium 133 at 320/360/390/1200px. Added touch and keyboard pixel toggles checking 9 → 8 → 9 and accessible pressed state. Next review remaining lesson interactions and inference preprocessing. Physical devices, screen readers, hosted Colab and human trials pending.
+
+Chapter 17 now compares a small L drawn at opposite edges and its centered binary grid before opening the notebooks. Chromium 133 passed story-test.py at 320/360/390/1200 including both positions. Next audit actual preprocessing parity on translated glyphs and coverage of all 72 practice lessons. Human trials and hosted Colab remain unverified.
