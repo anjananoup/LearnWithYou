@@ -30,6 +30,18 @@ with sync_playwright() as pw:
     p.get_by_role("slider").press("ArrowLeft")
     assert "৭.২৯" in p.locator("output").inner_text()
     assert "১৬.২" in p.locator("output").inner_text()
+   if j==16:
+    diagram=p.locator("#stage pre")
+    def grids():
+     return [line.split("     ") for line in diagram.inner_text().splitlines()[1:]]
+    left=grids()
+    p.get_by_role("button",name="ডানে আঁকা").click()
+    right=grids()
+    assert len(left)==len(right)==5
+    assert all(a[1]==b[1] for a,b in zip(left,right))
+    assert left[3]==["১ ১ ০ ০ ০","০ ১ ১ ০ ০"]
+    assert right[3]==["০ ০ ০ ১ ১","০ ১ ১ ০ ০"]
+    assert p.evaluate("document.body.scrollWidth<=innerWidth")
    if j==17:
     for l in "AB":p.get_by_role("button",name=l,exact=True).click()
     assert "L A B" in p.locator("output").inner_text()
