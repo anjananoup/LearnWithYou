@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),assert=require('assert')
 const url=file=>require('url').pathToFileURL(process.cwd()+'/'+file).href
 ;(async()=>{
-const b=await chromium.launch({channel:'chrome',args:['--disable-gpu']})
+const b=await chromium.launch({...(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {channel:'chrome'}),args:['--disable-gpu']})
 try{
 const p=await b.newPage({viewport:{width:360,height:800}})
 await p.goto(url('practice.html'))
@@ -58,6 +58,9 @@ assert.equal(await p.evaluate(()=>records.length),0)
 await p.locator('#loader').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{}')})
 await p.waitForFunction(()=>result.textContent.includes('মেলেনি'))
 const fixtures=require('./parity.json')
+for(const [image,,expected] of fixtures){
+ assert.deepStrictEqual(await p.evaluate(x=>center(x),image),expected)
+}
 const err=await p.evaluate(rows=>Math.max(...rows.flatMap(([x,z])=>logits(x,params).map((s,i)=>Math.abs(s-z[i])))),fixtures)
 assert(err<1e-8)
 console.log('72 lessons, reload, keyboard, model import, max score error',err)
