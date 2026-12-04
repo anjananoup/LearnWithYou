@@ -141,6 +141,7 @@ function scene(){
  }
  if(i===9){
  panel.innerHTML='<svg viewBox="0 0 250 145" role="img" aria-label="ওজন ১ হলে লস সবচেয়ে কম"><path d="M25 10V115H235" fill="none" stroke="black"/><path d="M25 15 Q125 215 225 15" fill="none" stroke="#176553" stroke-width="3"/><text x="3" y="24">১</text><text x="21" y="138">০</text><text x="120" y="138">১</text><text x="220" y="138">২</text><circle id="point" r="6" fill="#ad4022"/></svg>'
+ put('p','নীলা শুধু T কার্ডটি রাখল। প্রথম ঘরে কালি আছে, দ্বিতীয়টি খালি। দ্বিতীয় ওজন ০ রেখেই প্রথমটি নাড়ো। প্রথম ওজন ০ থেকে একটু বাড়ালে বিন্দুটি নিচে নামবে, না ওপরে উঠবে?')
  slide('প্রথম ওজন বদলাও',0,2,0,.05,v=>{
  const loss=(v-1)**2;el('point').setAttribute('cx',25+100*v);el('point').setAttribute('cy',115-100*loss)
  return 'ওজন '+bn(v)+' · লস '+bn(loss)+'\nঢাল '+bn(2*(v-1))+' · '+(v<1?'ডানে গেলে কমবে':v>1?'বাঁয়ে গেলে কমবে':'লক্ষ্যে পৌঁছেছ')
