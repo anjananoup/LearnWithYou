@@ -22,6 +22,7 @@ function show(){
  if(!Number.isInteger(page)||!lessons[page])page=0
  const [title,body,start,read,check,hint,why]=lessons[page]
  lesson.innerHTML=page?'<small>পাঠ '+bn(page+1)+'</small><h1>'+title+'</h1>'+body+'<output id="live"></output><details><summary>বুঝিনি</summary>'+hint+'</details><button id="verify">মিলিয়ে দেখো</button><output id="feedback"></output>':first
+ if(page===44)partialDerivativeExample()
  if(page>=54&&page<=59)tinyNetwork()
  if(page>=52){
  const link=document.createElement('a')
@@ -88,4 +89,15 @@ function tinyNetwork(){
  box.append(explain)
  }
  lesson.append(box);slider.oninput()
+}
+function partialDerivativeExample(){
+ const box=document.createElement('details')
+ box.innerHTML='<summary>দুটি ওজন থাকলে কোনটি বদলাব?</summary><p>নীলার কার্ডে দুটি ঘরেই কালি। একসঙ্গে দুই ওজন বদলালে কোনটির জন্য ভুল কমল বোঝা কঠিন। তাই দ্বিতীয় ওজন ২ রেখেই প্রথমটি নাড়ব। লক্ষ্য ৬।</p><p>প্রথম ওজন ১ হলে স্কোর ১ + ২ = ৩, লস (৩ − ৬)² = ৯। প্রথম ওজন একটু বাড়ালে লস বাড়বে না কমবে?</p><label>প্রথম ওজন <input type="range" min="0" max="6" step="0.1" value="1"></label><output></output><p>এই ঢালকে প্রথম ওজনের সাপেক্ষে আংশিক ডেরিভেটিভ বলি। দ্বিতীয় ওজনটি প্রতিবার একই রেখেছি।</p>'
+ const slider=box.querySelector('input'),result=box.querySelector('output')
+ slider.oninput=()=>{
+  const weight=Number(slider.value),score=weight+2,error=score-6
+  result.textContent='স্কোর '+bn(weight)+' + ২ = '+bn(score)+' · লস '+bn(error*error)+' · প্রথম ওজনের ঢাল '+bn(2*error)
+ }
+ lesson.append(box)
+ slider.oninput()
 }
