@@ -1,7 +1,7 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>কুয়াশায় পাহাড় থেকে নামা · মিঠু মিয়ার AI পাঠশালা</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><b>মিঠু মিয়ার AI পাঠশালা</b></div>
-<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="index.html">মিঠু মিয়ার <span>AI</span> পাঠশালা</a><small>গল্পে গল্পে মেশিন লার্নিং</small><ol><li class="part">শুরুর কথা</li>
+<title>কুয়াশায় পাহাড় থেকে নামা · জব্বার মিয়ার AI পাঠশালা</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><b>জব্বার মিয়ার AI পাঠশালা</b></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="index.html">জব্বার মিয়ার <span>AI</span> পাঠশালা</a><small>গল্পে গল্পে মেশিন লার্নিং</small><ol><li class="part">শুরুর কথা</li>
 <li><a href="index.html"><b></b>ভূমিকা</a></li>
 <li class="part">প্রথম ভাগ · মডেল কী জিনিস</li>
 <li><a href="01-ai-ki.html"><b>১</b>AI আবার কী জিনিস?</a></li>
@@ -21,11 +21,11 @@
 <li><a href="11-project.html"><b>১১</b>প্রজেক্ট: অঙ্ক চেনা</a></li>
 <li><a href="12-tuning.html"><b>১২</b>টিউনিং</a></li>
 <li><a href="13-next.html"><b>১৩</b>এরপর কোথায়?</a></li></ol>
-<p style="margin-top:20px"><a href="../index.html">রবার্টের বিজ্ঞানমেলা →</a><br><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/mithu.ipynb">সব কোড Colab-এ চালাও →</a></p></nav>
+<p style="margin-top:20px"><a href="../index.html">রবার্টের বিজ্ঞানমেলা →</a><br><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/jabbar.ipynb">সব কোড Colab-এ চালাও →</a></p></nav>
 <main><div class="kicker">অধ্যায় ৫</div><h1>কুয়াশায় পাহাড় থেকে নামা</h1><p class="subtitle">ঢাল, ডেরিভেটিভ আর গ্রেডিয়েন্ট ডিসেন্ট</p><p>"কুয়াশার রাতে পাহাড় থেকে নামতে কি পুরো পাহাড়ের ম্যাপ লাগে?"</p>
-<p>মিঠু মিয়া একটু ভাবলেন। একবার সিলেটে চা বাগানে বেড়াতে গিয়ে সন্ধ্যায় টিলার ওপর আটকে গিয়েছিলেন। চারপাশে ঘন কুয়াশা, দুই হাত দূরেও কিছু দেখা যায় না।</p>
+<p>জব্বার মিয়া একটু ভাবলেন। একবার সিলেটে চা বাগানে বেড়াতে গিয়ে সন্ধ্যায় টিলার ওপর আটকে গিয়েছিলেন। চারপাশে ঘন কুয়াশা, দুই হাত দূরেও কিছু দেখা যায় না।</p>
 <p>"না," তিনি বললেন। "সেদিন আমি শুধু পায়ের নিচটা অনুভব করছিলাম। যেদিকে মাটি নিচের দিকে ঢালু, সেদিকে এক পা ফেলতাম। আবার অনুভব করতাম, আবার এক পা। এভাবে আধা ঘণ্টা পরে নিচের রাস্তায় পৌঁছে গেলাম।"</p>
-<p>রুমকি টেবিলে চাপড় দিল। "চাচা, তুমি সেদিন <strong>গ্রেডিয়েন্ট ডিসেন্ট</strong> করছিলে! মেশিন লার্নিংয়ের সবচেয়ে বিখ্যাত অ্যালগরিদম।"</p>
+<p>রানা টেবিলে চাপড় দিল। "চাচা, তুমি সেদিন <strong>গ্রেডিয়েন্ট ডিসেন্ট</strong> করছিলে! মেশিন লার্নিংয়ের সবচেয়ে বিখ্যাত অ্যালগরিদম।"</p>
 <h2 id="_1">আইডিয়াটা খুবই সহজ</h2>
 <p>আগের অধ্যায়ে আমরা দেখেছি, লসের গ্রাফ একটা উপত্যকার মতো। আমাদের কাজ উপত্যকার তলায় যাওয়া। কিন্তু পুরো উপত্যকার ছবি আমরা দেখতে পাই না (প্যারামিটার বেশি হলে আঁকাই যায় না)। আমরা শুধু জানতে পারি <strong>এখন যেখানে দাঁড়িয়ে আছি, সেখানে মাটি কোন দিকে ঢালু।</strong></p>
 <p>তাহলে পদ্ধতিটা:</p>
@@ -129,8 +129,8 @@
 <p>নতুন w = ৩০ − ০.০৪ × (−৪৭৭.৯) = ৩০ + ১৯.১২ = <strong>৪৯.১২</strong></p>
 <p>একটা মাত্র ধাপে লস ৪৮১১ থেকে নেমে এলো ১৬-তে! আরেক ধাপে w ≈ ৫০.০৭, লস ≈ ৪.০। তারপর ঢাল প্রায় শূন্য হয়ে যায়, w আর তেমন নড়ে না। আমরা তলায় পৌঁছে গেছি।</p>
 <h2 id="_5">শেখার হার: ছোট পা, বড় পা, লাফ</h2>
-<p>মিঠু মিয়া জিজ্ঞেস করলেন, "শেখার হার ০.০৪ কেন? ১ দিলে তো আরও তাড়াতাড়ি নামা যায়।"</p>
-<p>রুমকি তিনটা পরীক্ষা চালাল। সবগুলো w = ৩০ থেকে শুরু, b = ২০ স্থির। প্রতিটা ঘরে লস:</p>
+<p>জব্বার মিয়া জিজ্ঞেস করলেন, "শেখার হার ০.০৪ কেন? ১ দিলে তো আরও তাড়াতাড়ি নামা যায়।"</p>
+<p>রানা তিনটা পরীক্ষা চালাল। সবগুলো w = ৩০ থেকে শুরু, b = ২০ স্থির। প্রতিটা ঘরে লস:</p>
 <table>
 <thead>
 <tr>
@@ -220,6 +220,6 @@
 <li><strong>শেখার হার</strong> খুব ছোট হলে ধীর, খুব বড় হলে লস ফেটে যায়। এটা একটা <strong>হাইপারপ্যারামিটার</strong>।</li>
 </ul>
 </div>
-<p class="cliff">মিঠু মিয়ার খাতা ভরে গেছে হিসাবে। আঙুলে ব্যথা। "রুমকি, এভাবে হাজার ধাপ হাতে করতে হলে আমি আম বিক্রি ছেড়ে দেব।" রুমকি ল্যাপটপটা তার দিকে ঘুরিয়ে দিল। "হাতে আর করতে হবে না চাচা। এবার তুমি কম্পিউটারকে এই নিয়মটা লিখে দেবে। প্রায় দশ লাইনের কোড।"</p><div class="pager"><a href="04-loss.html"><small>← আগের অধ্যায়</small>কতটা ভুল? লস</a><a class="next" href="06-python.html"><small>পরের অধ্যায় →</small>Python-এ প্রথম মডেল</a></div></main></div>
+<p class="cliff">জব্বার মিয়ার খাতা ভরে গেছে হিসাবে। আঙুলে ব্যথা। "রানা, এভাবে হাজার ধাপ হাতে করতে হলে আমি আম বিক্রি ছেড়ে দেব।" রানা ল্যাপটপটা তার দিকে ঘুরিয়ে দিল। "হাতে আর করতে হবে না চাচা। এবার তুমি কম্পিউটারকে এই নিয়মটা লিখে দেবে। প্রায় দশ লাইনের কোড।"</p><div class="pager"><a href="04-loss.html"><small>← আগের অধ্যায়</small>কতটা ভুল? লস</a><a class="next" href="06-python.html"><small>পরের অধ্যায় →</small>Python-এ প্রথম মডেল</a></div></main></div>
 <script>document.querySelectorAll('nav.side a').forEach(a=>a.onclick=()=>document.querySelector('nav.side').classList.remove('open'))</script>
 </body></html>

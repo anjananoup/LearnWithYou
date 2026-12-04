@@ -1,7 +1,7 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Python-এ প্রথম মডেল · মিঠু মিয়ার AI পাঠশালা</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><b>মিঠু মিয়ার AI পাঠশালা</b></div>
-<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="index.html">মিঠু মিয়ার <span>AI</span> পাঠশালা</a><small>গল্পে গল্পে মেশিন লার্নিং</small><ol><li class="part">শুরুর কথা</li>
+<title>Python-এ প্রথম মডেল · জব্বার মিয়ার AI পাঠশালা</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><b>জব্বার মিয়ার AI পাঠশালা</b></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="index.html">জব্বার মিয়ার <span>AI</span> পাঠশালা</a><small>গল্পে গল্পে মেশিন লার্নিং</small><ol><li class="part">শুরুর কথা</li>
 <li><a href="index.html"><b></b>ভূমিকা</a></li>
 <li class="part">প্রথম ভাগ · মডেল কী জিনিস</li>
 <li><a href="01-ai-ki.html"><b>১</b>AI আবার কী জিনিস?</a></li>
@@ -21,9 +21,9 @@
 <li><a href="11-project.html"><b>১১</b>প্রজেক্ট: অঙ্ক চেনা</a></li>
 <li><a href="12-tuning.html"><b>১২</b>টিউনিং</a></li>
 <li><a href="13-next.html"><b>১৩</b>এরপর কোথায়?</a></li></ol>
-<p style="margin-top:20px"><a href="../index.html">রবার্টের বিজ্ঞানমেলা →</a><br><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/mithu.ipynb">সব কোড Colab-এ চালাও →</a></p></nav>
-<main><div class="kicker">অধ্যায় ৬</div><h1>Python-এ প্রথম মডেল</h1><p class="subtitle">Colab খোলা, NumPy চেনা, আর দশ লাইনে শেখার লুপ</p><p>মিঠু মিয়া জীবনে কোনোদিন কোড লেখেননি। ল্যাপটপের কিবোর্ড দেখে এমনভাবে তাকালেন যেন আমের ঝুড়িতে সাপ।</p>
-<p>"ভয় পেয়ো না চাচা," রুমকি বলল। "কোড মানে কম্পিউটারকে খুব পরিষ্কার ভাষায় নির্দেশ দেওয়া। তুমি কাশেমকে যেমন বলো, 'প্রতিটা আম মাপো, খাতায় লেখো, তারপর পরেরটা নাও', ঠিক সেরকম। শুধু কম্পিউটার কাশেমের চেয়েও আক্ষরিক। যা বলবে, হুবহু তাই করবে, এক অক্ষরও কম-বেশি না।"</p>
+<p style="margin-top:20px"><a href="../index.html">রবার্টের বিজ্ঞানমেলা →</a><br><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/jabbar.ipynb">সব কোড Colab-এ চালাও →</a></p></nav>
+<main><div class="kicker">অধ্যায় ৬</div><h1>Python-এ প্রথম মডেল</h1><p class="subtitle">Colab খোলা, NumPy চেনা, আর দশ লাইনে শেখার লুপ</p><p>জব্বার মিয়া জীবনে কোনোদিন কোড লেখেননি। ল্যাপটপের কিবোর্ড দেখে এমনভাবে তাকালেন যেন আমের ঝুড়িতে সাপ।</p>
+<p>"ভয় পেয়ো না চাচা," রানা বলল। "কোড মানে কম্পিউটারকে খুব পরিষ্কার ভাষায় নির্দেশ দেওয়া। তুমি কাশেমকে যেমন বলো, 'প্রতিটা আম মাপো, খাতায় লেখো, তারপর পরেরটা নাও', ঠিক সেরকম। শুধু কম্পিউটার কাশেমের চেয়েও আক্ষরিক। যা বলবে, হুবহু তাই করবে, এক অক্ষরও কম-বেশি না।"</p>
 <h2 id="google-colab">Google Colab খোলা</h2>
 <p>আমরা কোড লিখব <strong>Python</strong> <em>(পাইথন)</em> ভাষায়। মেশিন লার্নিংয়ে এটাই সবচেয়ে জনপ্রিয় ভাষা, কারণ পড়তে প্রায় ইংরেজি বাক্যের মতো, আর এর জন্য অসংখ্য তৈরি টুল আছে।</p>
 <p>কম্পিউটারে কিছু ইনস্টল করার দরকার নেই। আমরা ব্যবহার করব <strong>Google Colab</strong>, যা ব্রাউজারে চলে, বিনামূল্যে।</p>
@@ -48,7 +48,7 @@
 <h2 id="python-">Python-এর পাঁচটা জিনিস</h2>
 <p>পুরো Python শেখার দরকার নেই। আমাদের মডেলের জন্য মাত্র পাঁচটা জিনিস লাগবে। প্রতিটা নিজে একটা সেলে লিখে চালিয়ে দেখো।</p>
 <h3 id="print">১. print: কিছু দেখাও</h3>
-<pre><code class="language-python">print(&quot;আসসালামু আলাইকুম, মিঠু মিয়া&quot;)
+<pre><code class="language-python">print(&quot;আসসালামু আলাইকুম, জব্বার মিয়া&quot;)
 print(2 + 3)
 </code></pre>
 <p><code>print</code> বন্ধনীর ভেতরের জিনিসটা স্ক্রিনে দেখায়। প্রথম লাইনে লেখা, তাই উদ্ধৃতি চিহ্নের ভেতরে। দ্বিতীয় লাইনে অঙ্ক, তাই কম্পিউটার আগে হিসাব করে ৫ দেখাবে।</p>
@@ -144,7 +144,7 @@ print(f&quot;৩২০ গ্রাম আমের দাম: {w * 3.2 + b:.0f}
 ধাপ 2000  লস      3.95  w  50.17  b  19.83
 ৩২০ গ্রাম আমের দাম: 180 টাকা
 </code></pre>
-<p>মিঠু মিয়া কিছুক্ষণ চুপ করে স্ক্রিনের দিকে তাকিয়ে রইলেন।</p>
+<p>জব্বার মিয়া কিছুক্ষণ চুপ করে স্ক্রিনের দিকে তাকিয়ে রইলেন।</p>
 <p>"ও নিজে নিজে ৫০ আর ২০ খুঁজে পেয়েছে," তিনি আস্তে বললেন। "আমরা যে মান হাতে আন্দাজ করেছিলাম, প্রায় সেটাই। কেউ বলে দেয়নি।"</p>
 <p>"হ্যাঁ চাচা। শুরুতে ও কিছুই জানত না। লস ছিল ৩৬,৭৫০। শুধু আটটা উদাহরণ দেখে, ভুল মেপে, ঢাল বেয়ে নেমে ও শিখে ফেলেছে প্রতি ১০০ গ্রামে ৫০ টাকা, আর ২০ টাকা বাড়তি। এটাই মেশিন লার্নিং। বাকি সব কিছু, এমনকি ChatGPT-ও, এই একই লুপের বড় সংস্করণ।"</p>
 <div class="box math">
@@ -188,6 +188,6 @@ print(f&quot;৩২০ গ্রাম আমের দাম: {w * 3.2 + b:.0f}
 <li>বাস্তব ডেটায় <strong>নয়েজ</strong> থাকে, তাই লস পুরো শূন্য হয় না।</li>
 </ul>
 </div>
-<p class="cliff">পরদিন সকালে ঢাকার কোম্পানি থেকে ফোন এলো। "মিঠু সাহেব, দাম নিয়ে সমস্যা নেই। কিন্তু গত চালানে বারোটা টক আম ছিল। আমাদের শুধু মিষ্টি আম চাই।" মিঠু মিয়া ফোন রেখে রুমকির দিকে তাকালেন। "তোর রেখা তো দাম বলে। মিষ্টি না টক, এটা বলবে কীভাবে? মিষ্টি তো কোনো সংখ্যা না।"</p><div class="pager"><a href="05-gradient.html"><small>← আগের অধ্যায়</small>গ্রেডিয়েন্ট ডিসেন্ট</a><a class="next" href="07-classification.html"><small>পরের অধ্যায় →</small>মিষ্টি না টক? ক্লাসিফিকেশন</a></div></main></div>
+<p class="cliff">পরদিন সকালে ঢাকার কোম্পানি থেকে ফোন এলো। "জব্বার সাহেব, দাম নিয়ে সমস্যা নেই। কিন্তু গত চালানে বারোটা টক আম ছিল। আমাদের শুধু মিষ্টি আম চাই।" জব্বার মিয়া ফোন রেখে রানার দিকে তাকালেন। "তোর রেখা তো দাম বলে। মিষ্টি না টক, এটা বলবে কীভাবে? মিষ্টি তো কোনো সংখ্যা না।"</p><div class="pager"><a href="05-gradient.html"><small>← আগের অধ্যায়</small>গ্রেডিয়েন্ট ডিসেন্ট</a><a class="next" href="07-classification.html"><small>পরের অধ্যায় →</small>মিষ্টি না টক? ক্লাসিফিকেশন</a></div></main></div>
 <script>document.querySelectorAll('nav.side a').forEach(a=>a.onclick=()=>document.querySelector('nav.side').classList.remove('open'))</script>
 </body></html>

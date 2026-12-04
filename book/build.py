@@ -30,10 +30,10 @@ for i,p in enumerate(pages):
     kicker='' if p['n']==0 else f'<div class="kicker">অধ্যায় {str(p["n"]).translate(bn)}</div>'
     head='' if p.get('cover') else f'{kicker}<h1>{p["title"]}</h1><p class="subtitle">{p["subtitle"]}</p>'
     page=f'''<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(re.sub("<[^>]+>","",p["title"]))} · মিঠু মিয়ার AI পাঠশালা</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><b>মিঠু মিয়ার AI পাঠশালা</b></div>
-<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="index.html">মিঠু মিয়ার <span>AI</span> পাঠশালা</a><small>গল্পে গল্পে মেশিন লার্নিং</small><ol>{nav(p)}</ol>
-<p style="margin-top:20px"><a href="../index.html">রবার্টের বিজ্ঞানমেলা →</a><br><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/mithu.ipynb">সব কোড Colab-এ চালাও →</a></p></nav>
+<title>{html.escape(re.sub("<[^>]+>","",p["title"]))} · জব্বার মিয়ার AI পাঠশালা</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><b>জব্বার মিয়ার AI পাঠশালা</b></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="index.html">জব্বার মিয়ার <span>AI</span> পাঠশালা</a><small>গল্পে গল্পে মেশিন লার্নিং</small><ol>{nav(p)}</ol>
+<p style="margin-top:20px"><a href="../index.html">রবার্টের বিজ্ঞানমেলা →</a><br><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/jabbar.ipynb">সব কোড Colab-এ চালাও →</a></p></nav>
 <main>{head}{body}{pager}</main></div>
 <script>document.querySelectorAll('nav.side a').forEach(a=>a.onclick=()=>document.querySelector('nav.side').classList.remove('open'))</script>
 </body></html>'''
