@@ -1,0 +1,248 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>সম্ভাবনা, exp আর log · জব্বার মিয়ার AI পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে AI আর মেশিন লার্নিং শেখো">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>জব্বার মিয়ার AI পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">জব্বার মিয়ার <span>AI</span> পাঠশালা</a><small>গল্পে গল্পে মেশিন লার্নিং</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · মডেল কী জিনিস</li>
+<li><a data-page="01-ai-ki" href="01-ai-ki.html"><b>১</b><span>AI আবার কী জিনিস?</span></a></li>
+<li><a data-page="02-data" href="02-data.html"><b>২</b><span>ডেটা: মডেলের খাবার</span></a></li>
+<li><a data-page="03-model" href="03-model.html"><b>৩</b><span>প্রথম মডেল: সরলরেখা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · যন্ত্র কীভাবে শেখে</li>
+<li><a data-page="04-loss" href="04-loss.html"><b>৪</b><span>কতটা ভুল? লস</span></a></li>
+<li><a data-page="05-gradient" href="05-gradient.html"><b>৫</b><span>গ্রেডিয়েন্ট ডিসেন্ট</span></a></li>
+<li><a data-page="06-python" href="06-python.html"><b>৬</b><span>Python-এ প্রথম মডেল</span></a></li>
+<li class="part">তৃতীয় ভাগ · সিদ্ধান্ত নেওয়া</li>
+<li><a data-page="07-classification" href="07-classification.html"><b>৭</b><span>মিষ্টি না টক? ক্লাসিফিকেশন</span></a></li>
+<li><a data-page="08-overfitting" href="08-overfitting.html"><b>৮</b><span>মুখস্থ বনাম বোঝা</span></a></li>
+<li class="part">চতুর্থ ভাগ · নিউরাল নেটওয়ার্ক</li>
+<li><a data-page="09-neural-network" href="09-neural-network.html"><b>৯</b><span>নিউরন থেকে নেটওয়ার্ক</span></a></li>
+<li><a data-page="10-backprop" href="10-backprop.html"><b>১০</b><span>ব্যাকপ্রপাগেশন</span></a></li>
+<li class="part">পঞ্চম ভাগ · নিজের মডেল</li>
+<li><a data-page="11-project" href="11-project.html"><b>১১</b><span>প্রজেক্ট: অঙ্ক চেনা</span></a></li>
+<li><a data-page="12-tuning" href="12-tuning.html"><b>১২</b><span>টিউনিং</span></a></li>
+<li><a data-page="13-next" href="13-next.html"><b>১৩</b><span>এরপর কোথায়?</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-matrix" href="t-1-matrix.html"><b>◆</b><span>ভেক্টর ও ম্যাট্রিক্স</span></a></li>
+<li><a data-page="t-2-derivative" href="t-2-derivative.html"><b>◆</b><span>ডেরিভেটিভ ও চেইন রুল</span></a></li>
+<li><a data-page="t-3-probability" href="t-3-probability.html" aria-current="page"><b>◆</b><span>সম্ভাবনা, exp ও log</span></a></li>
+<li><a data-page="t-4-network" href="t-4-network.html"><b>◆</b><span>নেটওয়ার্কের ভেতরে</span></a></li>
+<li><a data-page="t-5-optimizer" href="t-5-optimizer.html"><b>◆</b><span>অপ্টিমাইজার</span></a></li>
+<li><a data-page="t-6-cnn" href="t-6-cnn.html"><b>◆</b><span>CNN: ছবির নেটওয়ার্ক</span></a></li>
+<li><a data-page="t-7-transformer" href="t-7-transformer.html"><b>◆</b><span>ট্রান্সফর্মার ও LLM</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="../glossary.html">শব্দের মানে</a><a href="../story.html">রবার্টের বিজ্ঞানমেলা</a><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/jabbar.ipynb">সব কোড Colab-এ</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ৩</div><h1>সম্ভাবনা, exp আর log</h1><p class="subtitle">মডেল কীভাবে "কতটা নিশ্চিত" বলে, আর কেন লসে log থাকে</p><p class="backlinks">যুক্ত অধ্যায়: <a href="07-classification.html">অধ্যায় ৭: মিষ্টি না টক? ক্লাসিফিকেশন</a> · <a href="09-neural-network.html">অধ্যায় ৯: নিউরন থেকে নেটওয়ার্ক</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p>সপ্তম অধ্যায়ের <strong>সিগময়েড</strong> আর <strong>ক্রস-এনট্রপি</strong>, নবম অধ্যায়ের <strong>সফটম্যাক্স</strong>, এগুলোর ভেতরে e আর log কেন, সেটা বুঝতে চাইলে এই পাতা। পড়তে লাগবে ২০ মিনিট।</p>
+</div>
+<p>বর্ষার এক সকালে জব্বার মিয়া আকাশের দিকে তাকিয়ে বললেন, "আজ বৃষ্টি হবে মনে হয়। আশি ভাগ।"</p>
+<p>রানা জিজ্ঞেস করল, "আশি ভাগ মানে কী, চাচা?"</p>
+<p>"মানে এরকম আকাশ দশ দিন দেখলে আট দিন বৃষ্টি হয়।"</p>
+<p>"এটাই সম্ভাবনা। আর AI মডেল যখন বলে 'এই আম ৯৮% মিষ্টি', সে তোমার মতোই একটা আন্দাজ দিচ্ছে।"</p>
+<h2 id="_1">১. সম্ভাবনা কী</h2>
+<p><strong>সম্ভাবনা</strong> <em>(Probability)</em> হলো ০ থেকে ১-এর মধ্যে একটা সংখ্যা, যা বলে কোনো কিছু ঘটার সুযোগ কতটা।</p>
+<ul>
+<li>০ মানে কখনোই ঘটবে না।</li>
+<li>১ মানে নিশ্চিত ঘটবে।</li>
+<li>০.৫ মানে সমান সুযোগ, মুদ্রা ছোড়ার মতো।</li>
+</ul>
+<p>শতাংশে বলতে চাইলে ১০০ দিয়ে গুণ: ০.৮ = ৮০%।</p>
+<p><strong>দুটো মূল নিয়ম</strong>, যা AI-তে বারবার লাগে:</p>
+<ol>
+<li>
+<p><strong>সব সম্ভাব্য ফলের সম্ভাবনার যোগফল ১।</strong> আম হয় মিষ্টি, নয় টক। মিষ্টি ০.৮ হলে টক অবশ্যই ০.২। অঙ্কের ছবি ০ থেকে ৯-এর কোনো একটা, তাই দশটা সম্ভাবনার যোগফল ১। সফটম্যাক্স ঠিক এই নিয়মটা মেনে চলার জন্যই বানানো।</p>
+</li>
+<li>
+<p><strong>স্বাধীন ঘটনা একসঙ্গে ঘটার সম্ভাবনা = সম্ভাবনাগুলোর গুণফল।</strong> একটা আম মিষ্টি হওয়ার সম্ভাবনা ০.৮, আরেকটা আলাদা আম মিষ্টি হওয়ার ০.৮। দুটোই মিষ্টি হওয়ার সম্ভাবনা ০.৮ × ০.৮ = ০.৬৪।</p>
+</li>
+</ol>
+<p>দ্বিতীয় নিয়মটা মনে রাখো, একটু পরে log-এর কারণ বোঝাতে লাগবে।</p>
+<h2 id="e-exp">২. e আর exp: সবচেয়ে স্বাভাবিক বৃদ্ধি</h2>
+<p><strong>e</strong> একটা বিশেষ সংখ্যা, প্রায় <strong>২.৭১৮</strong>। π (৩.১৪১৬) যেমন বৃত্তের জন্য স্বাভাবিক, e তেমনি বৃদ্ধির জন্য।</p>
+<p>গল্পটা ব্যাংকের সুদ দিয়ে। ১ টাকা রাখলে বছরে ১০০% সুদ, বছর শেষে ২ টাকা। কিন্তু ব্যাংক যদি ছয় মাসে একবার ৫০% সুদ দেয়, আর সেই সুদের ওপরও সুদ ধরে? ১ × ১.৫ × ১.৫ = ২.২৫। প্রতি মাসে দিলে ২.৬১। প্রতিদিন দিলে ২.৭১৫। প্রতি মুহূর্তে দিলে... ঠিক <strong>e = ২.৭১৮...</strong>।</p>
+<p><strong>exp(x)</strong> বা <strong>eˣ</strong> মানে e-কে x বার নিজের সঙ্গে গুণ (ঘাত)।</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>−২</th>
+<th>−১</th>
+<th>০</th>
+<th>১</th>
+<th>২</th>
+<th>৫</th>
+<th>১০</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eˣ</td>
+<td>০.১৪</td>
+<td>০.৩৭</td>
+<td>১</td>
+<td>২.৭২</td>
+<td>৭.৩৯</td>
+<td>১৪৮</td>
+<td>২২,০২৬</td>
+</tr>
+</tbody>
+</table>
+<p>exp-এর তিনটা গুণ AI-তে খুব কাজের:</p>
+<ul>
+<li><strong>সব সময় ধনাত্মক।</strong> x যত ঋণাত্মকই হোক, eˣ শূন্যের ওপরে। তাই যেকোনো স্কোরকে ধনাত্মক বানাতে exp কাজে লাগে।</li>
+<li><strong>বড় পার্থক্যকে আরও বড় করে।</strong> ২ আর ১-এর পার্থক্য ১, কিন্তু e² আর e¹-এর অনুপাত ২.৭২ গুণ। তাই সবচেয়ে বড় স্কোর আরও স্পষ্টভাবে আলাদা হয়ে যায়।</li>
+<li><strong>ডেরিভেটিভ নিজেই।</strong> eˣ-এর ঢাল eˣ। হিসাব খুব সহজ হয়।</li>
+</ul>
+<h2 id="log-exp-">৩. log: exp-এর উল্টো</h2>
+<p><strong>log</strong> <em>(লগারিদম)</em> প্রশ্ন করে: "e-কে কত বার গুণ করলে এই সংখ্যা পাব?" AI-তে log মানে সাধারণত এই <strong>স্বাভাবিক লগ</strong> <em>(Natural Log, ln)</em>।</p>
+<ul>
+<li>log(e) = ১, কারণ e¹ = e।</li>
+<li>log(১) = ০, কারণ e⁰ = ১।</li>
+<li>log(০.৫) ≈ −০.৬৯। ১-এর চেয়ে ছোট সংখ্যার log ঋণাত্মক।</li>
+<li>log(১০) ≈ ২.৩০।</li>
+</ul>
+<figure>
+<svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<line x1="40" y1="60" x2="500" y2="60" stroke="#333"/><line x1="40" y1="20" x2="40" y2="250" stroke="#333"/>
+<path d="M480 60 C380 60 300 62 230 66 C160 72 110 90 80 125 C60 155 50 200 45 250" fill="none" stroke="#c0561f" stroke-width="3"/>
+<text x="480" y="52" text-anchor="end" fill="#5b6b67">p = ১: লস ০</text>
+<text x="70" y="240" fill="#c0561f">p → ০: লস → অসীম</text>
+<text x="250" y="110" fill="#c0561f" font-weight="700">লস = −log(p)</text>
+<text x="40" y="52" fill="#5b6b67" text-anchor="middle" font-size="11">০</text>
+<text x="260" y="40" fill="#5b6b67" text-anchor="middle">p (সঠিক উত্তরে দেওয়া সম্ভাবনা) →</text>
+</svg>
+<figcaption>−log(p) এর আকার। সঠিক উত্তরে পুরো আস্থা (p = ১) থাকলে লস শূন্য। আস্থা শূন্যের দিকে গেলে লস হু হু করে বাড়ে।</figcaption>
+</figure>
+
+<h2 id="log">৪. লসে log কেন?</h2>
+<p>সপ্তম অধ্যায়ে বলেছিলাম −log(p) আত্মবিশ্বাসী ভুলকে কঠিন শাস্তি দেয়। কিন্তু log বাছাইয়ের পেছনে আরেকটা গভীর কারণ আছে।</p>
+<p>ধরো মডেলকে ১০০টা আম দেখালাম। মডেল কতটা ভালো, সেটা মাপার একটা স্বাভাবিক উপায়: <strong>সব আমের সঠিক উত্তরে মডেল যে সম্ভাবনা দিয়েছিল, সেগুলো গুণ করো।</strong> প্রথম নিয়ম মনে আছে? স্বাধীন ঘটনা একসঙ্গে ঘটার সম্ভাবনা = গুণফল। এই গুণফল হলো "মডেলের চোখে, এই পুরো ডেটাসেটটা দেখার সম্ভাবনা"। যত বড়, মডেল তত ভালো। একে বলে <strong>লাইকলিহুড</strong> <em>(Likelihood)</em>।</p>
+<p>সমস্যা: ১০০টা সম্ভাবনা, প্রতিটা ধরো ০.৯। গুণফল ০.৯¹⁰⁰ ≈ ০.০০০০২৭। ১২০০টা হলে এত ছোট যে কম্পিউটার আর আলাদা করতে পারে না, শূন্য ধরে নেয়।</p>
+<p>সমাধান log। log-এর একটা জাদুকরি গুণ আছে:</p>
+<div class="box math">
+<p><span class="t">log গুণকে যোগে বদলায়</span></p>
+<p><strong>log(a × b) = log(a) + log(b)</strong></p>
+<p>তাই লাখটা সম্ভাবনার গুণফলের log = লাখটা log-এর <strong>যোগফল</strong>। যোগফল ছোট হয়ে হারিয়ে যায় না, আর যোগের ডেরিভেটিভ নেওয়াও সহজ।</p>
+</div>
+<p>তাহলে:</p>
+<ul>
+<li>লাইকলিহুড বড় করতে চাই → তার log বড় করতে চাই → log-গুলোর যোগফল বড় করতে চাই।</li>
+<li>গ্রেডিয়েন্ট ডিসেন্ট কিছু <strong>কমায়</strong>, তাই সামনে একটা মাইনাস দিই, আর তুলনার সুবিধার জন্য গড় নিই।</li>
+<li>ফল: <strong>লস = −(সব log(সঠিক সম্ভাবনা)-এর গড়)</strong>।</li>
+</ul>
+<p>এটাই ক্রস-এনট্রপি। মানে ক্রস-এনট্রপি লস কমানো আর "ডেটা দেখার সম্ভাবনা সর্বোচ্চ করা" একই কাজ। এই পদ্ধতির নাম <strong>ম্যাক্সিমাম লাইকলিহুড</strong> <em>(Maximum Likelihood)</em>, পরিসংখ্যানের সবচেয়ে পুরোনো আর শক্তিশালী ধারণাগুলোর একটা।</p>
+<h2 id="_2">৫. সফটম্যাক্সের ভেতরে</h2>
+<p>নবম অধ্যায়ের সফটম্যাক্স আবার দেখো:</p>
+<p><strong>pᵢ = e^zᵢ ÷ (সব e^z-এর যোগফল)</strong></p>
+<p>এখন প্রতিটা অংশের কারণ পরিষ্কার:</p>
+<ul>
+<li><strong>e^z:</strong> ঋণাত্মক স্কোরও ধনাত্মক হয়, আর বড় স্কোর আরও স্পষ্ট এগিয়ে যায়।</li>
+<li><strong>যোগফল দিয়ে ভাগ:</strong> সব মিলে ১ হয়, প্রথম নিয়ম মেনে।</li>
+</ul>
+<h3 id="_3">তাপমাত্রা: কতটা সাহসী হবে মডেল</h3>
+<p>ChatGPT-এর মতো মডেলে একটা সেটিং থাকে <strong>টেম্পারেচার</strong> <em>(Temperature, T)</em>। সফটম্যাক্সের আগে সব স্কোরকে T দিয়ে ভাগ করা হয়। স্কোর [২, ১, ০] দিয়ে দেখি:</p>
+<table>
+<thead>
+<tr>
+<th>T</th>
+<th>সম্ভাবনা</th>
+<th>আচরণ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>০.৫</td>
+<td>[০.৮৭, ০.১২, ০.০২]</td>
+<td>খুব নিশ্চিত, প্রায় সব সময় প্রথমটা বাছে</td>
+</tr>
+<tr>
+<td>১</td>
+<td>[০.৬৭, ০.২৪, ০.০৯]</td>
+<td>স্বাভাবিক</td>
+</tr>
+<tr>
+<td>২</td>
+<td>[০.৫১, ০.৩১, ০.১৯]</td>
+<td>ঢিলেঢালা, অন্যগুলোও প্রায়ই বাছে</td>
+</tr>
+</tbody>
+</table>
+<p>কম তাপমাত্রায় মডেল সাবধানী আর একঘেয়ে, বেশি তাপমাত্রায় সৃজনশীল কিন্তু ভুলের ঝুঁকি বেশি। কবিতা লেখাতে চাইলে T বাড়াও, অঙ্ক করাতে চাইলে কমাও।</p>
+<h3 id="_4">একটা কম্পিউটারি বিপদ</h3>
+<p>e¹⁰⁰⁰ এত বড় যে কম্পিউটার রাখতে পারে না, <code>inf</code> (অসীম) হয়ে যায়। আর inf ÷ inf = <code>nan</code>। স্কোর বড় হলে সফটম্যাক্স ভেঙে পড়ে।</p>
+<p>সমাধান: সব স্কোর থেকে সবচেয়ে বড়টা বাদ দাও। [১০০০, ৯৯৯, ৯৯৮] হয়ে যায় [০, −১, −২]। কেন ফল বদলায় না? কারণ e^(z − c) = e^z ÷ e^c, আর ভাগের ওপরে-নিচে দুই জায়গাতেই ÷ e^c আসে, কেটে যায়। একাদশ অধ্যায়ের কোডে এই লাইনটাই ছিল:</p>
+<pre><code class="language-python">z = z - z.max(axis=1, keepdims=True)
+</code></pre>
+<pre><code class="language-python">import numpy as np
+z = np.array([1000.0, 999.0, 998.0])
+print(np.exp(z) / np.exp(z).sum())                 # [nan nan nan] এবং সতর্কবার্তা
+z2 = z - z.max()
+print(np.exp(z2) / np.exp(z2).sum())               # প্রায় [0.665 0.245 0.090]
+</code></pre>
+<h2 id="_5">৬. মডেলের সম্ভাবনায় কতটা ভরসা?</h2>
+<div class="box warn">
+<p><span class="t">সম্ভাবনা মানেই সত্যি না</span></p>
+<p>মডেল "৯৮% নিশ্চিত" বললে তার মানে সব সময় এই না যে এমন একশোটা আন্দাজের ৯৮টা ঠিক হবে। নিউরাল নেটওয়ার্ক প্রায়ই নিজের সম্পর্কে <strong>অতিরিক্ত আত্মবিশ্বাসী</strong> হয়, বিশেষ করে ক্রস-এনট্রপি দিয়ে অনেকক্ষণ শেখানোর পরে।</p>
+<p>আর যে ধরনের ছবি মডেল কখনো দেখেনি (যেমন আমাদের অঙ্কের মডেলকে একটা বিড়ালের ছবি), সেখানেও সে সফটম্যাক্স থেকে কোনো একটা অঙ্কে বড় সম্ভাবনা দেবে। কারণ সফটম্যাক্সকে সব সময় দশটার মধ্যে একটা বাছতেই হয়, "এটা অঙ্কই না" বলার কোনো ঘর নেই।</p>
+<p>মডেলের সম্ভাবনা আর বাস্তবের মিল কতটা, সেটা যাচাই করাকে বলে <strong>ক্যালিব্রেশন</strong> <em>(Calibration)</em>।</p>
+</div>
+<div class="box think">
+<p><span class="t">নিজে করো</span></p>
+<ol>
+<li>
+<p>তিনটা স্বাধীন আম, প্রতিটা মিষ্টি হওয়ার সম্ভাবনা ০.৫। তিনটাই মিষ্টি হওয়ার সম্ভাবনা কত? log দিয়ে হিসাব করলে log-এর যোগফল কত?</p>
+</li>
+<li>
+<p>স্কোর [৩, ৩, ৩]। সফটম্যাক্স কী দেবে? তাপমাত্রা বদলালে কি কিছু বদলাবে?</p>
+</li>
+</ol>
+<details>
+<summary>উত্তর দেখো</summary>
+
+১. ০.৫ × ০.৫ × ০.৫ = ০.১২৫। log: ৩ × log(০.৫) ≈ ৩ × (−০.৬৯৩) = −২.০৮। আর log(০.১২৫) ≈ −২.০৮। মিলেছে!
+
+২. [১/৩, ১/৩, ১/৩]। সব স্কোর সমান, তাই T দিয়ে ভাগ করলেও সমানই থাকে। তাপমাত্রা কিছু বদলায় না।
+</details>
+</div>
+<div class="box sum">
+<p><span class="t">সারকথা</span></p>
+<ul>
+<li><strong>সম্ভাবনা</strong> ০ থেকে ১। সব ফলের যোগফল ১। স্বাধীন ঘটনা একসঙ্গে = গুণফল।</li>
+<li><strong>eˣ</strong> সব সময় ধনাত্মক, বড় পার্থক্যকে বড় করে, নিজেই নিজের ডেরিভেটিভ।</li>
+<li><strong>log</strong> হলো exp-এর উল্টো। <strong>গুণকে যোগে বদলায়।</strong></li>
+<li>ক্রস-এনট্রপি = −log লাইকলিহুডের গড়। লস কমানো মানে ডেটার সম্ভাবনা সর্বোচ্চ করা (<strong>ম্যাক্সিমাম লাইকলিহুড</strong>)।</li>
+<li><strong>সফটম্যাক্স</strong> = exp করো, যোগফল দিয়ে ভাগ করো। <strong>টেম্পারেচার</strong> দিয়ে সাহস নিয়ন্ত্রণ। বড় সংখ্যা এড়াতে আগে সর্বোচ্চটা বাদ দাও।</li>
+<li>মডেলের সম্ভাবনা অতিরিক্ত আত্মবিশ্বাসী হতে পারে।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-3-probability" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-2-derivative.html"><small>← আগে</small>ডেরিভেটিভ ও চেইন রুল</a><a class="next" href="t-4-network.html"><small>পরে →</small>নেটওয়ার্কের ভেতরে</a></div></main></div>
+<script>
+(function(){
+  var KEY='lwy-done';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=(n+' / '+total).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>

@@ -1,0 +1,240 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNN: ছবি দেখার চোখ · জব্বার মিয়ার AI পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে AI আর মেশিন লার্নিং শেখো">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>জব্বার মিয়ার AI পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">জব্বার মিয়ার <span>AI</span> পাঠশালা</a><small>গল্পে গল্পে মেশিন লার্নিং</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · মডেল কী জিনিস</li>
+<li><a data-page="01-ai-ki" href="01-ai-ki.html"><b>১</b><span>AI আবার কী জিনিস?</span></a></li>
+<li><a data-page="02-data" href="02-data.html"><b>২</b><span>ডেটা: মডেলের খাবার</span></a></li>
+<li><a data-page="03-model" href="03-model.html"><b>৩</b><span>প্রথম মডেল: সরলরেখা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · যন্ত্র কীভাবে শেখে</li>
+<li><a data-page="04-loss" href="04-loss.html"><b>৪</b><span>কতটা ভুল? লস</span></a></li>
+<li><a data-page="05-gradient" href="05-gradient.html"><b>৫</b><span>গ্রেডিয়েন্ট ডিসেন্ট</span></a></li>
+<li><a data-page="06-python" href="06-python.html"><b>৬</b><span>Python-এ প্রথম মডেল</span></a></li>
+<li class="part">তৃতীয় ভাগ · সিদ্ধান্ত নেওয়া</li>
+<li><a data-page="07-classification" href="07-classification.html"><b>৭</b><span>মিষ্টি না টক? ক্লাসিফিকেশন</span></a></li>
+<li><a data-page="08-overfitting" href="08-overfitting.html"><b>৮</b><span>মুখস্থ বনাম বোঝা</span></a></li>
+<li class="part">চতুর্থ ভাগ · নিউরাল নেটওয়ার্ক</li>
+<li><a data-page="09-neural-network" href="09-neural-network.html"><b>৯</b><span>নিউরন থেকে নেটওয়ার্ক</span></a></li>
+<li><a data-page="10-backprop" href="10-backprop.html"><b>১০</b><span>ব্যাকপ্রপাগেশন</span></a></li>
+<li class="part">পঞ্চম ভাগ · নিজের মডেল</li>
+<li><a data-page="11-project" href="11-project.html"><b>১১</b><span>প্রজেক্ট: অঙ্ক চেনা</span></a></li>
+<li><a data-page="12-tuning" href="12-tuning.html"><b>১২</b><span>টিউনিং</span></a></li>
+<li><a data-page="13-next" href="13-next.html"><b>১৩</b><span>এরপর কোথায়?</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-matrix" href="t-1-matrix.html"><b>◆</b><span>ভেক্টর ও ম্যাট্রিক্স</span></a></li>
+<li><a data-page="t-2-derivative" href="t-2-derivative.html"><b>◆</b><span>ডেরিভেটিভ ও চেইন রুল</span></a></li>
+<li><a data-page="t-3-probability" href="t-3-probability.html"><b>◆</b><span>সম্ভাবনা, exp ও log</span></a></li>
+<li><a data-page="t-4-network" href="t-4-network.html"><b>◆</b><span>নেটওয়ার্কের ভেতরে</span></a></li>
+<li><a data-page="t-5-optimizer" href="t-5-optimizer.html"><b>◆</b><span>অপ্টিমাইজার</span></a></li>
+<li><a data-page="t-6-cnn" href="t-6-cnn.html" aria-current="page"><b>◆</b><span>CNN: ছবির নেটওয়ার্ক</span></a></li>
+<li><a data-page="t-7-transformer" href="t-7-transformer.html"><b>◆</b><span>ট্রান্সফর্মার ও LLM</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="../glossary.html">শব্দের মানে</a><a href="../story.html">রবার্টের বিজ্ঞানমেলা</a><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/jabbar.ipynb">সব কোড Colab-এ</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ৬</div><h1>CNN: ছবি দেখার চোখ</h1><p class="subtitle">ছোট জানালা দিয়ে পুরো ছবি পড়া, ফিল্টার আর পুলিং</p><p class="backlinks">যুক্ত অধ্যায়: <a href="02-data.html">অধ্যায় ২: ডেটা: মডেলের খাবার</a> · <a href="09-neural-network.html">অধ্যায় ৯: নিউরন থেকে নেটওয়ার্ক</a> · <a href="13-next.html">অধ্যায় ১৩: এরপর কোথায়?</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p>ত্রয়োদশ অধ্যায়ে CNN-এর কথা এক অনুচ্ছেদে শুনেছ। এখানে হাতে একটা কনভোলিউশন করে দেখবে, ফিল্টার কী খোঁজে বুঝবে, আর কেন ছবির জন্য এটা সাধারণ নেটওয়ার্কের চেয়ে অনেক ভালো। পড়তে লাগবে ২৫ মিনিট।</p>
+</div>
+<p>ঢাকার কোম্পানি চায় আমের ছবি দেখে পোকার দাগ ধরতে। রানা বলল, "চাচা, আমাদের অঙ্কের মডেল দিয়ে এটা ভালো হবে না।"</p>
+<p>"কেন? ছবি তো ছবিই।"</p>
+<p>"আমাদের মডেল ছবিটাকে ৬৪টা সংখ্যার একটা লম্বা সারি বানিয়ে দেখে। কোন পিক্সেল কার পাশে, জানে না। একটা পোকার দাগ আমের বাঁ কোণে থাকলে এক রকম, ডান কোণে থাকলে মডেলের কাছে সম্পূর্ণ আলাদা জিনিস। অথচ দাগ তো দাগই।"</p>
+<h2 id="_1">১. সাধারণ নেটওয়ার্কের দুই সমস্যা</h2>
+<p><strong>সমস্যা ১: জায়গা বদলালে চেনে না।</strong> একাদশ অধ্যায়ের মডেলে প্রতিটা হিডেন নিউরনের ৬৪টা ওজন, প্রতিটা পিক্সেলের জন্য একটা। "ওপরে আড়াআড়ি দাগ" চিনতে শিখলে সেটা শুধু ঠিক ওই জায়গার পিক্সেলগুলোর জন্য। একই দাগ দুই ঘর নিচে থাকলে অন্য পিক্সেল, অন্য ওজন, আবার নতুন করে শিখতে হয়।</p>
+<p><strong>সমস্যা ২: প্যারামিটার বিস্ফোরণ।</strong> ৮×৮ ছবিতে ৬৪ পিক্সেল, ঠিক আছে। মোবাইলের একটা ছোট ছবি, ধরো ২০০×২০০ রঙিন: ২০০ × ২০০ × ৩ রং = ১,২০,০০০ ইনপুট। প্রথম স্তরে মাত্র ১০০ নিউরন রাখলেও ১ কোটি ২০ লাখ ওজন! শিখতে অনেক ডেটা লাগবে, আর সহজেই মুখস্থ (ওভারফিট) করবে।</p>
+<h2 id="_2">২. সমাধানের আইডিয়া: ছোট জানালা, সব জায়গায় একই প্রশ্ন</h2>
+<p>তুমি একটা ছবিতে বিড়াল খুঁজলে কী করো? পুরো ছবি একসঙ্গে বিশ্লেষণ করো না। চোখ ছবির ওপর ঘোরাও, ছোট ছোট অংশ দেখো: "এখানে কি কান আছে? এখানে কি গোঁফ?" আর কানটা ছবির যেখানেই থাকুক, তুমি একই ভাবে চেনো।</p>
+<p>CNN ঠিক এটা করে:</p>
+<ul>
+<li>একটা ছোট <strong>ফিল্টার</strong> <em>(Filter)</em> বা <strong>কার্নেল</strong> <em>(Kernel)</em> নাও, ধরো ৩×৩ = ৯টা ওজন।</li>
+<li>এটাকে ছবির ওপর একটা জানালার মতো রাখো, প্রতিটা অবস্থানে নিচের ৯টা পিক্সেলের সঙ্গে ডট প্রোডাক্ট করো।</li>
+<li>এক ঘর সরাও, আবার করো। পুরো ছবি জুড়ে।</li>
+</ul>
+<p>এই কাজটার নাম <strong>কনভোলিউশন</strong> <em>(Convolution)</em>। আর এই ধরনের স্তর দিয়ে বানানো নেটওয়ার্ক <strong>কনভোলিউশনাল নিউরাল নেটওয়ার্ক</strong> বা <strong>CNN</strong>।</p>
+<h2 id="_3">৩. হাতে একটা কনভোলিউশন</h2>
+<p>একটা ৫×৫ ছবি, মাঝখানে একটা খাড়া দাগ:</p>
+<pre><code class="language-text">ছবি:                ফিল্টার (খাড়া দাগ খোঁজে):
+0 0 1 0 0            -1  2 -1
+0 0 1 0 0            -1  2 -1
+0 0 1 0 0            -1  2 -1
+0 0 1 0 0
+0 0 1 0 0
+</code></pre>
+<p>ফিল্টারটা দেখো: মাঝের কলামে +২, দুই পাশে −১। মানে "মাঝখানে কালি থাকলে ভালো, পাশে থাকলে খারাপ।" এটা একটা খাড়া দাগের নমুনা।</p>
+<p><strong>অবস্থান ১: ওপরের বাঁ কোণ।</strong> ছবির প্রথম তিন সারি, প্রথম তিন কলাম:</p>
+<pre><code class="language-text">0 0 1       -1  2 -1
+0 0 1   ·   -1  2 -1   =  প্রতিটা সারি: 0×(−1) + 0×2 + 1×(−1) = −1
+0 0 1       -1  2 -1      তিন সারি মিলে: −3
+</code></pre>
+<p>কালিটা ফিল্টারের ডান পাশে পড়েছে, যেখানে ওজন −১। ফল ঋণাত্মক: "এখানে মাঝখানে দাগ নেই।"</p>
+<p><strong>অবস্থান ২: এক ঘর ডানে।</strong> এবার কালি ঠিক ফিল্টারের মাঝের কলামে:</p>
+<p>প্রতিটা সারি: ০×(−১) + ১×২ + ০×(−১) = ২। তিন সারি মিলে: <strong>+৬</strong>। "এখানে খাড়া দাগ আছে!"</p>
+<p><strong>অবস্থান ৩:</strong> কালি বাঁ পাশে, আবার −৩।</p>
+<p>তারপর এক সারি নিচে নেমে একই কাজ। ৫×৫ ছবিতে ৩×৩ জানালা ৩ × ৩ = ৯টা অবস্থানে বসে। ফল একটা ৩×৩ ছক:</p>
+<pre><code class="language-text">-3  6 -3
+-3  6 -3
+-3  6 -3
+</code></pre>
+<p>ReLU লাগালে:</p>
+<pre><code class="language-text">0  6  0
+0  6  0
+0  6  0
+</code></pre>
+<p>ফলের ছকটা একটা মানচিত্র: "ছবির কোথায় খাড়া দাগ আছে।" ঠিক মাঝের কলামে। এই মানচিত্রকে বলে <strong>ফিচার ম্যাপ</strong> <em>(Feature Map)</em>।</p>
+<p>এখন একটা <strong>আড়াআড়ি</strong> দাগের ছবিতে একই ফিল্টার চালালে? প্রতিটা অবস্থানে প্রতিটা সারির যোগফল −১ + ২ − ১ = ০ বা কালি নেই। পুরো ফিচার ম্যাপ <strong>শূন্য</strong>। ফিল্টারটা শুধু খাড়া দাগ চেনে, আড়াআড়ি দাগে সাড়া দেয় না।</p>
+<figure>
+<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<g transform="translate(20,20)">
+<g fill="#fff" stroke="#bbb"><rect x="0" y="0" width="30" height="30"/><rect x="30" y="0" width="30" height="30"/><rect x="60" y="0" width="30" height="30" fill="#1f2d2b"/><rect x="90" y="0" width="30" height="30"/><rect x="120" y="0" width="30" height="30"/>
+<rect x="0" y="30" width="30" height="30"/><rect x="30" y="30" width="30" height="30"/><rect x="60" y="30" width="30" height="30" fill="#1f2d2b"/><rect x="90" y="30" width="30" height="30"/><rect x="120" y="30" width="30" height="30"/>
+<rect x="0" y="60" width="30" height="30"/><rect x="30" y="60" width="30" height="30"/><rect x="60" y="60" width="30" height="30" fill="#1f2d2b"/><rect x="90" y="60" width="30" height="30"/><rect x="120" y="60" width="30" height="30"/>
+<rect x="0" y="90" width="30" height="30"/><rect x="30" y="90" width="30" height="30"/><rect x="60" y="90" width="30" height="30" fill="#1f2d2b"/><rect x="90" y="90" width="30" height="30"/><rect x="120" y="90" width="30" height="30"/>
+<rect x="0" y="120" width="30" height="30"/><rect x="30" y="120" width="30" height="30"/><rect x="60" y="120" width="30" height="30" fill="#1f2d2b"/><rect x="90" y="120" width="30" height="30"/><rect x="120" y="120" width="30" height="30"/></g>
+<rect x="30" y="0" width="90" height="90" fill="#c0561f" fill-opacity="0.15" stroke="#c0561f" stroke-width="3"/>
+<text x="75" y="175" text-anchor="middle">৫×৫ ছবি, ৩×৩ জানালা</text></g>
+<text x="210" y="100" font-size="26" fill="#5b6b67">→</text>
+<g transform="translate(260,50)"><rect width="90" height="90" fill="#fff6e8" stroke="#c0561f" stroke-width="2"/>
+<g text-anchor="middle" font-family="ui-monospace,monospace" font-size="15"><text x="15" y="20">−1</text><text x="45" y="20">2</text><text x="75" y="20">−1</text><text x="15" y="50">−1</text><text x="45" y="50">2</text><text x="75" y="50">−1</text><text x="15" y="80">−1</text><text x="45" y="80">2</text><text x="75" y="80">−1</text></g>
+<text x="45" y="120" text-anchor="middle">ফিল্টার</text></g>
+<text x="380" y="100" font-size="26" fill="#5b6b67">→</text>
+<g transform="translate(430,50)">
+<g fill="#fff" stroke="#bbb"><rect x="0" y="0" width="30" height="30"/><rect x="30" y="0" width="30" height="30" fill="#0f6b5c"/><rect x="60" y="0" width="30" height="30"/><rect x="0" y="30" width="30" height="30"/><rect x="30" y="30" width="30" height="30" fill="#0f6b5c"/><rect x="60" y="30" width="30" height="30"/><rect x="0" y="60" width="30" height="30"/><rect x="30" y="60" width="30" height="30" fill="#0f6b5c"/><rect x="60" y="60" width="30" height="30"/></g>
+<g text-anchor="middle" font-family="ui-monospace,monospace" font-size="14"><text x="15" y="20">0</text><text x="45" y="20" fill="#fff">6</text><text x="75" y="20">0</text><text x="15" y="50">0</text><text x="45" y="50" fill="#fff">6</text><text x="75" y="50">0</text><text x="15" y="80">0</text><text x="45" y="80" fill="#fff">6</text><text x="75" y="80">0</text></g>
+<text x="45" y="120" text-anchor="middle">ফিচার ম্যাপ</text><text x="45" y="140" text-anchor="middle" font-size="11" fill="#5b6b67">(ReLU-এর পরে)</text></g>
+</svg>
+<figcaption>কমলা জানালাটা ছবির ওপর দিয়ে সরে সরে প্রতিটা জায়গায় ফিল্টারের সঙ্গে ডট প্রোডাক্ট করে। ফল: "খাড়া দাগ কোথায়" তার মানচিত্র।</figcaption>
+</figure>
+
+<h2 id="_4">৪. কেন এটা এত শক্তিশালী</h2>
+<p><strong>ওজন ভাগাভাগি</strong> <em>(Weight Sharing)</em>: একই ৯টা ওজন ছবির সব জায়গায় ব্যবহার হয়। খাড়া দাগ কোথায় আছে তাতে কিছু যায় আসে না, একই ফিল্টার সব জায়গায় খুঁজে নেয়। প্রথম সমস্যার সমাধান।</p>
+<p><strong>অল্প প্যারামিটার:</strong> একটা ৩×৩ ফিল্টারে ৯টা ওজন + ১টা বায়াস = ১০। ছবি ৮×৮ হোক বা ২০০০×২০০০, একই ১০টা। একটা স্তরে ৩২টা আলাদা ফিল্টার রাখলেও মাত্র ৩২০টা প্যারামিটার। দ্বিতীয় সমস্যার সমাধান।</p>
+<table>
+<thead>
+<tr>
+<th>২৮×২৮ ছবি থেকে প্রথম স্তর</th>
+<th>প্যারামিটার</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>সাধারণ স্তর, ১০০ নিউরন</td>
+<td>৭৮৪ × ১০০ + ১০০ = ৭৮,৫০০</td>
+</tr>
+<tr>
+<td>কনভোলিউশন স্তর, ৩২টা ৩×৩ ফিল্টার</td>
+<td>৩২ × (৯ + ১) = ৩২০</td>
+</tr>
+</tbody>
+</table>
+<p>আর ফিল্টারের ওজন আমরা হাতে বসাই না। ওপরের −১, ২, −১ শুধু বোঝানোর জন্য। আসল CNN-এ ফিল্টারের ওজনও প্যারামিটার, এলোমেলো দিয়ে শুরু হয়, আর ব্যাকপ্রপাগেশন দিয়ে শেখে। মডেল নিজেই খুঁজে বের করে কোন নমুনাগুলো কাজের।</p>
+<h2 id="_5">৫. আরও তিনটা শব্দ</h2>
+<p><strong>স্ট্রাইড</strong> <em>(Stride)</em>: জানালা প্রতিবার কত ঘর সরে। স্ট্রাইড ১ মানে এক ঘর, স্ট্রাইড ২ মানে দুই ঘর, তাই ফল অর্ধেক মাপের।</p>
+<p><strong>প্যাডিং</strong> <em>(Padding)</em>: ওপরের উদাহরণে ৫×৫ থেকে ৩×৩ হয়ে গেল, কিনারার তথ্য একটু হারাল। ছবির চারপাশে এক সারি শূন্য বসিয়ে দিলে (৭×৭) ফলও ৫×৫ থাকে।</p>
+<p><strong>পুলিং</strong> <em>(Pooling)</em>: ফিচার ম্যাপকে ছোট করা। সবচেয়ে প্রচলিত <strong>ম্যাক্স পুলিং</strong>: প্রতিটা ২×২ ঘরের মধ্যে সবচেয়ে বড় সংখ্যাটা রাখো, বাকি তিনটা ফেলে দাও। মাপ অর্ধেক হয়, আর মূল কথাটা থাকে: "এই এলাকায় কোথাও খাড়া দাগ ছিল।" ঠিক কোন পিক্সেলে, সেটা আর জরুরি না।</p>
+<pre><code class="language-text">ফিচার ম্যাপ (৪×৪)        ম্যাক্স পুলিং ২×২ পরে (২×২)
+1  3 | 0  2
+5  2 | 1  0        →         5  2
+-----+-----                   4  8
+0  4 | 8  1
+1  2 | 3  6
+</code></pre>
+<h2 id="cnn">৬. একটা পুরো CNN</h2>
+<p>একটা সাধারণ ছবি-চেনা CNN দেখতে এরকম:</p>
+<figure>
+<svg viewBox="0 0 640 170" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="12">
+<rect x="10" y="40" width="70" height="70" fill="#e6f1ed" stroke="#0f6b5c"/><text x="45" y="130" text-anchor="middle">ছবি</text><text x="45" y="145" text-anchor="middle" fill="#5b6b67">২৮×২৮</text>
+<g fill="#fff6e8" stroke="#c0561f"><rect x="110" y="45" width="60" height="60"/><rect x="116" y="39" width="60" height="60"/><rect x="122" y="33" width="60" height="60"/></g><text x="146" y="130" text-anchor="middle">কনভ + ReLU</text><text x="146" y="145" text-anchor="middle" fill="#5b6b67">৩২ ফিচার ম্যাপ</text>
+<g fill="#fff6e8" stroke="#c0561f"><rect x="215" y="55" width="40" height="40"/><rect x="221" y="49" width="40" height="40"/><rect x="227" y="43" width="40" height="40"/></g><text x="241" y="130" text-anchor="middle">পুলিং</text><text x="241" y="145" text-anchor="middle" fill="#5b6b67">১৪×১৪</text>
+<g fill="#f0ecf8" stroke="#7b5cc4"><rect x="300" y="60" width="30" height="30"/><rect x="305" y="55" width="30" height="30"/><rect x="310" y="50" width="30" height="30"/><rect x="315" y="45" width="30" height="30"/></g><text x="325" y="130" text-anchor="middle">কনভ + পুলিং</text><text x="325" y="145" text-anchor="middle" fill="#5b6b67">৬৪ ম্যাপ, ৭×৭</text>
+<rect x="385" y="20" width="16" height="110" fill="#0f6b5c"/><text x="393" y="150" text-anchor="middle">সমান করা</text>
+<rect x="445" y="40" width="16" height="70" fill="#0f6b5c"/><text x="453" y="130" text-anchor="middle">সাধারণ স্তর</text>
+<rect x="510" y="55" width="16" height="40" fill="#c0561f"/><text x="518" y="115" text-anchor="middle">১০ স্কোর</text>
+<path d="M82 75 H105 M185 70 H210 M270 68 H295 M350 65 H380 M403 75 H440 M463 75 H505" stroke="#555" stroke-width="1.5"/>
+<text x="580" y="78" text-anchor="middle" fill="#5b6b67">সফটম্যাক্স</text>
+</svg>
+<figcaption>কনভোলিউশন আর পুলিং বারবার, ম্যাপ ছোট হয় কিন্তু সংখ্যায় বাড়ে। শেষে সব সমান সারিতে সাজিয়ে আমাদের পরিচিত সাধারণ স্তর আর সফটম্যাক্স।</figcaption>
+</figure>
+
+<p>প্রথম কনভোলিউশন স্তর দাগ আর কোণ চেনে। দ্বিতীয় স্তর প্রথম স্তরের ফিচার ম্যাপগুলোর ওপর কনভোলিউশন চালায়, তাই দাগ জুড়ে বাঁক আর আকার চেনে। শেষের সাধারণ স্তর সেই আকারগুলো জুড়ে সিদ্ধান্ত নেয়। <a href="t-4-network.html">নেটওয়ার্কের ভেতরে</a> পাতার "স্তরে স্তরে ধারণা জোড়া দেওয়া" এখানে চোখে দেখা যায়।</p>
+<p>PyTorch-এ ওপরের নেটওয়ার্ক:</p>
+<pre><code class="language-python">from torch import nn
+
+cnn = nn.Sequential(
+    nn.Conv2d(1, 32, kernel_size=3, padding=1),   # ১ রং → ৩২ ফিচার ম্যাপ
+    nn.ReLU(),
+    nn.MaxPool2d(2),                              # ২৮×২৮ → ১৪×১৪
+    nn.Conv2d(32, 64, kernel_size=3, padding=1),  # ৩২ → ৬৪ ম্যাপ
+    nn.ReLU(),
+    nn.MaxPool2d(2),                              # ১৪×১৪ → ৭×৭
+    nn.Flatten(),                                 # ৬৪×৭×৭ = ৩১৩৬টা সংখ্যা
+    nn.Linear(64 * 7 * 7, 128),
+    nn.ReLU(),
+    nn.Linear(128, 10),
+)
+</code></pre>
+<p>এরকম একটা CNN MNIST ডেটাসেটের (২৮×২৮ হাতের লেখা অঙ্ক) প্রায় ৯৯% সঠিক চিনতে পারে। PyTorch-এর অফিশিয়াল টিউটোরিয়ালে পুরো কোড পাবে।</p>
+<div class="box think">
+<p><span class="t">নিজে করো</span></p>
+<ol>
+<li>
+<p>একটা ফিল্টার বানাও যেটা <strong>আড়াআড়ি</strong> দাগ খোঁজে। (ইঙ্গিত: খাড়া দাগের ফিল্টারকে ৯০° ঘোরাও।)</p>
+</li>
+<li>
+<p>৬×৬ ছবিতে ৩×৩ ফিল্টার, স্ট্রাইড ১, প্যাডিং নেই। ফিচার ম্যাপের মাপ কত? স্ট্রাইড ৩ হলে?</p>
+</li>
+</ol>
+<details>
+<summary>উত্তর দেখো</summary>
+
+১.
+
+<pre><code class="language-text">-1 -1 -1
+ 2  2  2
+-1 -1 -1
+</code></pre>
+
+মাঝের সারিতে কালি থাকলে বড় ধনাত্মক।
+
+২. স্ট্রাইড ১: জানালা ৪টা অবস্থানে বসে প্রতি দিকে (৬ − ৩ + ১ = ৪), তাই ৪×৪। স্ট্রাইড ৩: অবস্থান ০ আর ৩, তাই ২×২।
+</details>
+</div>
+<div class="box sum">
+<p><span class="t">সারকথা</span></p>
+<ul>
+<li>সাধারণ নেটওয়ার্ক পিক্সেলের পাশাপাশি থাকা জানে না, আর বড় ছবিতে প্যারামিটার বিস্ফোরিত হয়।</li>
+<li><strong>কনভোলিউশন</strong>: একটা ছোট <strong>ফিল্টার</strong> ছবির ওপর সরিয়ে সরিয়ে প্রতিটা জায়গায় ডট প্রোডাক্ট। ফল একটা <strong>ফিচার ম্যাপ</strong>।</li>
+<li><strong>ওজন ভাগাভাগি</strong>: একই ফিল্টার সব জায়গায়, তাই জিনিস যেখানেই থাকুক চেনে, আর প্যারামিটার অনেক কম।</li>
+<li><strong>স্ট্রাইড</strong> (কত ঘর সরে), <strong>প্যাডিং</strong> (কিনারায় শূন্য), <strong>পুলিং</strong> (মাপ ছোট করা)।</li>
+<li>প্রথম স্তর দাগ, পরের স্তর আকার, শেষে সাধারণ স্তর দিয়ে সিদ্ধান্ত।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-6-cnn" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-5-optimizer.html"><small>← আগে</small>অপ্টিমাইজার</a><a class="next" href="t-7-transformer.html"><small>পরে →</small>ট্রান্সফর্মার ও LLM</a></div></main></div>
+<script>
+(function(){
+  var KEY='lwy-done';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=(n+' / '+total).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>
