@@ -1,27 +1,35 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>প্রথম মডেল: একটা সরলরেখা · জব্বার মিয়ার AI পাঠশালা</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><b>জব্বার মিয়ার AI পাঠশালা</b></div>
-<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="index.html">জব্বার মিয়ার <span>AI</span> পাঠশালা</a><small>গল্পে গল্পে মেশিন লার্নিং</small><ol><li class="part">শুরুর কথা</li>
-<li><a href="index.html"><b></b>ভূমিকা</a></li>
+<title>প্রথম মডেল: একটা সরলরেখা · জব্বার মিয়ার AI পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে AI আর মেশিন লার্নিং শেখো">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>জব্বার মিয়ার AI পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">জব্বার মিয়ার <span>AI</span> পাঠশালা</a><small>গল্পে গল্পে মেশিন লার্নিং</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
 <li class="part">প্রথম ভাগ · মডেল কী জিনিস</li>
-<li><a href="01-ai-ki.html"><b>১</b>AI আবার কী জিনিস?</a></li>
-<li><a href="02-data.html"><b>২</b>ডেটা: মডেলের খাবার</a></li>
-<li><a href="03-model.html" aria-current="page"><b>৩</b>প্রথম মডেল: সরলরেখা</a></li>
+<li><a data-page="01-ai-ki" href="01-ai-ki.html"><b>১</b><span>AI আবার কী জিনিস?</span></a></li>
+<li><a data-page="02-data" href="02-data.html"><b>২</b><span>ডেটা: মডেলের খাবার</span></a></li>
+<li><a data-page="03-model" href="03-model.html" aria-current="page"><b>৩</b><span>প্রথম মডেল: সরলরেখা</span></a></li>
 <li class="part">দ্বিতীয় ভাগ · যন্ত্র কীভাবে শেখে</li>
-<li><a href="04-loss.html"><b>৪</b>কতটা ভুল? লস</a></li>
-<li><a href="05-gradient.html"><b>৫</b>গ্রেডিয়েন্ট ডিসেন্ট</a></li>
-<li><a href="06-python.html"><b>৬</b>Python-এ প্রথম মডেল</a></li>
+<li><a data-page="04-loss" href="04-loss.html"><b>৪</b><span>কতটা ভুল? লস</span></a></li>
+<li><a data-page="05-gradient" href="05-gradient.html"><b>৫</b><span>গ্রেডিয়েন্ট ডিসেন্ট</span></a></li>
+<li><a data-page="06-python" href="06-python.html"><b>৬</b><span>Python-এ প্রথম মডেল</span></a></li>
 <li class="part">তৃতীয় ভাগ · সিদ্ধান্ত নেওয়া</li>
-<li><a href="07-classification.html"><b>৭</b>মিষ্টি না টক? ক্লাসিফিকেশন</a></li>
-<li><a href="08-overfitting.html"><b>৮</b>মুখস্থ বনাম বোঝা</a></li>
+<li><a data-page="07-classification" href="07-classification.html"><b>৭</b><span>মিষ্টি না টক? ক্লাসিফিকেশন</span></a></li>
+<li><a data-page="08-overfitting" href="08-overfitting.html"><b>৮</b><span>মুখস্থ বনাম বোঝা</span></a></li>
 <li class="part">চতুর্থ ভাগ · নিউরাল নেটওয়ার্ক</li>
-<li><a href="09-neural-network.html"><b>৯</b>নিউরন থেকে নেটওয়ার্ক</a></li>
-<li><a href="10-backprop.html"><b>১০</b>ব্যাকপ্রপাগেশন</a></li>
+<li><a data-page="09-neural-network" href="09-neural-network.html"><b>৯</b><span>নিউরন থেকে নেটওয়ার্ক</span></a></li>
+<li><a data-page="10-backprop" href="10-backprop.html"><b>১০</b><span>ব্যাকপ্রপাগেশন</span></a></li>
 <li class="part">পঞ্চম ভাগ · নিজের মডেল</li>
-<li><a href="11-project.html"><b>১১</b>প্রজেক্ট: অঙ্ক চেনা</a></li>
-<li><a href="12-tuning.html"><b>১২</b>টিউনিং</a></li>
-<li><a href="13-next.html"><b>১৩</b>এরপর কোথায়?</a></li></ol>
-<p style="margin-top:20px"><a href="../index.html">রবার্টের বিজ্ঞানমেলা →</a><br><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/jabbar.ipynb">সব কোড Colab-এ চালাও →</a></p></nav>
+<li><a data-page="11-project" href="11-project.html"><b>১১</b><span>প্রজেক্ট: অঙ্ক চেনা</span></a></li>
+<li><a data-page="12-tuning" href="12-tuning.html"><b>১২</b><span>টিউনিং</span></a></li>
+<li><a data-page="13-next" href="13-next.html"><b>১৩</b><span>এরপর কোথায়?</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-matrix" href="t-1-matrix.html"><b>◆</b><span>ভেক্টর ও ম্যাট্রিক্স</span></a></li>
+<li><a data-page="t-2-derivative" href="t-2-derivative.html"><b>◆</b><span>ডেরিভেটিভ ও চেইন রুল</span></a></li>
+<li><a data-page="t-3-probability" href="t-3-probability.html"><b>◆</b><span>সম্ভাবনা, exp ও log</span></a></li>
+<li><a data-page="t-4-network" href="t-4-network.html"><b>◆</b><span>নেটওয়ার্কের ভেতরে</span></a></li>
+<li><a data-page="t-5-optimizer" href="t-5-optimizer.html"><b>◆</b><span>অপ্টিমাইজার</span></a></li>
+<li><a data-page="t-6-cnn" href="t-6-cnn.html"><b>◆</b><span>CNN: ছবির নেটওয়ার্ক</span></a></li>
+<li><a data-page="t-7-transformer" href="t-7-transformer.html"><b>◆</b><span>ট্রান্সফর্মার ও LLM</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="../glossary.html">শব্দের মানে</a><a href="../story.html">রবার্টের বিজ্ঞানমেলা</a><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/jabbar.ipynb">সব কোড Colab-এ</a></p></nav>
 <main><div class="kicker">অধ্যায় ৩</div><h1>প্রথম মডেল: একটা সরলরেখা</h1><p class="subtitle">ওজন থেকে দাম, আর প্যারামিটার কী জিনিস</p><p>কাশেমের আনা কাগজে আটটা আমের হিসাব। রানা ওজনকে ১০০ দিয়ে ভাগ করে "শত গ্রাম" এককে লিখল, যাতে সংখ্যাগুলো ছোট থাকে (আগের অধ্যায়ের নরমালাইজেশন মনে আছে তো?)।</p>
 <table>
 <thead>
@@ -247,6 +255,36 @@
 <li>হাতে ঘোরানো যায় শুধু অল্প নব থাকলে। তাই আমাদের দরকার ভুল মাপার আর স্বয়ংক্রিয়ভাবে কমানোর নিয়ম।</li>
 </ul>
 </div>
-<p class="cliff">"আচ্ছা," জব্বার মিয়া বললেন, "তুই বললি ভুল মাপতে হবে। ভুল আবার মাপে কীভাবে? ভুল তো ভুলই।" রানা হাসল। "না চাচা। কেউ দুই টাকা ভুল করে, কেউ দুশো টাকা। দুটো এক জিনিস না।"</p><div class="pager"><a href="02-data.html"><small>← আগের অধ্যায়</small>ডেটা: মডেলের খাবার</a><a class="next" href="04-loss.html"><small>পরের অধ্যায় →</small>কতটা ভুল? লস</a></div></main></div>
-<script>document.querySelectorAll('nav.side a').forEach(a=>a.onclick=()=>document.querySelector('nav.side').classList.remove('open'))</script>
+<p class="cliff">"আচ্ছা," জব্বার মিয়া বললেন, "তুই বললি ভুল মাপতে হবে। ভুল আবার মাপে কীভাবে? ভুল তো ভুলই।" রানা হাসল। "না চাচা। কেউ দুই টাকা ভুল করে, কেউ দুশো টাকা। দুটো এক জিনিস না।"</p><section class="deep-box"><h2 id="deeper">আরও গভীরে যাও</h2><p>এই অধ্যায়ের ধারণাগুলো নিয়ে বিস্তারিত শাখা:</p><div class="deep-grid"><a class="deep-card" href="t-1-matrix.html"><b>ভেক্টর ও ম্যাট্রিক্স</b><small>সংখ্যার সারি আর সংখ্যার ছক দিয়ে কেন পুরো AI চলে</small></a></div></section><div class="done-row"><button id="done-btn" data-slug="03-model" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="02-data.html"><small>← আগে</small>ডেটা: মডেলের খাবার</a><a class="next" href="04-loss.html"><small>পরে →</small>কতটা ভুল? লস</a></div></main></div>
+<script>
+(function(){
+  var KEY='lwy-done';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=(n+' / '+total).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
 </body></html>

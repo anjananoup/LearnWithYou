@@ -1,0 +1,258 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>নিউরাল নেটওয়ার্কের ভেতরে · জব্বার মিয়ার AI পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে AI আর মেশিন লার্নিং শেখো">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>জব্বার মিয়ার AI পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">জব্বার মিয়ার <span>AI</span> পাঠশালা</a><small>গল্পে গল্পে মেশিন লার্নিং</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · মডেল কী জিনিস</li>
+<li><a data-page="01-ai-ki" href="01-ai-ki.html"><b>১</b><span>AI আবার কী জিনিস?</span></a></li>
+<li><a data-page="02-data" href="02-data.html"><b>২</b><span>ডেটা: মডেলের খাবার</span></a></li>
+<li><a data-page="03-model" href="03-model.html"><b>৩</b><span>প্রথম মডেল: সরলরেখা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · যন্ত্র কীভাবে শেখে</li>
+<li><a data-page="04-loss" href="04-loss.html"><b>৪</b><span>কতটা ভুল? লস</span></a></li>
+<li><a data-page="05-gradient" href="05-gradient.html"><b>৫</b><span>গ্রেডিয়েন্ট ডিসেন্ট</span></a></li>
+<li><a data-page="06-python" href="06-python.html"><b>৬</b><span>Python-এ প্রথম মডেল</span></a></li>
+<li class="part">তৃতীয় ভাগ · সিদ্ধান্ত নেওয়া</li>
+<li><a data-page="07-classification" href="07-classification.html"><b>৭</b><span>মিষ্টি না টক? ক্লাসিফিকেশন</span></a></li>
+<li><a data-page="08-overfitting" href="08-overfitting.html"><b>৮</b><span>মুখস্থ বনাম বোঝা</span></a></li>
+<li class="part">চতুর্থ ভাগ · নিউরাল নেটওয়ার্ক</li>
+<li><a data-page="09-neural-network" href="09-neural-network.html"><b>৯</b><span>নিউরন থেকে নেটওয়ার্ক</span></a></li>
+<li><a data-page="10-backprop" href="10-backprop.html"><b>১০</b><span>ব্যাকপ্রপাগেশন</span></a></li>
+<li class="part">পঞ্চম ভাগ · নিজের মডেল</li>
+<li><a data-page="11-project" href="11-project.html"><b>১১</b><span>প্রজেক্ট: অঙ্ক চেনা</span></a></li>
+<li><a data-page="12-tuning" href="12-tuning.html"><b>১২</b><span>টিউনিং</span></a></li>
+<li><a data-page="13-next" href="13-next.html"><b>১৩</b><span>এরপর কোথায়?</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-matrix" href="t-1-matrix.html"><b>◆</b><span>ভেক্টর ও ম্যাট্রিক্স</span></a></li>
+<li><a data-page="t-2-derivative" href="t-2-derivative.html"><b>◆</b><span>ডেরিভেটিভ ও চেইন রুল</span></a></li>
+<li><a data-page="t-3-probability" href="t-3-probability.html"><b>◆</b><span>সম্ভাবনা, exp ও log</span></a></li>
+<li><a data-page="t-4-network" href="t-4-network.html" aria-current="page"><b>◆</b><span>নেটওয়ার্কের ভেতরে</span></a></li>
+<li><a data-page="t-5-optimizer" href="t-5-optimizer.html"><b>◆</b><span>অপ্টিমাইজার</span></a></li>
+<li><a data-page="t-6-cnn" href="t-6-cnn.html"><b>◆</b><span>CNN: ছবির নেটওয়ার্ক</span></a></li>
+<li><a data-page="t-7-transformer" href="t-7-transformer.html"><b>◆</b><span>ট্রান্সফর্মার ও LLM</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="../glossary.html">শব্দের মানে</a><a href="../story.html">রবার্টের বিজ্ঞানমেলা</a><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/jabbar.ipynb">সব কোড Colab-এ</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ৪</div><h1>নিউরাল নেটওয়ার্কের ভেতরে</h1><p class="subtitle">অ্যাক্টিভেশন, হারিয়ে যাওয়া ঢাল, শুরুর ওজন, গভীরতা আর ড্রপআউট</p><p class="backlinks">যুক্ত অধ্যায়: <a href="09-neural-network.html">অধ্যায় ৯: নিউরন থেকে নেটওয়ার্ক</a> · <a href="10-backprop.html">অধ্যায় ১০: ব্যাকপ্রপাগেশন</a> · <a href="11-project.html">অধ্যায় ১১: প্রজেক্ট: অঙ্ক চেনা</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p>নবম থেকে একাদশ অধ্যায় পড়ে নিজের নেটওয়ার্ক বানিয়েছ। এখন প্রশ্ন জাগছে: ReLU-ই কেন? শুরুর ওজন অত সাবধানে কেন? স্তর বাড়ালেই কি ভালো? এই পাতায় সেই উত্তরগুলো। পড়তে লাগবে ২৫ মিনিট।</p>
+</div>
+<h2 id="_1">১. অ্যাক্টিভেশন ফাংশনের পরিবার</h2>
+<p>নবম অধ্যায়ে দেখেছ, অ্যাক্টিভেশন ছাড়া সব স্তর মিলে একটা সরলরেখা। অ্যাক্টিভেশনই ভাঁজ আনে। কিন্তু অনেক রকম অ্যাক্টিভেশন আছে:</p>
+<figure>
+<svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<g transform="translate(10,10)"><rect width="145" height="140" fill="#fff" stroke="#e2ddd0"/><line x1="0" y1="70" x2="145" y2="70" stroke="#ccc"/><line x1="72" y1="0" x2="72" y2="140" stroke="#ccc"/>
+<path d="M5 128 C50 127 60 115 72 70 C84 25 94 13 140 12" fill="none" stroke="#0f6b5c" stroke-width="3"/><text x="72" y="165" text-anchor="middle" font-weight="700">সিগময়েড</text><text x="72" y="183" text-anchor="middle" fill="#5b6b67" font-size="12">০ থেকে ১</text></g>
+<g transform="translate(170,10)"><rect width="145" height="140" fill="#fff" stroke="#e2ddd0"/><line x1="0" y1="70" x2="145" y2="70" stroke="#ccc"/><line x1="72" y1="0" x2="72" y2="140" stroke="#ccc"/>
+<path d="M5 132 C45 131 58 120 72 70 C86 20 99 9 140 8" fill="none" stroke="#7b5cc4" stroke-width="3"/><text x="72" y="165" text-anchor="middle" font-weight="700">tanh</text><text x="72" y="183" text-anchor="middle" fill="#5b6b67" font-size="12">−১ থেকে ১</text></g>
+<g transform="translate(330,10)"><rect width="145" height="140" fill="#fff" stroke="#e2ddd0"/><line x1="0" y1="70" x2="145" y2="70" stroke="#ccc"/><line x1="72" y1="0" x2="72" y2="140" stroke="#ccc"/>
+<path d="M5 70 L72 70 L140 5" fill="none" stroke="#c0561f" stroke-width="3"/><text x="72" y="165" text-anchor="middle" font-weight="700">ReLU</text><text x="72" y="183" text-anchor="middle" fill="#5b6b67" font-size="12">max(0, z)</text></g>
+<g transform="translate(490,10)"><rect width="145" height="140" fill="#fff" stroke="#e2ddd0"/><line x1="0" y1="70" x2="145" y2="70" stroke="#ccc"/><line x1="72" y1="0" x2="72" y2="140" stroke="#ccc"/>
+<path d="M5 77 L72 70 L140 5" fill="none" stroke="#1f2d2b" stroke-width="3"/><text x="72" y="165" text-anchor="middle" font-weight="700">লিকি ReLU</text><text x="72" y="183" text-anchor="middle" fill="#5b6b67" font-size="12">ঋণাত্মকে একটু ঢাল</text></g>
+</svg>
+<figcaption>চারটা জনপ্রিয় অ্যাক্টিভেশন ফাংশন।</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>অ্যাক্টিভেশন</th>
+<th>সূত্র</th>
+<th>ভালো দিক</th>
+<th>সমস্যা</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>সিগময়েড</strong></td>
+<td>1/(1+e⁻ᶻ)</td>
+<td>ফল সম্ভাবনার মতো পড়া যায়</td>
+<td>দুই প্রান্তে ঢাল প্রায় শূন্য</td>
+</tr>
+<tr>
+<td><strong>tanh</strong></td>
+<td>(eᶻ − e⁻ᶻ)/(eᶻ + e⁻ᶻ)</td>
+<td>শূন্যকে কেন্দ্র করে, সিগময়েডের চেয়ে ভালো</td>
+<td>একই প্রান্ত-সমস্যা</td>
+</tr>
+<tr>
+<td><strong>ReLU</strong></td>
+<td>max(0, z)</td>
+<td>হিসাব খুব সহজ, ধনাত্মকে ঢাল সব সময় ১</td>
+<td>নিউরন "মরে" যেতে পারে</td>
+</tr>
+<tr>
+<td><strong>লিকি ReLU</strong></td>
+<td>z &gt; ০ হলে z, নইলে ০.০১z</td>
+<td>মরে না</td>
+<td>একটু বেশি হিসাব</td>
+</tr>
+<tr>
+<td><strong>GELU</strong></td>
+<td>ReLU-এর মসৃণ সংস্করণ</td>
+<td>ট্রান্সফর্মারে প্রচলিত</td>
+<td>হিসাব ভারী</td>
+</tr>
+</tbody>
+</table>
+<p><strong>কোথায় কোনটা:</strong></p>
+<ul>
+<li><strong>হিডেন স্তরে:</strong> আজকাল প্রায় সব সময় ReLU বা তার কোনো আত্মীয় (লিকি ReLU, GELU)।</li>
+<li><strong>আউটপুট স্তরে:</strong> কাজ অনুযায়ী। দুই দলের ক্লাসিফিকেশনে সিগময়েড, বহু দলে সফটম্যাক্স, রিগ্রেশনে (আমের দাম) কোনো অ্যাক্টিভেশনই না, কারণ উত্তর যেকোনো সংখ্যা হতে পারে।</li>
+</ul>
+<h2 id="_2">২. হারিয়ে যাওয়া ঢাল: কেন সিগময়েড হিডেন স্তর থেকে বাদ পড়ল</h2>
+<p>একসময় সব হিডেন স্তরে সিগময়েড ব্যবহার হতো। তারপর গবেষকরা দেখলেন, স্তর বাড়ালেই নেটওয়ার্ক শিখতে পারছে না। কারণটা চেইন রুলে।</p>
+<p>সিগময়েডের ঢাল σ(z)·(1 − σ(z))। এর সর্বোচ্চ মান z = ০-তে, মাত্র <strong>০.২৫</strong>। z = ২-তে ০.১০৫, z = ৫-এ ০.০০৭।</p>
+<p>এখন পাঁচ স্তরের নেটওয়ার্ক ভাবো, প্রতিটা স্তরে সিগময়েড। দশম অধ্যায়ের ব্যাকপ্রপাগেশনে প্রতিটা স্তর পেরোনোর সময় দোষের খবর সেই স্তরের অ্যাক্টিভেশন-ঢাল দিয়ে গুণ হয়। সবচেয়ে ভালো অবস্থাতেও:</p>
+<p><strong>০.২৫ × ০.২৫ × ০.২৫ × ০.২৫ × ০.২৫ ≈ ০.০০১</strong></p>
+<p>প্রথম স্তরে পৌঁছাতে পৌঁছাতে খবর হাজার ভাগের এক ভাগ হয়ে গেছে। প্রথম স্তরের ওজনেরা প্রায় কিছুই শেখে না। এর নাম <strong>ভ্যানিশিং গ্রেডিয়েন্ট</strong> <em>(Vanishing Gradient)</em>, হারিয়ে যাওয়া ঢাল।</p>
+<p>জব্বার মিয়ার ভাষায়: "কানে কানে খবর পাঠানোর খেলার মতো। দশজন পেরোলে শেষজন আর কিছুই শোনে না।"</p>
+<p>ReLU-এর ধনাত্মক দিকে ঢাল ঠিক ১। ১ × ১ × ১ × ১ × ১ = ১। খবর হারায় না। এই সরল পরিবর্তনই ২০১০-এর দশকে গভীর নেটওয়ার্কের দরজা খুলে দিয়েছিল।</p>
+<p>উল্টো সমস্যাও আছে: ঢাল প্রতি স্তরে ১-এর বেশি দিয়ে গুণ হলে পেছনে যেতে যেতে বিস্ফোরিত হয়। এর নাম <strong>এক্সপ্লোডিং গ্রেডিয়েন্ট</strong> <em>(Exploding Gradient)</em>। লস হঠাৎ <code>nan</code> হয়ে গেলে প্রায়ই এটাই কারণ।</p>
+<h2 id="_3">৩. মরা নিউরন</h2>
+<p>ReLU-এর একটা দুর্বলতা আছে। দশম অধ্যায়ের "নিজে ভাবো" প্রশ্নে দেখেছিলে: z ঋণাত্মক হলে ReLU-এর ঢাল শূন্য। যদি কোনো নিউরনের ওজন এমন হয়ে যায় যে <strong>সব</strong> ইনপুটে z ঋণাত্মক, তাহলে সে আর কখনো জ্বলবে না, কখনো ঢাল পাবে না, কখনো শিখবে না। চিরকালের জন্য মৃত।</p>
+<p>সাধারণত ঘটে যখন শেখার হার খুব বড়: একটা বড় লাফ বায়াসকে অনেক ঋণাত্মক করে দেয়। দ্বাদশ অধ্যায়ে শেখার হার ২.০-তে নির্ভুলতা ১৬%-এ নেমে গিয়েছিল, এটাই অন্যতম কারণ।</p>
+<p>প্রতিকার: শেখার হার সাবধানে বাছা, ভালো শুরুর ওজন, বা লিকি ReLU (ঋণাত্মক দিকেও সামান্য ০.০১ ঢাল রাখে, তাই কখনো পুরো মরে না)।</p>
+<h2 id="_4">৪. শুরুর ওজন: কেন এত সাবধান</h2>
+<p>একাদশ অধ্যায়ে ওজন শুরু করেছিলাম এভাবে:</p>
+<pre><code class="language-python">W1 = r.normal(0, np.sqrt(2 / 64), (64, hidden))
+</code></pre>
+<p>তিনটা সম্ভাব্য ভুল দেখি:</p>
+<p><strong>ভুল ১: সব শূন্য।</strong> সব হিডেন নিউরন একই হিসাব করে, একই ঢাল পায়, চিরকাল যমজ থাকে। ReLU হলে আরও খারাপ: সব z = ০, সব নিউরন বন্ধ, কেউ শেখে না। একাদশ অধ্যায়ের দ্বিতীয় পরীক্ষায় এটাই দেখেছিলে।</p>
+<p><strong>ভুল ২: খুব বড় এলোমেলো মান</strong> (যেমন −১০ থেকে ১০)। প্রতিটা নিউরন ৬৪টা ইনপুট যোগ করে, তাই z হয়ে যায় বিশাল। পরের স্তরে আরও বিশাল। সফটম্যাক্সে একটা স্কোর বাকিদের চেয়ে এত বড় যে মডেল শুরুতেই প্রচণ্ড আত্মবিশ্বাসী আর ভুল। ঢাল বিস্ফোরিত হয়।</p>
+<p><strong>ভুল ৩: খুব ছোট মান</strong> (যেমন ০.০০০১)। সংকেত প্রতি স্তরে ছোট হতে হতে মিলিয়ে যায়। ঢালও।</p>
+<p><strong>সঠিক মাপ:</strong> লক্ষ্য হলো প্রতিটা স্তরের আউটপুট মোটামুটি ইনপুটের মতোই মাপের থাকুক, বাড়েও না, কমেও না। ইনপুট যত বেশি (n), প্রতিটা ওজন তত ছোট হওয়া উচিত, কারণ বেশি সংখ্যা যোগ হচ্ছে। হিসাব করে দেখা যায়:</p>
+<table>
+<thead>
+<tr>
+<th>অ্যাক্টিভেশন</th>
+<th>ওজনের মাপ (প্রমিত বিচ্যুতি)</th>
+<th>নাম</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tanh, সিগময়েড</td>
+<td>√(1/n)</td>
+<td>Xavier / Glorot</td>
+</tr>
+<tr>
+<td>ReLU</td>
+<td>√(2/n)</td>
+<td>He / Kaiming</td>
+</tr>
+</tbody>
+</table>
+<p>ReLU অর্ধেক মান শূন্য করে দেয়, তাই হারানো শক্তি পোষাতে ২ গুণ। আমাদের n = ৬৪, তাই √(২/৬৪) ≈ ০.১৮।</p>
+<h2 id="_5">৫. চওড়া নাকি গভীর?</h2>
+<p>দ্বাদশ অধ্যায়ে হিডেন নিউরন বাড়িয়ে দেখেছিলে, ৮ থেকে ৩২-এ অনেক লাভ, ৩২ থেকে ১২৮-এ অল্প। তাহলে আরও স্তর যোগ করলে কী হয়?</p>
+<p><strong>তাত্ত্বিক কথা:</strong> একটা মাত্র হিডেন স্তরের নেটওয়ার্ক, যথেষ্ট নিউরন থাকলে, প্রায় যেকোনো মসৃণ ফাংশন যতটা ইচ্ছা কাছাকাছি নকল করতে পারে। একে বলে <strong>ইউনিভার্সাল অ্যাপ্রক্সিমেশন</strong> <em>(Universal Approximation)</em>। নবম অধ্যায়ের "প্রতিটা ReLU একটা ভাঁজ" ছবি মনে করো: যথেষ্ট ভাঁজ থাকলে যেকোনো বাঁকা রেখা আঁকা যায়।</p>
+<p><strong>বাস্তব কথা:</strong> "যথেষ্ট" সংখ্যাটা কখনো কখনো অসম্ভব রকম বড়। গভীর নেটওয়ার্ক একই কাজ অনেক কম নিউরনে করতে পারে, কারণ প্রতিটা স্তর আগের স্তরের ধারণাগুলো <strong>জোড়া</strong> দিয়ে নতুন ধারণা বানায়:</p>
+<ul>
+<li>স্তর ১: ছোট দাগ, কোণ</li>
+<li>স্তর ২: দাগ জুড়ে বাঁক, বৃত্তের অংশ</li>
+<li>স্তর ৩: বাঁক জুড়ে চোখ, চাকা, পাতার আকার</li>
+<li>স্তর ৪: পুরো মুখ, গাড়ি, আম</li>
+</ul>
+<p>ঠিক যেমন অক্ষর জুড়ে শব্দ, শব্দ জুড়ে বাক্য। তাই ছবি আর ভাষার মতো জটিল কাজে গভীর নেটওয়ার্ক জেতে। তবে গভীর হলে শেখানো কঠিন হয় (হারানো ঢাল), তাই বিশেষ কৌশল লাগে, যেমন নিচের দুটো।</p>
+<h2 id="_6">৬. দুটো আধুনিক কৌশল</h2>
+<h3 id="_7">ড্রপআউট: এলোমেলোভাবে কিছু নিউরন ছুটি দাও</h3>
+<p>শেখার সময় প্রতিটা ধাপে এলোমেলোভাবে কিছু নিউরনকে (ধরো ২০%) শূন্য করে দাও। প্রতিবার আলাদা নিউরন। এর নাম <strong>ড্রপআউট</strong> <em>(Dropout)</em>।</p>
+<p>কেন কাজ করে? জব্বার মিয়ার আড়তের উপমা: যদি কাশেম জানে প্রতিদিন যেকোনো দুজন কর্মচারী ছুটিতে থাকতে পারে, তাহলে সবাইকে সব কাজ একটু একটু শিখে রাখতে হয়। কেউ একজনের ওপর পুরো নির্ভর করতে পারে না। নেটওয়ার্কেও তাই: কোনো একটা নিউরন একা কোনো নির্দিষ্ট উদাহরণ মুখস্থ করে রাখতে পারে না। ফলে <strong>ওভারফিটিং কমে</strong>।</p>
+<p>পরীক্ষার সময় (শেখা শেষে) সব নিউরন চালু থাকে।</p>
+<h3 id="_8">ব্যাচ নরমালাইজেশন আর রেসিডুয়াল সংযোগ</h3>
+<ul>
+<li><strong>নরমালাইজেশন স্তর</strong> <em>(Batch Norm, Layer Norm)</em>: প্রতিটা স্তরের আউটপুটকে মাঝপথে আবার মাপে নিয়ে আসে (গড় ০, ছড়ানো ১-এর কাছাকাছি)। দ্বিতীয় অধ্যায়ের নরমালাইজেশন, শুধু প্রতিটা স্তরে। শেখা দ্রুত আর স্থির হয়।</li>
+<li><strong>রেসিডুয়াল সংযোগ</strong> <em>(Residual / Skip Connection)</em>: একটা স্তরের ইনপুট সরাসরি তার আউটপুটের সঙ্গে যোগ করে দাও: আউটপুট = স্তর(x) + x। এতে ঢালের জন্য একটা "এক্সপ্রেসওয়ে" তৈরি হয়, যা স্তরগুলোকে পাশ কাটিয়ে সরাসরি পেছনে যায়। এই কৌশলেই ১০০+ স্তরের নেটওয়ার্ক শেখানো সম্ভব হয়েছে। প্রায় প্রতিটা আধুনিক মডেলে, ট্রান্সফর্মারেও, এটা আছে।</li>
+</ul>
+<h2 id="_9">৭. প্যারামিটার গোনা</h2>
+<p>একটা স্তর যার n ইনপুট আর m নিউরন: <strong>n × m ওজন + m বায়াস</strong>।</p>
+<table>
+<thead>
+<tr>
+<th>নেটওয়ার্ক</th>
+<th>হিসাব</th>
+<th>প্যারামিটার</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>আমাদের প্রজেক্ট</td>
+<td>৬৪×৩২+৩২ + ৩২×১০+১০</td>
+<td>২,৪১০</td>
+</tr>
+<tr>
+<td>চূড়ান্ত মডেল</td>
+<td>৬৪×১২৮+১২৮ + ১২৮×১০+১০</td>
+<td>৯,৬১০</td>
+</tr>
+<tr>
+<td>২৮×২৮ ছবি, ৫১২-৫১২-১০</td>
+<td>৭৮৪×৫১২+৫১২ + ৫১২×৫১২+৫১২ + ৫১২×১০+১০</td>
+<td>প্রায় ৬.৭ লাখ</td>
+</tr>
+<tr>
+<td>বড় ভাষা মডেল</td>
+<td>...</td>
+<td>কয়েকশো কোটি থেকে লাখ কোটি</td>
+</tr>
+</tbody>
+</table>
+<div class="box think">
+<p><span class="t">নিজে পরীক্ষা করো</span></p>
+<p>একাদশ অধ্যায়ের কোডে:</p>
+<ol>
+<li>
+<p><code>np.maximum(0, z1)</code> বদলে সিগময়েড <code>1 / (1 + np.exp(-z1))</code> দাও। <code>backward</code>-এ <code>(z1 &gt; 0)</code> বদলে <code>h * (1 - h)</code> দাও (সিগময়েডের ঢাল)। একই সেটিংয়ে কত নির্ভুলতা আসে? শেখা দ্রুত না ধীর?</p>
+</li>
+<li>
+<p><code>init</code>-এ <code>np.sqrt(2 / 64)</code> বদলে <code>5</code> দাও (খুব বড় ওজন)। প্রথম ইপকের লস কত? তারপর <code>0.001</code> দাও (খুব ছোট)।</p>
+</li>
+</ol>
+<details>
+<summary>কী হওয়ার কথা</summary>
+
+১. কাজ করবে, কিন্তু অনেক ধীরে। ৩০ ইপক পরে ভ্যালিডেশন লস প্রায় ০.৩৬ (ReLU-তে ০.১২), নির্ভুলতা প্রায় ৯৪% (ReLU-তে ৯৭%)। ঢাল সর্বোচ্চ ০.২৫ বলে প্রতিটা ধাপ ছোট।
+
+২. ওজন ৫ হলে লস লাফাতে থাকে (প্রথম পাঁচ ইপকে ৫.৫, ৬.৬, ১.৮, ৪.৫, ১.৯), আর শেষে ভ্যালিডেশন লস ০.৬৮-এর নিচে নামে না। ০.০০১ হলে আশ্চর্যজনকভাবে প্রায় ঠিকঠাক শেখে (শেষ লস ০.১৩), কারণ আমাদের নেটওয়ার্কে মাত্র একটা হিডেন স্তর, সংকেত মিলিয়ে যাওয়ার মতো জায়গা নেই। দশ-বিশ স্তরের নেটওয়ার্কে খুব ছোট ওজন সংকেতকে প্রায় শূন্যে নামিয়ে দেয়। শুরুর ওজনের গুরুত্ব গভীর নেটওয়ার্কেই সবচেয়ে বেশি টের পাওয়া যায়।
+</details>
+</div>
+<div class="box sum">
+<p><span class="t">সারকথা</span></p>
+<ul>
+<li>হিডেন স্তরে <strong>ReLU</strong> (বা লিকি ReLU, GELU)। আউটপুটে কাজ অনুযায়ী: সিগময়েড, সফটম্যাক্স, বা কিছুই না।</li>
+<li>সিগময়েডের ঢাল সর্বোচ্চ ০.২৫, তাই গভীর নেটওয়ার্কে ঢাল হারিয়ে যায় (<strong>ভ্যানিশিং গ্রেডিয়েন্ট</strong>)। ReLU-এর ঢাল ১।</li>
+<li>ReLU নিউরন <strong>মরে</strong> যেতে পারে, বিশেষত বড় শেখার হারে।</li>
+<li>শুরুর ওজন: শূন্য না, খুব বড় না, খুব ছোট না। ReLU-এর জন্য <strong>He</strong>: √(২/n)।</li>
+<li>গভীর নেটওয়ার্ক স্তরে স্তরে ধারণা জোড়া দেয়। <strong>ড্রপআউট</strong> ওভারফিটিং কমায়, <strong>নরমালাইজেশন</strong> আর <strong>রেসিডুয়াল সংযোগ</strong> গভীর নেটওয়ার্ক শেখানো সম্ভব করে।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-4-network" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-3-probability.html"><small>← আগে</small>সম্ভাবনা, exp ও log</a><a class="next" href="t-5-optimizer.html"><small>পরে →</small>অপ্টিমাইজার</a></div></main></div>
+<script>
+(function(){
+  var KEY='lwy-done';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=(n+' / '+total).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>

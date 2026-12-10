@@ -1,0 +1,230 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>অপ্টিমাইজার: SGD থেকে Adam · জব্বার মিয়ার AI পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে AI আর মেশিন লার্নিং শেখো">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>জব্বার মিয়ার AI পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">জব্বার মিয়ার <span>AI</span> পাঠশালা</a><small>গল্পে গল্পে মেশিন লার্নিং</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · মডেল কী জিনিস</li>
+<li><a data-page="01-ai-ki" href="01-ai-ki.html"><b>১</b><span>AI আবার কী জিনিস?</span></a></li>
+<li><a data-page="02-data" href="02-data.html"><b>২</b><span>ডেটা: মডেলের খাবার</span></a></li>
+<li><a data-page="03-model" href="03-model.html"><b>৩</b><span>প্রথম মডেল: সরলরেখা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · যন্ত্র কীভাবে শেখে</li>
+<li><a data-page="04-loss" href="04-loss.html"><b>৪</b><span>কতটা ভুল? লস</span></a></li>
+<li><a data-page="05-gradient" href="05-gradient.html"><b>৫</b><span>গ্রেডিয়েন্ট ডিসেন্ট</span></a></li>
+<li><a data-page="06-python" href="06-python.html"><b>৬</b><span>Python-এ প্রথম মডেল</span></a></li>
+<li class="part">তৃতীয় ভাগ · সিদ্ধান্ত নেওয়া</li>
+<li><a data-page="07-classification" href="07-classification.html"><b>৭</b><span>মিষ্টি না টক? ক্লাসিফিকেশন</span></a></li>
+<li><a data-page="08-overfitting" href="08-overfitting.html"><b>৮</b><span>মুখস্থ বনাম বোঝা</span></a></li>
+<li class="part">চতুর্থ ভাগ · নিউরাল নেটওয়ার্ক</li>
+<li><a data-page="09-neural-network" href="09-neural-network.html"><b>৯</b><span>নিউরন থেকে নেটওয়ার্ক</span></a></li>
+<li><a data-page="10-backprop" href="10-backprop.html"><b>১০</b><span>ব্যাকপ্রপাগেশন</span></a></li>
+<li class="part">পঞ্চম ভাগ · নিজের মডেল</li>
+<li><a data-page="11-project" href="11-project.html"><b>১১</b><span>প্রজেক্ট: অঙ্ক চেনা</span></a></li>
+<li><a data-page="12-tuning" href="12-tuning.html"><b>১২</b><span>টিউনিং</span></a></li>
+<li><a data-page="13-next" href="13-next.html"><b>১৩</b><span>এরপর কোথায়?</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-matrix" href="t-1-matrix.html"><b>◆</b><span>ভেক্টর ও ম্যাট্রিক্স</span></a></li>
+<li><a data-page="t-2-derivative" href="t-2-derivative.html"><b>◆</b><span>ডেরিভেটিভ ও চেইন রুল</span></a></li>
+<li><a data-page="t-3-probability" href="t-3-probability.html"><b>◆</b><span>সম্ভাবনা, exp ও log</span></a></li>
+<li><a data-page="t-4-network" href="t-4-network.html"><b>◆</b><span>নেটওয়ার্কের ভেতরে</span></a></li>
+<li><a data-page="t-5-optimizer" href="t-5-optimizer.html" aria-current="page"><b>◆</b><span>অপ্টিমাইজার</span></a></li>
+<li><a data-page="t-6-cnn" href="t-6-cnn.html"><b>◆</b><span>CNN: ছবির নেটওয়ার্ক</span></a></li>
+<li><a data-page="t-7-transformer" href="t-7-transformer.html"><b>◆</b><span>ট্রান্সফর্মার ও LLM</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="../glossary.html">শব্দের মানে</a><a href="../story.html">রবার্টের বিজ্ঞানমেলা</a><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/jabbar.ipynb">সব কোড Colab-এ</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ৫</div><h1>অপ্টিমাইজার: SGD থেকে Adam</h1><p class="subtitle">পাহাড় থেকে নামার আরও বুদ্ধিমান উপায়</p><p class="backlinks">যুক্ত অধ্যায়: <a href="05-gradient.html">অধ্যায় ৫: গ্রেডিয়েন্ট ডিসেন্ট</a> · <a href="11-project.html">অধ্যায় ১১: প্রজেক্ট: অঙ্ক চেনা</a> · <a href="12-tuning.html">অধ্যায় ১২: টিউনিং</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p>পঞ্চম অধ্যায়ের গ্রেডিয়েন্ট ডিসেন্ট আর একাদশ অধ্যায়ের মিনি-ব্যাচ SGD বুঝেছ। এখন জানতে চাও আসল প্রজেক্টে কেন সবাই "Adam" ব্যবহার করে, আর শেখার হার কেন সময়ের সঙ্গে বদলানো হয়। পড়তে লাগবে ২০ মিনিট।</p>
+</div>
+<p>গ্রেডিয়েন্ট ডিসেন্টের নিয়ম আমরা জানি: প্রতিটা ধাপে ঢালের উল্টো দিকে এক পা। প্যারামিটারকে কীভাবে সরানো হবে, সেই নিয়মকে বলে <strong>অপ্টিমাইজার</strong> <em>(Optimizer)</em>। সাধারণ গ্রেডিয়েন্ট ডিসেন্ট সবচেয়ে সরল অপ্টিমাইজার। কিন্তু এর একটা বড় দুর্বলতা আছে।</p>
+<h2 id="_1">১. সরু উপত্যকার সমস্যা</h2>
+<p>চতুর্থ অধ্যায়ে লসের গ্রাফ ছিল একটা সুন্দর গোল বাটি। বাস্তবে প্রায়ই সেটা হয় একটা <strong>লম্বা সরু খাদ</strong>: এক দিকে খুব খাড়া, অন্য দিকে প্রায় সমতল।</p>
+<p>উদাহরণ: দুটো প্যারামিটার, লস = ½(w₁² + ১০০·w₂²)। w₂-এর দিকে ঢাল w₁-এর চেয়ে ১০০ গুণ খাড়া। শুরু w₁ = ১০, w₂ = ১।</p>
+<figure>
+<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<g fill="none" stroke="#e2ddd0" stroke-width="1.5"><ellipse cx="300" cy="130" rx="260" ry="40"/><ellipse cx="300" cy="130" rx="190" ry="29"/><ellipse cx="300" cy="130" rx="120" ry="18"/><ellipse cx="300" cy="130" rx="50" ry="8"/></g>
+<circle cx="300" cy="130" r="5" fill="#0f6b5c"/><text x="300" y="155" text-anchor="middle" fill="#0f6b5c" font-size="12">তলা</text>
+<polyline points="540,90 515,168 492,96 470,163 450,100 432,159 415,104 400,155 386,108 373,151 361,112 350,147 340,116" fill="none" stroke="#c0561f" stroke-width="2"/>
+<text x="470" y="200" fill="#c0561f">সাধারণ SGD: এদিক-ওদিক দোলে</text>
+<path d="M540 90 C500 145 430 128 380 130 C350 131 320 130 302 130" fill="none" stroke="#7b5cc4" stroke-width="3"/>
+<text x="330" y="80" fill="#7b5cc4">মোমেন্টাম: দোলা কমে, সোজা এগোয়</text>
+<circle cx="540" cy="90" r="5" fill="#1f2d2b"/><text x="548" y="85">শুরু</text>
+</svg>
+<figcaption>সরু খাদের ওপর থেকে দেখা (রেখাগুলো সমান লসের)। সাধারণ গ্রেডিয়েন্ট ডিসেন্ট খাড়া দেয়াল থেকে দেয়ালে দোলে, আর লম্বা দিকে খুব ধীরে এগোয়।</figcaption>
+</figure>
+
+<p>সমস্যাটা হলো শেখার হার। খাড়া দিকে (w₂) বড় হার দিলে উল্টো দেয়ালে ছিটকে পড়ে, ফেটে যায়। তাই হার রাখতে হয় ছোট, ০.০১৯-এর নিচে। কিন্তু তখন সমতল দিকে (w₁) প্রতি ধাপে মাত্র ২% এগোয়।</p>
+<p>হিসাব করলে: লস ০.০১-এর নিচে নামতে সাধারণ গ্রেডিয়েন্ট ডিসেন্টের লাগে <strong>২২৩ ধাপ</strong> (হার ০.০১৯-এ, যা সর্বোচ্চ সম্ভব)। হার ০.০২১ দিলেই ফেটে যায়।</p>
+<h2 id="_2">২. মোমেন্টাম: গড়িয়ে চলা বল</h2>
+<p>জব্বার মিয়া বললেন, "পাহাড় থেকে একটা ভারী বল গড়িয়ে দিলে কী হয়? সে প্রতিটা খাঁজে থামে না। গতি জমিয়ে রাখে।"</p>
+<p>এটাই <strong>মোমেন্টাম</strong> <em>(Momentum)</em>। প্রতিটা ধাপে শুধু এখনকার ঢাল দেখে না, আগের ধাপগুলোর দিকটাও মনে রাখে:</p>
+<div class="box math">
+<p><span class="t">মোমেন্টাম</span></p>
+<p><strong>v = β·v + ঢাল</strong> (গতি = পুরোনো গতির বেশিরভাগ + নতুন ঢাল)</p>
+<p><strong>w = w − হার·v</strong></p>
+<p>β সাধারণত ০.৯। মানে আগের গতির ৯০% থেকে যায়।</p>
+</div>
+<p>কেন কাজ করে? খাড়া দিকে ঢাল একবার ডানে, একবার বাঁয়ে। গড় করলে কেটে যায়, দোলা কমে। লম্বা দিকে ঢাল প্রতিবার একই দিকে। গড় করলে জমতে থাকে, গতি বাড়ে।</p>
+<p>একই সমস্যায় মোমেন্টাম লাগে <strong>৮৩ ধাপ</strong>। প্রায় তিন গুণ দ্রুত।</p>
+<h2 id="adam">৩. Adam: প্রতিটা প্যারামিটারের আলাদা হার</h2>
+<p>মোমেন্টাম দোলা কমায়, কিন্তু সব প্যারামিটারের জন্য একই শেখার হার। আরও ভালো হয় যদি প্রতিটা প্যারামিটার নিজের মাপে পা ফেলে: খাড়া দিকে ছোট পা, সমতল দিকে বড় পা।</p>
+<p><strong>Adam</strong> <em>(Adaptive Moment Estimation)</em> ঠিক এটা করে। প্রতিটা প্যারামিটারের জন্য দুটো জিনিস মনে রাখে:</p>
+<ol>
+<li><strong>ঢালের গড়</strong> (m): মোমেন্টামের মতো, কোন দিকে যাচ্ছি।</li>
+<li><strong>ঢালের বর্গের গড়</strong> (s): ঢাল সাধারণত কত বড়।</li>
+</ol>
+<p>তারপর পা ফেলে: <strong>w = w − হার × m ÷ √s</strong></p>
+<p>যে প্যারামিটারের ঢাল সব সময় বড় (খাড়া দিক), তার √s বড়, তাই পা ছোট। যার ঢাল ছোট (সমতল দিক), তার √s ছোট, তাই পা বড়। প্রতিটা দিক নিজে নিজে মানিয়ে নেয়।</p>
+<p>একই সমস্যায় Adam লাগে <strong>৫৪ ধাপ</strong>।</p>
+<table>
+<thead>
+<tr>
+<th>অপ্টিমাইজার</th>
+<th>ধাপ (লস &lt; ০.০১)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>সাধারণ গ্রেডিয়েন্ট ডিসেন্ট (হার ০.০১৯)</td>
+<td>২২৩</td>
+</tr>
+<tr>
+<td>মোমেন্টাম (হার ০.০১, β = ০.৯)</td>
+<td>৮৩</td>
+</tr>
+<tr>
+<td>Adam (হার ০.৫)</td>
+<td>৫৪</td>
+</tr>
+</tbody>
+</table>
+<div class="box math">
+<p><span class="t">Adam-এর পুরো নিয়ম (সাহসীদের জন্য)</span></p>
+<p>প্রতি ধাপ t-তে, প্রতিটা প্যারামিটারের জন্য, ঢাল g:</p>
+<ul>
+<li>m = ০.৯·m + ০.১·g</li>
+<li>s = ০.৯৯৯·s + ০.০০১·g²</li>
+<li>m̂ = m ÷ (১ − ০.৯ᵗ), ŝ = s ÷ (১ − ০.৯৯৯ᵗ) (শুরুতে m আর s শূন্যের দিকে ঝুঁকে থাকে, এই ভাগ সেটা ঠিক করে)</li>
+<li>w = w − হার × m̂ ÷ (√ŝ + ০.০০০০০০০১)</li>
+</ul>
+<p>শেষের ছোট সংখ্যাটা শূন্য দিয়ে ভাগ এড়াতে।</p>
+</div>
+<p>আর কোডে? PyTorch-এ শুধু একটা শব্দ বদল:</p>
+<pre><code class="language-python">opt = torch.optim.SGD(model.parameters(), lr=0.5)               # আগে
+opt = torch.optim.Adam(model.parameters(), lr=0.001)            # এখন
+</code></pre>
+<p>Adam-এর জন্য ০.০০১ একটা প্রচলিত শুরুর হার, আর প্রায়ই খুব একটা টিউন না করেই ভালো কাজ করে। এজন্যই এটা এত জনপ্রিয়।</p>
+<h2 id="_3">৪. নিজে তুলনা করো</h2>
+<pre><code class="language-python">import numpy as np
+
+def grad(p):                       # লস = ½(w1² + 100·w2²) এর ঢাল
+    return np.array([p[0], 100 * p[1]])
+def loss(p):
+    return 0.5 * (p[0]**2 + 100 * p[1]**2)
+
+def run(kind, lr, beta=0.9):
+    p = np.array([10.0, 1.0]); v = np.zeros(2); m = np.zeros(2); s = np.zeros(2)
+    for t in range(1, 5001):
+        g = grad(p)
+        if kind == &quot;sgd&quot;:
+            p = p - lr * g
+        elif kind == &quot;momentum&quot;:
+            v = beta * v + g
+            p = p - lr * v
+        else:                      # adam
+            m = 0.9 * m + 0.1 * g
+            s = 0.999 * s + 0.001 * g * g
+            m_hat = m / (1 - 0.9**t); s_hat = s / (1 - 0.999**t)
+            p = p - lr * m_hat / (np.sqrt(s_hat) + 1e-8)
+        if not np.isfinite(loss(p)) or loss(p) &gt; 1e9:
+            return &quot;ফেটে গেছে&quot;
+        if loss(p) &lt; 0.01:
+            return t
+    return &quot;৫০০০ ধাপেও হয়নি&quot;
+
+print(&quot;SGD 0.019:&quot;, run(&quot;sgd&quot;, 0.019))
+print(&quot;SGD 0.021:&quot;, run(&quot;sgd&quot;, 0.021))
+print(&quot;মোমেন্টাম:&quot;, run(&quot;momentum&quot;, 0.01))
+print(&quot;Adam:&quot;, run(&quot;adam&quot;, 0.5))
+</code></pre>
+<pre><code class="language-text">SGD 0.019: 223
+SGD 0.021: ফেটে গেছে
+মোমেন্টাম: 83
+Adam: 54
+</code></pre>
+<p>হার আর β বদলে খেলো। মোমেন্টামে β = ০ দিলে কী হয়? (ইঙ্গিত: তখন এটা সাধারণ SGD।)</p>
+<h2 id="_4">৫. শেখার হার সময়ের সঙ্গে বদলানো</h2>
+<p>পঞ্চম অধ্যায়ে দেখেছিলে বড় হার দ্রুত কিন্তু তলার কাছে এসে লাফায়, ছোট হার স্থির কিন্তু ধীর। দুটোর সুবিধা একসঙ্গে পাওয়ার উপায়: <strong>শুরুতে বড় হার, পরে ধীরে ধীরে কমাও।</strong> একে বলে <strong>লার্নিং রেট শিডিউল</strong> <em>(Learning Rate Schedule)</em>।</p>
+<p>জব্বার মিয়ার উপমা: "ঢাকা যাওয়ার সময় হাইওয়েতে জোরে চালাও। শহরে ঢুকে আস্তে। নিজের গলিতে এসে আরও আস্তে, যাতে ঠিক দরজার সামনে থামতে পারো।"</p>
+<p>প্রচলিত শিডিউল:</p>
+<table>
+<thead>
+<tr>
+<th>শিডিউল</th>
+<th>কীভাবে</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>স্টেপ</strong></td>
+<td>প্রতি কয়েক ইপক পরে হার অর্ধেক বা দশ ভাগের এক ভাগ</td>
+</tr>
+<tr>
+<td><strong>কোসাইন</strong></td>
+<td>মসৃণ বাঁকা রেখায় শুরু থেকে প্রায় শূন্যে নামে</td>
+</tr>
+<tr>
+<td><strong>ওয়ার্মআপ</strong></td>
+<td>একদম শুরুতে কয়েকশো ধাপ খুব ছোট হার থেকে ধীরে বাড়িয়ে তোলো, তারপর কমাও। শুরুর এলোমেলো ওজনে বড় লাফ বিপজ্জনক বলে। বড় ভাষা মডেলে প্রায় সব সময় ব্যবহার হয়।</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">৬. ব্যাচের মাপ আবার</h2>
+<p>দ্বাদশ অধ্যায়ে দেখেছিলে ব্যাচ ৮ আর ৩২ প্রায় সমান, ১২০০ অনেক খারাপ। একটু গভীরে:</p>
+<ul>
+<li><strong>পুরো ডেটা একবারে</strong> (ব্যাচ = সব): ঢাল নিখুঁত, কিন্তু প্রতি ইপকে মাত্র একটা ধাপ। বড় ডেটায় মেমরিতে আঁটে না।</li>
+<li><strong>একটা একটা উদাহরণ</strong> (ব্যাচ = ১): প্রতি উদাহরণে একটা ধাপ, খুব দ্রুত, কিন্তু ঢাল খুব এলোমেলো। আর কম্পিউটার (বিশেষত GPU) একসঙ্গে অনেক হিসাব করার ক্ষমতা কাজে লাগাতে পারে না।</li>
+<li><strong>মিনি-ব্যাচ</strong> (৩২ থেকে কয়েক হাজার): মাঝামাঝি। সবাই এটাই ব্যবহার করে।</li>
+</ul>
+<p>মজার ব্যাপার, মিনি-ব্যাচের এলোমেলোতা কিছুটা উপকারীও। ঢালে একটু "কাঁপুনি" থাকলে মডেল ছোট অগভীর গর্তে আটকে না থেকে বেরিয়ে আসতে পারে, আর প্রায়ই নতুন ডেটায় একটু ভালো করে।</p>
+<div class="box sum">
+<p><span class="t">সারকথা</span></p>
+<ul>
+<li><strong>অপ্টিমাইজার</strong> ঠিক করে ঢাল দেখে প্যারামিটার কীভাবে সরবে।</li>
+<li>সরু খাদে সাধারণ গ্রেডিয়েন্ট ডিসেন্ট দোলে আর ধীরে এগোয়।</li>
+<li><strong>মোমেন্টাম</strong> আগের গতি মনে রাখে: দোলা কমে, একই দিকে গতি জমে।</li>
+<li><strong>Adam</strong> প্রতিটা প্যারামিটারের নিজের হার বানায় (ঢালের গড় ÷ ঢালের মাপ)। প্রায় সব জায়গায় ভালো শুরু।</li>
+<li><strong>লার্নিং রেট শিডিউল</strong>: শুরুতে বড়, শেষে ছোট। বড় মডেলে শুরুতে <strong>ওয়ার্মআপ</strong>।</li>
+<li><strong>মিনি-ব্যাচ</strong> গতি আর স্থিরতার মাঝামাঝি।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-5-optimizer" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-4-network.html"><small>← আগে</small>নেটওয়ার্কের ভেতরে</a><a class="next" href="t-6-cnn.html"><small>পরে →</small>CNN: ছবির নেটওয়ার্ক</a></div></main></div>
+<script>
+(function(){
+  var KEY='lwy-done';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=(n+' / '+total).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>

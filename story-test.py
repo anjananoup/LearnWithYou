@@ -6,7 +6,7 @@ with sync_playwright() as pw:
  p=b.new_page(has_touch=True)
  errors=[]
  p.on("pageerror",lambda e:errors.append(str(e)))
- url=Path("index.html").resolve().as_uri()
+ url=Path("story.html").resolve().as_uri()
  for width in [320,360,390,1200]:
   p.set_viewport_size(dict(width=width,height=800))
   p.goto(url+"#story-1")

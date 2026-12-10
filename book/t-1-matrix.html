@@ -1,0 +1,332 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ভেক্টর আর ম্যাট্রিক্স · জব্বার মিয়ার AI পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে AI আর মেশিন লার্নিং শেখো">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>জব্বার মিয়ার AI পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">জব্বার মিয়ার <span>AI</span> পাঠশালা</a><small>গল্পে গল্পে মেশিন লার্নিং</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · মডেল কী জিনিস</li>
+<li><a data-page="01-ai-ki" href="01-ai-ki.html"><b>১</b><span>AI আবার কী জিনিস?</span></a></li>
+<li><a data-page="02-data" href="02-data.html"><b>২</b><span>ডেটা: মডেলের খাবার</span></a></li>
+<li><a data-page="03-model" href="03-model.html"><b>৩</b><span>প্রথম মডেল: সরলরেখা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · যন্ত্র কীভাবে শেখে</li>
+<li><a data-page="04-loss" href="04-loss.html"><b>৪</b><span>কতটা ভুল? লস</span></a></li>
+<li><a data-page="05-gradient" href="05-gradient.html"><b>৫</b><span>গ্রেডিয়েন্ট ডিসেন্ট</span></a></li>
+<li><a data-page="06-python" href="06-python.html"><b>৬</b><span>Python-এ প্রথম মডেল</span></a></li>
+<li class="part">তৃতীয় ভাগ · সিদ্ধান্ত নেওয়া</li>
+<li><a data-page="07-classification" href="07-classification.html"><b>৭</b><span>মিষ্টি না টক? ক্লাসিফিকেশন</span></a></li>
+<li><a data-page="08-overfitting" href="08-overfitting.html"><b>৮</b><span>মুখস্থ বনাম বোঝা</span></a></li>
+<li class="part">চতুর্থ ভাগ · নিউরাল নেটওয়ার্ক</li>
+<li><a data-page="09-neural-network" href="09-neural-network.html"><b>৯</b><span>নিউরন থেকে নেটওয়ার্ক</span></a></li>
+<li><a data-page="10-backprop" href="10-backprop.html"><b>১০</b><span>ব্যাকপ্রপাগেশন</span></a></li>
+<li class="part">পঞ্চম ভাগ · নিজের মডেল</li>
+<li><a data-page="11-project" href="11-project.html"><b>১১</b><span>প্রজেক্ট: অঙ্ক চেনা</span></a></li>
+<li><a data-page="12-tuning" href="12-tuning.html"><b>১২</b><span>টিউনিং</span></a></li>
+<li><a data-page="13-next" href="13-next.html"><b>১৩</b><span>এরপর কোথায়?</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-matrix" href="t-1-matrix.html" aria-current="page"><b>◆</b><span>ভেক্টর ও ম্যাট্রিক্স</span></a></li>
+<li><a data-page="t-2-derivative" href="t-2-derivative.html"><b>◆</b><span>ডেরিভেটিভ ও চেইন রুল</span></a></li>
+<li><a data-page="t-3-probability" href="t-3-probability.html"><b>◆</b><span>সম্ভাবনা, exp ও log</span></a></li>
+<li><a data-page="t-4-network" href="t-4-network.html"><b>◆</b><span>নেটওয়ার্কের ভেতরে</span></a></li>
+<li><a data-page="t-5-optimizer" href="t-5-optimizer.html"><b>◆</b><span>অপ্টিমাইজার</span></a></li>
+<li><a data-page="t-6-cnn" href="t-6-cnn.html"><b>◆</b><span>CNN: ছবির নেটওয়ার্ক</span></a></li>
+<li><a data-page="t-7-transformer" href="t-7-transformer.html"><b>◆</b><span>ট্রান্সফর্মার ও LLM</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="../glossary.html">শব্দের মানে</a><a href="../story.html">রবার্টের বিজ্ঞানমেলা</a><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/jabbar.ipynb">সব কোড Colab-এ</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ১</div><h1>ভেক্টর আর ম্যাট্রিক্স</h1><p class="subtitle">সংখ্যার সারি আর সংখ্যার ছক দিয়ে কেন পুরো AI চলে</p><p class="backlinks">যুক্ত অধ্যায়: <a href="03-model.html">অধ্যায় ৩: প্রথম মডেল: সরলরেখা</a> · <a href="09-neural-network.html">অধ্যায় ৯: নিউরন থেকে নেটওয়ার্ক</a> · <a href="10-backprop.html">অধ্যায় ১০: ব্যাকপ্রপাগেশন</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p>তৃতীয় অধ্যায়ের <strong>ডট প্রোডাক্ট</strong> আর নবম অধ্যায়ের <strong>ম্যাট্রিক্স গুণ</strong> একটু তাড়াতাড়ি পেরিয়ে গেছে মনে হলে এখানে ধীরে ধীরে বোঝো। পড়তে লাগবে মোটামুটি ২০ মিনিট। খাতা আর কলম নিয়ে বসো।</p>
+</div>
+<p>এক বিকেলে রানা দেখল, জব্বার মিয়া হিসাবের খাতায় একটা অদ্ভুত ছক বানিয়েছেন। বাঁ পাশে তিনজন খদ্দেরের নাম, ওপরে তিন জাতের আম, আর ঘরে ঘরে কে কয়টা কিনেছে।</p>
+<p>"চাচা, তুমি তো ম্যাট্রিক্স বানিয়ে ফেলেছ!"</p>
+<p>"এটা? এটা তো সাধারণ হিসাবের ছক।"</p>
+<p>"ম্যাট্রিক্স মানেই সাধারণ হিসাবের ছক। শুধু নামটা ভারী।"</p>
+<h2 id="_1">১. স্কেলার: একটা মাত্র সংখ্যা</h2>
+<p>শুরু করি সবচেয়ে সহজ জিনিস দিয়ে। একটা আমের দাম ১৮০ টাকা। এই একক সংখ্যাকে গণিতে বলে <strong>স্কেলার</strong> <em>(Scalar)</em>। শেখার হার ০.১, বায়াস ২০, লস ৩.৯৫, সব স্কেলার।</p>
+<h2 id="_2">২. ভেক্টর: সংখ্যার একটা সারি</h2>
+<p>একটা আম সম্পর্কে আমরা একসঙ্গে তিনটা জিনিস জানি: ওজন ৩.২, রং ৬, নরম ভাব ৫। এগুলো একটা সারিতে লিখলে:</p>
+<p><strong>x = [৩.২, ৬, ৫]</strong></p>
+<p>একে বলে <strong>ভেক্টর</strong> <em>(Vector)</em>। ভেক্টর মানে ক্রম মেনে সাজানো কয়েকটা সংখ্যা। ক্রমটা জরুরি: প্রথম ঘরে সব সময় ওজন, দ্বিতীয় ঘরে রং, তৃতীয় ঘরে নরম ভাব। ঘর বদলে গেলে মানে বদলে যায়।</p>
+<p>ভেক্টরে কয়টা সংখ্যা আছে, সেটাকে বলে তার <strong>মাত্রা</strong> <em>(Dimension)</em>। ওপরের ভেক্টর তিন মাত্রার। একাদশ অধ্যায়ের প্রতিটা অঙ্কের ছবি ৬৪ মাত্রার ভেক্টর।</p>
+<h3 id="_3">ভেক্টরকে তীর হিসেবে দেখা</h3>
+<p>দুই মাত্রার ভেক্টরকে কাগজে আঁকা যায়। [৩, ৪] মানে শূন্য বিন্দু থেকে ডানে ৩ ঘর, ওপরে ৪ ঘর গিয়ে একটা তীর।</p>
+<figure>
+<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="14">
+<defs><marker id="va" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<g stroke="#e2ddd0">
+<line x1="60" y1="40" x2="60" y2="260"/><line x1="100" y1="40" x2="100" y2="260"/><line x1="140" y1="40" x2="140" y2="260"/><line x1="180" y1="40" x2="180" y2="260"/><line x1="220" y1="40" x2="220" y2="260"/><line x1="260" y1="40" x2="260" y2="260"/><line x1="300" y1="40" x2="300" y2="260"/>
+<line x1="20" y1="100" x2="380" y2="100"/><line x1="20" y1="140" x2="380" y2="140"/><line x1="20" y1="180" x2="380" y2="180"/><line x1="20" y1="60" x2="380" y2="60"/>
+</g>
+<line x1="20" y1="220" x2="390" y2="220" stroke="#333"/><line x1="180" y1="30" x2="180" y2="270" stroke="#333"/>
+<line x1="180" y1="220" x2="300" y2="60" stroke="#0f6b5c" stroke-width="3" marker-end="url(#va)"/><text x="306" y="56" fill="#0f6b5c" font-weight="700">a = [৩, ৪]</text>
+<line x1="180" y1="220" x2="340" y2="100" stroke="#c0561f" stroke-width="3" marker-end="url(#va)"/><text x="330" y="125" fill="#c0561f" font-weight="700">b = [৪, ৩]</text>
+<line x1="180" y1="220" x2="20" y2="100" stroke="#7b5cc4" stroke-width="3" marker-end="url(#va)"/><text x="26" y="90" fill="#7b5cc4" font-weight="700">c = [−৪, ৩]</text>
+</svg>
+<figcaption>তিনটা ভেক্টর তীর হিসেবে। a আর b প্রায় একই দিকে। c, a-এর সঙ্গে সমকোণে।</figcaption>
+</figure>
+
+<p>তীরের <strong>দৈর্ঘ্য</strong> পিথাগোরাসের সূত্রে: √(৩² + ৪²) = √২৫ = ৫। তীরের <strong>দিক</strong> বলে সংখ্যাগুলোর অনুপাত কেমন।</p>
+<p>এই ছবি মনে রাখো। ১০০ মাত্রার ভেক্টর আঁকা যায় না, কিন্তু "তীর" ভাবনাটা তখনও কাজ করে: দুটো ভেক্টর একই দিকে নাকি আলাদা দিকে, সেটা অঙ্কে মাপা যায়।</p>
+<h2 id="_4">৩. ডট প্রোডাক্ট: দুই ভেক্টরের মিল</h2>
+<p>দুটো সমান মাত্রার ভেক্টরের <strong>ডট প্রোডাক্ট</strong> <em>(Dot Product)</em> মানে ঘরে ঘরে গুণ করে সব যোগ করা।</p>
+<div class="box math">
+<p><span class="t">ডট প্রোডাক্ট</span></p>
+<p><strong>a · b = a₁b₁ + a₂b₂ + a₃b₃ + ...</strong></p>
+<p>উদাহরণ: a = [৩, ৪], b = [৪, ৩]</p>
+<p>a · b = ৩×৪ + ৪×৩ = ১২ + ১২ = <strong>২৪</strong></p>
+<p>ফল সব সময় একটা স্কেলার, একটা মাত্র সংখ্যা।</p>
+</div>
+<h3 id="_5">দুটো মানে, একই হিসাব</h3>
+<p>ডট প্রোডাক্টের দুটো ব্যাখ্যা আছে, আর দুটোই AI-তে লাগে।</p>
+<p><strong>মানে ১: ওজন দিয়ে যোগ।</strong> তৃতীয় অধ্যায়ের মডেল: দাম = w₁·ওজন + w₂·রং + w₃·নরম + b। এটা আসলে w আর x-এর ডট প্রোডাক্ট, সঙ্গে বায়াস। প্রতিটা ফিচারকে তার গুরুত্ব দিয়ে গুণ করে যোগ। একটা নিউরন ঠিক এটাই করে।</p>
+<p><strong>মানে ২: মিল মাপা।</strong> ওপরের ছবিতে দেখো:</p>
+<table>
+<thead>
+<tr>
+<th>জোড়া</th>
+<th>ডট প্রোডাক্ট</th>
+<th>দিক</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a · b = ৩×৪ + ৪×৩</td>
+<td><strong>২৪</strong> (বড় ধনাত্মক)</td>
+<td>প্রায় একই দিকে</td>
+</tr>
+<tr>
+<td>a · c = ৩×(−৪) + ৪×৩</td>
+<td><strong>০</strong></td>
+<td>সমকোণে, কোনো মিল নেই</td>
+</tr>
+<tr>
+<td>a · (−a) = −৯ − ১৬</td>
+<td><strong>−২৫</strong> (ঋণাত্মক)</td>
+<td>একদম উল্টো দিকে</td>
+</tr>
+</tbody>
+</table>
+<p>দুটো ভেক্টর যত একই দিকে, ডট প্রোডাক্ট তত বড়। সমকোণে থাকলে শূন্য। উল্টো দিকে থাকলে ঋণাত্মক।</p>
+<p>এখন নিউরনকে নতুন চোখে দেখো। একটা নিউরনের ওজন-ভেক্টর w হলো একটা "নমুনা"। ইনপুট x সেই নমুনার সঙ্গে যত মেলে, w · x তত বড়, নিউরন তত জোরে জ্বলে। একাদশ অধ্যায়ের কোনো হিডেন নিউরনের ওজন যদি "ওপরে আড়াআড়ি দাগ" আকারের হয়, তাহলে ৭ বা ৫ দেখলে সে জ্বলবে, ০ দেখলে কম।</p>
+<p>ট্রান্সফর্মার মডেলের অ্যাটেনশনও এই একই কাজ করে: দুটো শব্দের ভেক্টরের ডট প্রোডাক্ট নিয়ে দেখে কোন শব্দ কোন শব্দের সঙ্গে সম্পর্কিত। <a href="t-7-transformer.html">ট্রান্সফর্মারের পাতায়</a> এটা দেখবে।</p>
+<div class="box think">
+<p><span class="t">নিজে করো</span></p>
+<p>ইনপুট x = [১, ০, ১]। তিনটা নিউরনের ওজন:</p>
+<ul>
+<li>নিউরন ক: [২, ০, ১]</li>
+<li>নিউরন খ: [০, ৩, ০]</li>
+<li>নিউরন গ: [−১, ০, −১]</li>
+</ul>
+<p>প্রত্যেকের ডট প্রোডাক্ট বের করো, তারপর ReLU লাগাও। কোন নিউরন সবচেয়ে জোরে জ্বলবে?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+
+ক: ১×২ + ০×০ + ১×১ = ৩ → ReLU = ৩
+
+খ: ০ + ০ + ০ = ০ → ReLU = ০
+
+গ: −১ + ০ − ১ = −২ → ReLU = ০
+
+নিউরন ক সবচেয়ে জোরে, কারণ তার ওজন-নমুনা ইনপুটের সঙ্গে সবচেয়ে বেশি মেলে (প্রথম আর তৃতীয় ঘরে বড় ওজন, ঠিক যেখানে ইনপুটে ১)।
+</details>
+</div>
+<h2 id="_6">৪. ম্যাট্রিক্স: সংখ্যার ছক</h2>
+<p><strong>ম্যাট্রিক্স</strong> <em>(Matrix)</em> হলো সারি আর কলামে সাজানো সংখ্যা। জব্বার মিয়ার খাতার ছকটার মতো। একটা ম্যাট্রিক্সের <strong>আকার</strong> <em>(Shape)</em> লেখা হয় "সারি × কলাম"।</p>
+<div class="box math">
+<p><span class="t">একটা ৩ × ২ ম্যাট্রিক্স</span></p>
+<pre><code class="language-text">W = [[ 2, -1],
+     [ 0,  3],
+     [ 1,  1]]
+</code></pre>
+<p>৩টা সারি, ২টা কলাম। ঘরগুলোকে ঠিকানা দিয়ে ডাকা হয়: W[সারি, কলাম]। যেমন W[১, ২] = −১ (প্রথম সারি, দ্বিতীয় কলাম)। মনে রেখো, Python-এ গোনা শুরু হয় ০ থেকে, তাই কোডে এটা <code>W[0, 1]</code>।</p>
+</div>
+<p>AI-তে ম্যাট্রিক্স দুই জায়গায় সবচেয়ে বেশি আসে:</p>
+<ul>
+<li><strong>ডেটার ছক:</strong> প্রতিটা সারি একটা উদাহরণ, প্রতিটা কলাম একটা ফিচার। একাদশ অধ্যায়ের <code>X_train</code> একটা ১২০০ × ৬৪ ম্যাট্রিক্স: ১২০০টা ছবি, প্রতিটায় ৬৪ পিক্সেল।</li>
+<li><strong>ওজনের ছক:</strong> প্রতিটা কলাম একটা নিউরনের ওজন-ভেক্টর। ওপরের W-তে দুটো নিউরন, প্রতিটার তিনটা ইনপুট। প্রথম নিউরনের ওজন [২, ০, ১], দ্বিতীয়টার [−১, ৩, ১]।</li>
+</ul>
+<h2 id="_7">৫. ম্যাট্রিক্স গুণ: ধাপে ধাপে</h2>
+<p>এটাই এই পাতার সবচেয়ে গুরুত্বপূর্ণ অংশ। ধীরে পড়ো।</p>
+<h3 id="_8">একটা ভেক্টর × ম্যাট্রিক্স</h3>
+<p>x = [১, ০, ১] আর ওপরের W। x · W মানে: <strong>x-এর সঙ্গে W-এর প্রতিটা কলামের ডট প্রোডাক্ট।</strong></p>
+<figure>
+<svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, monospace" font-size="16">
+<text x="20" y="30" font-family="Noto Sans Bengali, sans-serif" font-size="14" fill="#5b6b67">x (১ × ৩)</text>
+<rect x="20" y="90" width="150" height="40" rx="6" fill="#e6f1ed" stroke="#0f6b5c"/>
+<text x="45" y="116">1</text><text x="90" y="116">0</text><text x="135" y="116">1</text>
+<text x="190" y="116" font-size="22">×</text>
+<text x="230" y="30" font-family="Noto Sans Bengali, sans-serif" font-size="14" fill="#5b6b67">W (৩ × ২)</text>
+<rect x="230" y="45" width="55" height="130" rx="6" fill="#fff6e8" stroke="#c0561f" stroke-width="2"/>
+<rect x="290" y="45" width="55" height="130" rx="6" fill="#f0ecf8" stroke="#7b5cc4" stroke-width="2"/>
+<text x="250" y="80">2</text><text x="305" y="80">-1</text><text x="250" y="117">0</text><text x="310" y="117">3</text><text x="250" y="154">1</text><text x="310" y="154">1</text>
+<text x="365" y="116" font-size="22">=</text>
+<rect x="400" y="90" width="110" height="40" rx="6" fill="#fff" stroke="#333"/>
+<text x="425" y="116" fill="#c0561f" font-weight="700">3</text><text x="475" y="116" fill="#7b5cc4" font-weight="700">0</text>
+<text x="400" y="160" font-family="Noto Sans Bengali, sans-serif" font-size="12" fill="#c0561f">১×২+০×০+১×১ = ৩</text>
+<text x="400" y="180" font-family="Noto Sans Bengali, sans-serif" font-size="12" fill="#7b5cc4">১×(−১)+০×৩+১×১ = ০</text>
+</svg>
+<figcaption>x-কে W-এর প্রথম কলামের (কমলা) সঙ্গে ডট করলে প্রথম উত্তর, দ্বিতীয় কলামের (বেগুনি) সঙ্গে ডট করলে দ্বিতীয় উত্তর।</figcaption>
+</figure>
+
+<p>ফল: <strong>[৩, ০]</strong>। দুটো নিউরনের যোগফল, একসঙ্গে। এটাই একটা স্তরের ফরওয়ার্ড পাস (বায়াস আর ReLU বাদে)।</p>
+<h3 id="_9">অনেক ছবি একসঙ্গে: ম্যাট্রিক্স × ম্যাট্রিক্স</h3>
+<p>এখন দুটো ইনপুট একসঙ্গে, প্রতিটা একটা সারি:</p>
+<pre><code class="language-text">X = [[1, 0, 1],      ← প্রথম ইনপুট
+     [0, 1, 1]]      ← দ্বিতীয় ইনপুট
+</code></pre>
+<p>X × W মানে: <strong>X-এর প্রতিটা সারির সঙ্গে W-এর প্রতিটা কলামের ডট প্রোডাক্ট।</strong> ফলের [i, j] ঘর = X-এর i-তম সারি · W-এর j-তম কলাম।</p>
+<ul>
+<li>[১, ১] ঘর: [১,০,১] · [২,০,১] = ৩</li>
+<li>[১, ২] ঘর: [১,০,১] · [−১,৩,১] = ০</li>
+<li>[২, ১] ঘর: [০,১,১] · [২,০,১] = ১</li>
+<li>[২, ২] ঘর: [০,১,১] · [−১,৩,১] = ৪</li>
+</ul>
+<pre><code class="language-text">X @ W = [[3, 0],     ← প্রথম ইনপুটের দুই নিউরন
+         [1, 4]]     ← দ্বিতীয় ইনপুটের দুই নিউরন
+</code></pre>
+<p>একাদশ অধ্যায়ে <code>X @ W1</code> লিখলে ঠিক এটাই হয়, শুধু X-এ ১২০০টা সারি আর W1-এ ৩২টা কলাম। এক লাইনে ১২০০ × ৩২ = ৩৮,৪০০টা ডট প্রোডাক্ট।</p>
+<h2 id="_10">৬. আকার মেলানোর নিয়ম</h2>
+<p>ম্যাট্রিক্স গুণে সবচেয়ে বেশি ভুল হয় আকার নিয়ে। নিয়মটা একটাই:</p>
+<div class="box warn">
+<p><span class="t">আকারের নিয়ম</span></p>
+<p><strong>(ক × খ) @ (খ × গ) = (ক × গ)</strong></p>
+<p>মাঝের দুটো সংখ্যা <strong>সমান</strong> হতে হবে (খ = খ)। ফলে থাকে বাইরের দুটো।</p>
+<ul>
+<li>(২ × ৩) @ (৩ × ২) = (২ × ২) ✓</li>
+<li>(১২০০ × ৬৪) @ (৬৪ × ৩২) = (১২০০ × ৩২) ✓</li>
+<li>(১২০০ × ৬৪) @ (৩২ × ১০) = ✗ ভুল! ৬৪ ≠ ৩২</li>
+</ul>
+<p>কারণটা সহজ: ডট প্রোডাক্ট করতে দুটো ভেক্টর সমান লম্বা হতে হয়। X-এর সারির দৈর্ঘ্য (খ) আর W-এর কলামের দৈর্ঘ্য (খ) মিলতেই হবে।</p>
+</div>
+<p>কোডে আকার না মিললে NumPy এরকম বার্তা দেয়:</p>
+<pre><code class="language-text">ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0 ... (size 32 is different from 64)
+</code></pre>
+<p>এটা দেখলে প্রথম কাজ: প্রতিটা ম্যাট্রিক্সের <code>.shape</code> ছাপিয়ে দেখো।</p>
+<h3 id="_11">আমাদের নেটওয়ার্কের আকারের যাত্রা</h3>
+<table>
+<thead>
+<tr>
+<th>ধাপ</th>
+<th>হিসাব</th>
+<th>আকার</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ইনপুট</td>
+<td>X</td>
+<td>১২০০ × ৬৪</td>
+</tr>
+<tr>
+<td>প্রথম স্তর</td>
+<td>X @ W1</td>
+<td>(১২০০ × ৬৪) @ (৬৪ × ৩২) = ১২০০ × ৩২</td>
+</tr>
+<tr>
+<td>বায়াস যোগ</td>
+<td>+ b1</td>
+<td>b1 (৩২) প্রতিটা সারিতে যোগ হয় → ১২০০ × ৩২</td>
+</tr>
+<tr>
+<td>দ্বিতীয় স্তর</td>
+<td>h @ W2</td>
+<td>(১২০০ × ৩২) @ (৩২ × ১০) = ১২০০ × ১০</td>
+</tr>
+<tr>
+<td>ফল</td>
+<td>সফটম্যাক্স</td>
+<td>১২০০ × ১০: প্রতিটা ছবির ১০টা সম্ভাবনা</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_12">৭. ট্রান্সপোজ: সারি আর কলাম অদলবদল</h2>
+<p><strong>ট্রান্সপোজ</strong> <em>(Transpose)</em> মানে ম্যাট্রিক্সকে কোনাকুনি উল্টে দেওয়া: সারি হয়ে যায় কলাম, কলাম হয়ে যায় সারি। লেখা হয় Wᵀ, কোডে <code>W.T</code>।</p>
+<pre><code class="language-text">W   = [[ 2, -1],         W.T = [[ 2, 0, 1],
+       [ 0,  3],                [-1, 3, 1]]
+       [ 1,  1]]
+  (৩ × ২)                      (২ × ৩)
+</code></pre>
+<p>ব্যাকপ্রপাগেশনে এটা কেন লাগে? সামনে যাওয়ার সময় খবর যায় ইনপুট (৩টা) থেকে নিউরনে (২টা): x @ W। পেছনে ফেরার সময় খবর যায় উল্টো, নিউরন (২টা) থেকে ইনপুটে (৩টা)। একই ওজন দিয়ে, কিন্তু উল্টো দিকে। তাই <code>d @ W.T</code>: (… × ২) @ (২ × ৩) = (… × ৩)। আকারের নিয়ম নিজেই বলে দেয় কোথায় <code>.T</code> বসাতে হবে।</p>
+<p>একই কারণে <code>dW = X.T @ d</code>: (৬৪ × ১২০০) @ (১২০০ × ৩২) = ৬৪ × ৩২, ঠিক W-এর আকার। ১২০০টা ছবির অবদান মাঝের মাত্রায় যোগ হয়ে যায়।</p>
+<h2 id="numpy-">৮. NumPy-তে সব একসঙ্গে</h2>
+<pre><code class="language-python">import numpy as np
+
+x = np.array([1, 0, 1])
+W = np.array([[2, -1],
+              [0,  3],
+              [1,  1]])
+print(W.shape)        # (3, 2)
+print(x @ W)          # [3 0]
+
+X = np.array([[1, 0, 1],
+              [0, 1, 1]])
+print(X @ W)          # [[3 0]
+                      #  [1 4]]
+print(W.T)            # [[ 2  0  1]
+                      #  [-1  3  1]]
+
+a = np.array([3, 4]); b = np.array([4, 3]); c = np.array([-4, 3])
+print(a @ b, a @ c)   # 24 0
+print(np.linalg.norm(a))   # 5.0 (তীরের দৈর্ঘ্য)
+</code></pre>
+<h3 id="_13">ব্রডকাস্টিং: ছোটটাকে বড়টার মাপে ছড়িয়ে দেওয়া</h3>
+<p><code>X @ W1 + b1</code> লাইনে একটা মজার ব্যাপার ঘটে। <code>X @ W1</code> হলো ১২০০ × ৩২, আর <code>b1</code> মাত্র ৩২টা সংখ্যা। এদের যোগ হয় কীভাবে?</p>
+<p>NumPy বুদ্ধি করে b1-কে ১২০০ বার কপি করে প্রতিটা সারিতে যোগ করে। একে বলে <strong>ব্রডকাস্টিং</strong> <em>(Broadcasting)</em>। প্রতিটা ছবির ৩২টা নিউরনের সঙ্গে সেই নিউরনের বায়াস যোগ হলো, ঠিক যেমন চাওয়া। ষষ্ঠ অধ্যায়ে <code>w * x + b</code> লিখেছিলে, সেখানেও স্কেলার b আটটা আমের সবার সঙ্গে যোগ হয়েছিল। একই জাদু।</p>
+<div class="box think">
+<p><span class="t">নিজে করো</span></p>
+<ol>
+<li>
+<p>A-এর আকার ৫ × ৪, B-এর আকার ৪ × ৭। A @ B-এর আকার কত? B @ A করা যাবে?</p>
+</li>
+<li>
+<p>একটা নেটওয়ার্ক ১০০ ইনপুট নেয়, প্রথম হিডেন স্তরে ৫০ নিউরন, দ্বিতীয়তে ২০, আউটপুটে ৩। তিনটা ওজন-ম্যাট্রিক্সের আকার লেখো।</p>
+</li>
+</ol>
+<details>
+<summary>উত্তর দেখো</summary>
+
+১. (৫ × ৪) @ (৪ × ৭) = ৫ × ৭। B @ A = (৪ × ৭) @ (৫ × ৪): মাঝে ৭ ≠ ৫, তাই যাবে না। ম্যাট্রিক্স গুণে ক্রম জরুরি, A @ B আর B @ A এক জিনিস না।
+
+২. W1: ১০০ × ৫০, W2: ৫০ × ২০, W3: ২০ × ৩। প্রতিটা আগের স্তরের নিউরন সংখ্যা × পরের স্তরের নিউরন সংখ্যা।
+</details>
+</div>
+<div class="box sum">
+<p><span class="t">সারকথা</span></p>
+<ul>
+<li><strong>স্কেলার</strong> একটা সংখ্যা, <strong>ভেক্টর</strong> সংখ্যার সারি, <strong>ম্যাট্রিক্স</strong> সংখ্যার ছক।</li>
+<li><strong>ডট প্রোডাক্ট</strong> = ঘরে ঘরে গুণ করে যোগ। মানে ১: ওজন দিয়ে যোগ (নিউরন)। মানে ২: দুই ভেক্টরের মিল।</li>
+<li><strong>ম্যাট্রিক্স গুণ</strong> = প্রতিটা সারির সঙ্গে প্রতিটা কলামের ডট প্রোডাক্ট। এক লাইনে একটা পুরো স্তর, সব উদাহরণের জন্য।</li>
+<li>আকারের নিয়ম: <strong>(ক × খ) @ (খ × গ) = (ক × গ)</strong>।</li>
+<li><strong>ট্রান্সপোজ</strong> সারি-কলাম অদলবদল করে। ব্যাকপ্রপাগেশনে খবর উল্টো দিকে পাঠাতে লাগে।</li>
+<li><strong>ব্রডকাস্টিং</strong> ছোট অ্যারেকে বড়টার মাপে ছড়িয়ে দেয়।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-1-matrix" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="13-next.html"><small>← আগে</small>এরপর কোথায়?</a><a class="next" href="t-2-derivative.html"><small>পরে →</small>ডেরিভেটিভ ও চেইন রুল</a></div></main></div>
+<script>
+(function(){
+  var KEY='lwy-done';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=(n+' / '+total).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>
