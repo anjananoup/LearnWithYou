@@ -1,0 +1,515 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>মডেল যাচাই: প্রিসিশন, রিকল আর ক্রস-ভ্যালিডেশন · জব্বার মিয়ার AI পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে AI আর মেশিন লার্নিং শেখো">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>জব্বার মিয়ার AI পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">জব্বার মিয়ার <span>AI</span> পাঠশালা</a><small>গল্পে গল্পে মেশিন লার্নিং</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · মডেল কী জিনিস</li>
+<li><a data-page="01-ai-ki" href="01-ai-ki.html"><b>১</b><span>AI আবার কী জিনিস?</span></a></li>
+<li><a data-page="02-data" href="02-data.html"><b>২</b><span>ডেটা: মডেলের খাবার</span></a></li>
+<li><a data-page="03-model" href="03-model.html"><b>৩</b><span>প্রথম মডেল: সরলরেখা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · যন্ত্র কীভাবে শেখে</li>
+<li><a data-page="04-loss" href="04-loss.html"><b>৪</b><span>কতটা ভুল? লস</span></a></li>
+<li><a data-page="05-gradient" href="05-gradient.html"><b>৫</b><span>গ্রেডিয়েন্ট ডিসেন্ট</span></a></li>
+<li><a data-page="06-python" href="06-python.html"><b>৬</b><span>Python-এ প্রথম মডেল</span></a></li>
+<li class="part">তৃতীয় ভাগ · সিদ্ধান্ত নেওয়া</li>
+<li><a data-page="07-classification" href="07-classification.html"><b>৭</b><span>মিষ্টি না টক? ক্লাসিফিকেশন</span></a></li>
+<li><a data-page="08-overfitting" href="08-overfitting.html"><b>৮</b><span>মুখস্থ বনাম বোঝা</span></a></li>
+<li class="part">চতুর্থ ভাগ · নিউরাল নেটওয়ার্ক</li>
+<li><a data-page="09-neural-network" href="09-neural-network.html"><b>৯</b><span>নিউরন থেকে নেটওয়ার্ক</span></a></li>
+<li><a data-page="10-backprop" href="10-backprop.html"><b>১০</b><span>ব্যাকপ্রপাগেশন</span></a></li>
+<li class="part">পঞ্চম ভাগ · নিজের মডেল</li>
+<li><a data-page="11-project" href="11-project.html"><b>১১</b><span>প্রজেক্ট: অঙ্ক চেনা</span></a></li>
+<li><a data-page="12-tuning" href="12-tuning.html"><b>১২</b><span>টিউনিং</span></a></li>
+<li><a data-page="13-next" href="13-next.html"><b>১৩</b><span>এরপর কোথায়?</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-matrix" href="t-1-matrix.html"><b>◆</b><span>ভেক্টর ও ম্যাট্রিক্স</span></a></li>
+<li><a data-page="t-2-derivative" href="t-2-derivative.html"><b>◆</b><span>ডেরিভেটিভ ও চেইন রুল</span></a></li>
+<li><a data-page="t-3-probability" href="t-3-probability.html"><b>◆</b><span>সম্ভাবনা, exp ও log</span></a></li>
+<li><a data-page="t-4-network" href="t-4-network.html"><b>◆</b><span>নেটওয়ার্কের ভেতরে</span></a></li>
+<li><a data-page="t-5-optimizer" href="t-5-optimizer.html"><b>◆</b><span>অপ্টিমাইজার</span></a></li>
+<li><a data-page="t-6-cnn" href="t-6-cnn.html"><b>◆</b><span>CNN: ছবির নেটওয়ার্ক</span></a></li>
+<li><a data-page="t-7-transformer" href="t-7-transformer.html"><b>◆</b><span>ট্রান্সফর্মার ও LLM</span></a></li>
+<li><a data-page="t-8-tree" href="t-8-tree.html"><b>◆</b><span>ডিসিশন ট্রি ও ফরেস্ট</span></a></li>
+<li><a data-page="t-9-cluster" href="t-9-cluster.html"><b>◆</b><span>ক্লাস্টারিং</span></a></li>
+<li><a data-page="t-10-metrics" href="t-10-metrics.html" aria-current="page"><b>◆</b><span>যাচাইয়ের মাপকাঠি</span></a></li>
+<li><a data-page="t-11-regularization" href="t-11-regularization.html"><b>◆</b><span>রেগুলারাইজেশন</span></a></li>
+<li><a data-page="t-12-rnn" href="t-12-rnn.html"><b>◆</b><span>RNN ও LSTM</span></a></li>
+<li><a data-page="t-13-llm" href="t-13-llm.html"><b>◆</b><span>LLM কাজে লাগানো</span></a></li>
+<li><a data-page="t-14-ethics" href="t-14-ethics.html"><b>◆</b><span>দায়িত্বশীল AI</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="../glossary.html">শব্দের মানে</a><a href="../story.html">রবার্টের বিজ্ঞানমেলা</a><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/jabbar.ipynb">সব কোড Colab-এ</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ১০</div><h1>মডেল যাচাই: প্রিসিশন, রিকল আর ক্রস-ভ্যালিডেশন</h1><p class="subtitle">"কত ভাগ সঠিক" যথেষ্ট না: কোন ভুল, কতটা দামি, আর ফলে কতটা ভরসা</p><p class="backlinks">যুক্ত অধ্যায়: <a href="07-classification.html">অধ্যায় ৭: মিষ্টি না টক? ক্লাসিফিকেশন</a> · <a href="08-overfitting.html">অধ্যায় ৮: মুখস্থ বনাম বোঝা</a> · <a href="11-project.html">অধ্যায় ১১: প্রজেক্ট: অঙ্ক চেনা</a> · <a href="12-tuning.html">অধ্যায় ১২: টিউনিং</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p><a href="07-classification.html">সপ্তম অধ্যায়ের</a> <strong>কনফিউশন ম্যাট্রিক্স</strong> আর <strong>থ্রেশহোল্ড</strong>, <a href="08-overfitting.html">অষ্টম অধ্যায়ের</a> তিন খাম, <a href="11-project.html">একাদশ</a>-<a href="12-tuning.html">দ্বাদশ</a> অধ্যায়ের অঙ্ক চেনার প্রজেক্ট দেখা থাকলে ভালো। এখানে শিখবে: নির্ভুলতা কখন ধোঁকা দেয়, <strong>প্রিসিশন</strong>, <strong>রিকল</strong>, <strong>F1</strong>, ভুলের দাম ধরে থ্রেশহোল্ড বাছা, দশ শ্রেণির রিপোর্ট, <strong>ক্রস-ভ্যালিডেশন</strong>, আর রিগ্রেশনের <strong>MAE</strong> ও <strong>RMSE</strong>। পড়তে লাগবে ২৫ মিনিট।</p>
+</div>
+<p>আষাঢ়ের এক দুপুরে ঢাকার ক্রেতার ফোন। "জব্বার ভাই, কালকের চালানে আবার পচা আম পেয়েছি। এভাবে চললে অর্ডার কমাতে হবে।"</p>
+<p>জব্বার মিয়া ফোন রেখে রানার দিকে তাকালেন। "তোর পচা-ধরা মডেল না ৯৭.৭% সঠিক?"</p>
+<p>রানা মাথা চুলকাল। "সঠিক তো, চাচা। হিসাব আমি নিজে করেছি।"</p>
+<p>"তাহলে পচা আম ঢাকায় যায় কীভাবে?"</p>
+<h2 id="_1">১. ৯৭.৭% সঠিক, তবু পচা আম ঢাকায়</h2>
+<p>রানার মডেলটা সপ্তম অধ্যায়ের মতোই একটা লজিস্টিক রিগ্রেশন। দুটো ফিচার দেখে: আমের গায়ে <strong>দাগ</strong> আর <strong>টক গন্ধের</strong> মাপ। আড়তে আম আসে হাজারে হাজারে, তার মধ্যে পচা অল্প, মোটামুটি ২০টায় ১টা। নিচের কোডে ২০০০টা আমের নমুনা ডেটা (গল্পের জন্য বানানো): ১০০০টা দিয়ে শেখা, বাকি ১০০০টা দিয়ে যাচাই।</p>
+<p>এখানে আমরা যা <strong>খুঁজছি</strong>, সেটা পচা আম। তাই পচা = ১, এর নাম <strong>পজিটিভ</strong> <em>(Positive)</em> শ্রেণি। পজিটিভ মানে "ভালো খবর" না, মানে "যেটা ধরতে চাই"।</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.linear_model import LogisticRegression
+
+rng = np.random.default_rng(7)
+n = 2000
+rotten = (rng.random(n) &lt; 0.05).astype(int)   # প্রায় ৫% পচা (১ = পচা)
+spots = rng.normal(2 + 3 * rotten, 1.5)       # গায়ে দাগ (পচায় বেশি)
+smell = rng.normal(3 + 2.5 * rotten, 1.5)     # টক গন্ধের মাপ
+X = np.column_stack([spots, smell])
+X_tr, y_tr = X[:1000], rotten[:1000]          # শেখার ১০০০
+X_te, y_te = X[1000:], rotten[1000:]          # যাচাইয়ের ১০০০
+
+model = LogisticRegression().fit(X_tr, y_tr)
+p = model.predict_proba(X_te)[:, 1]           # পচা হওয়ার সম্ভাবনা
+
+def counts(flag, y):
+    tp = np.sum(flag &amp; (y == 1)); fp = np.sum(flag &amp; (y == 0))
+    fn = np.sum(~flag &amp; (y == 1)); tn = np.sum(~flag &amp; (y == 0))
+    return tp, fp, fn, tn
+
+tp, fp, fn, tn = counts(p &gt;= 0.5, y_te)
+print(&quot;পচা আছে:&quot;, y_te.sum(), &quot; TP FP FN TN:&quot;, tp, fp, fn, tn)
+print(&quot;নির্ভুলতা:&quot;, (tp + tn) / len(y_te), &quot; অলস মডেল:&quot;, np.mean(y_te == 0))
+print(&quot;প্রিসিশন:&quot;, round(tp / (tp + fp), 3), &quot; রিকল:&quot;, round(tp / (tp + fn), 3),
+      &quot; F1:&quot;, round(2 * tp / (2 * tp + fp + fn), 3))
+</code></pre>
+<pre><code class="language-text">পচা আছে: 41  TP FP FN TN: 22 4 19 955
+নির্ভুলতা: 0.977  অলস মডেল: 0.959
+প্রিসিশন: 0.846  রিকল: 0.537  F1: 0.657
+</code></pre>
+<p>(<code>LogisticRegression().fit</code> সপ্তম অধ্যায়ের গ্রেডিয়েন্ট ডিসেন্টের লুপটাই এক লাইনে করে। <code>predict_proba</code>-র দ্বিতীয় কলাম পচা হওয়ার সম্ভাবনা।)</p>
+<p>যাচাইয়ের ১০০০টা আমে পচা ৪১টা। মডেল ঠিক বলেছে ৯৭৭টায়, নির্ভুলতা ৯৭.৭%। কিন্তু যে <strong>অলস মডেল</strong> কিছু না দেখে সব আমকে "ভালো" বলে, সেও পায় ৯৫.৯%, কারণ ৯৫৯টাই তো ভালো। ১০০টায় ১টা পচা হলে অলস মডেল পেত ৯৯%, অথচ একটা পচাও কখনো ধরত না। পজিটিভ যত বিরল, নির্ভুলতা তত অর্থহীন।</p>
+<h2 id="_2">২. চার ঘরের নাম</h2>
+<p>সপ্তম অধ্যায়ের কনফিউশন ম্যাট্রিক্সটাই, এবার প্রতিটা ঘরের একটা নাম দিই:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>মডেল বলল পচা</th>
+<th>মডেল বলল ভালো</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>আসলে পচা</strong></td>
+<td><strong>TP</strong> ২২ ✓</td>
+<td><strong>FN</strong> ১৯ ✗</td>
+</tr>
+<tr>
+<td><strong>আসলে ভালো</strong></td>
+<td><strong>FP</strong> ৪ ✗</td>
+<td><strong>TN</strong> ৯৫৫ ✓</td>
+</tr>
+</tbody>
+</table>
+<p>দ্বিতীয় শব্দ বলে <strong>মডেল কী বলল</strong> (পজিটিভ = পচা, নেগেটিভ = ভালো), প্রথম শব্দ বলে <strong>কথাটা ঠিক ছিল কিনা</strong> (ট্রু না ফলস)। তাই <strong>TP</strong> <em>(True Positive)</em> মানে ঠিকঠাক ধরা পচা, <strong>TN</strong> <em>(True Negative)</em> ঠিকঠাক চেনা ভালো আম, <strong>FP</strong> <em>(False Positive)</em> অকারণে বাদ পড়া ভালো আম, আর <strong>FN</strong> <em>(False Negative)</em> ছাড়া পাওয়া পচা আম। <strong>FN-এর আমগুলোই ঢাকায় যাচ্ছে।</strong></p>
+<p>উত্তর পরিষ্কার: ৪১টা পচার ১৯টাই চোখ এড়িয়েছে। ৯৫৫টা সহজ ভালো আম ৯৭.৭% সংখ্যাটাকে ফুলিয়ে এই কথা লুকিয়ে রেখেছিল।</p>
+<h2 id="_3">৩. প্রিসিশন আর রিকল: জালের দুই প্রশ্ন</h2>
+<p>জব্বার মিয়ার বাড়ির পেছনের পুকুরে জাল ফেলার কথা ভাবো। জাল তুললে দুটো আলাদা প্রশ্ন করা যায়:</p>
+<ol>
+<li><strong>জালে যা উঠল, তার কতটা মাছ?</strong> (বাকিটা শ্যাওলা, ভাঙা ডাল।)</li>
+<li><strong>পুকুরের সব মাছের কতটা জালে উঠল?</strong></li>
+</ol>
+<p>ছোট জাল ঝাঁকের ওপর ফেললে প্রথমটার উত্তর ভালো, দ্বিতীয়টার খারাপ। পুরো পুকুর ঘিরে টানা জালে উল্টো: প্রায় সব মাছ ওঠে, সঙ্গে রাজ্যের আবর্জনা। মডেলের "পচা" ডাকগুলো জাল, পচা আমগুলো মাছ।</p>
+<div class="box math">
+<p><span class="t">প্রিসিশন আর রিকল</span></p>
+<p><strong>প্রিসিশন</strong> <em>(Precision)</em> = TP ÷ (TP + FP)</p>
+<p>যতগুলো আমকে "পচা" বলেছি (TP + FP), তার কতটা সত্যিই পচা। জালে যা উঠল, তার কতটা মাছ।</p>
+<p><strong>রিকল</strong> <em>(Recall)</em> = TP ÷ (TP + FN)</p>
+<p>যতগুলো আম আসলে পচা (TP + FN), তার কতটা ধরতে পেরেছি। পুকুরের মাছের কতটা জালে। রিকলের আরেক নাম <strong>সেনসিটিভিটি</strong> <em>(Sensitivity)</em>।</p>
+<p>দুটোই ০ থেকে ১-এর মধ্যে, বড় মানে ভালো। লক্ষ করো, দুটোর কোনোটাতেই TN নেই। তাই হাজার হাজার সহজ ভালো আম এদের ফোলাতে পারে না।</p>
+</div>
+<p>রানার মডেলে হাতে হিসাব:</p>
+<ul>
+<li>প্রিসিশন = ২২ ÷ (২২ + ৪) = ২২ ÷ ২৬ ≈ <strong>০.৮৪৬</strong>। মডেল "পচা" বললে প্রায় ৮৫% ক্ষেত্রে কথাটা সত্যি।</li>
+<li>রিকল = ২২ ÷ (২২ + ১৯) = ২২ ÷ ৪১ ≈ <strong>০.৫৩৭</strong>। পচা আমের মাত্র অর্ধেকের একটু বেশি ধরা পড়ে।</li>
+</ul>
+<p>মডেল যখন বলে ঠিকই বলে, কিন্তু বলে খুব কম। ঢাকার ক্রেতার নালিশ আসলে রিকলের নালিশ।</p>
+<div class="box warn">
+<p><span class="t">একটা দেখে খুশি হয়ো না</span></p>
+<p>প্রিসিশন আর রিকল আলাদা আলাদা খুব সহজে ঠকানো যায়:</p>
+<ul>
+<li><strong>সব আমকে "পচা" বলো।</strong> একটা পচাও ছাড়া পাবে না, রিকল = ৪১ ÷ ৪১ = <strong>১</strong>। কিন্তু প্রিসিশন = ৪১ ÷ ১০০০ = <strong>০.০৪১</strong>, আর আড়তের সব আম ফেলে দিতে হবে।</li>
+<li><strong>শুধু সবচেয়ে নিশ্চিত একটা আমকে "পচা" বলো।</strong> সেটা সত্যি পচা হলে প্রিসিশন = <strong>১</strong>। কিন্তু রিকল = ১ ÷ ৪১ ≈ ০.০২৪।</li>
+</ul>
+<p>তাই সব সময় দুটো একসঙ্গে দেখো, সঙ্গে কনফিউশন ম্যাট্রিক্স।</p>
+</div>
+<div class="box think">
+<p><span class="t">নিজে করো</span></p>
+<p>সপ্তম অধ্যায়ের মিষ্টি-টক মডেলে পজিটিভ ছিল "মিষ্টি"। দুটো ম্যাট্রিক্স ছিল:</p>
+<ul>
+<li>থ্রেশহোল্ড ০.৫: আসলে মিষ্টি ৮৪ ঠিক, ১০ টক বলা। আসলে টক ১০ মিষ্টি বলা, ৯৬ ঠিক।</li>
+<li>থ্রেশহোল্ড ০.৮: আসলে মিষ্টি ৬৫ ঠিক, ২৯ টক বলা। আসলে টক ০ মিষ্টি বলা, ১০৬ ঠিক।</li>
+</ul>
+<p>দুই ক্ষেত্রে "মিষ্টি"-র প্রিসিশন আর রিকল কত? জব্বার মিয়া থ্রেশহোল্ড বাড়িয়ে আসলে কোনটা কিনলেন, কোনটার বিনিময়ে?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<ul>
+<li>০.৫-এ: TP = ৮৪, FP = ১০, FN = ১০। প্রিসিশন = ৮৪ ÷ ৯৪ ≈ ০.৮৯৪, রিকল = ৮৪ ÷ ৯৪ ≈ ০.৮৯৪। (FP আর FN সমান বলে দুটো এখানে কাকতালীয়ভাবে সমান।)</li>
+<li>০.৮-এ: TP = ৬৫, FP = ০, FN = ২৯। প্রিসিশন = ৬৫ ÷ ৬৫ = <strong>১</strong>, রিকল = ৬৫ ÷ ৯৪ ≈ <strong>০.৬৯১</strong>।</li>
+</ul>
+<p>তিনি রিকল দিয়ে প্রিসিশন কিনেছেন। "মিষ্টি" বলা প্রতিটা আম এখন সত্যিই মিষ্টি, কিন্তু মিষ্টি আমের প্রায় ৩১% টক বলে বাদ পড়ছে।</p>
+</details>
+</div>
+<h2 id="f1">৪. F1: দুটোকে এক সংখ্যায়</h2>
+<p>অনেক সময় দুটো মডেল তুলনা করতে একটা সংখ্যা হলে সুবিধা। প্রথম চিন্তা: প্রিসিশন আর রিকলের সাধারণ গড়। কিন্তু "সবাই পচা" মডেলে তা (০.০৪১ + ১) ÷ ২ ≈ ০.৫২। যে মডেল আড়ত খালি করে দেয়, সে অর্ধেক নম্বর পাবে?</p>
+<p>জব্বার মিয়ার ট্রাকের হিসাবটা মনে করো। রাজশাহী থেকে ঢাকা ২৪০ কিলোমিটার ধরি। যাওয়ার সময় ঘণ্টায় ৬০ কিমি, ফেরার সময় জ্যামে ৪০ কিমি। গড় গতি কত? ৫০ না! যেতে লাগে ২৪০ ÷ ৬০ = ৪ ঘণ্টা, ফিরতে ২৪০ ÷ ৪০ = ৬ ঘণ্টা। মোট ৪৮০ কিমি ১০ ঘণ্টায়, মানে ঘণ্টায় <strong>৪৮</strong>। ধীর দিকটায় বেশি সময় কাটে বলে সেটাই গড়কে নিচে টানে। এই ধরনের গড়ের নাম <strong>হারমোনিক গড়</strong> <em>(Harmonic Mean)</em>।</p>
+<div class="box math">
+<p><span class="t">F1 স্কোর</span></p>
+<p><strong>F1 = ২ × প্রিসিশন × রিকল ÷ (প্রিসিশন + রিকল)</strong></p>
+<p>এটা প্রিসিশন আর রিকলের হারমোনিক গড়। (ট্রাকের হিসাবেও ২ × ৬০ × ৪০ ÷ (৬০ + ৪০) = ৪৮।) ঘর ধরে লিখলে আরও সহজ:</p>
+<p><strong>F1 = ২·TP ÷ (২·TP + FP + FN)</strong></p>
+<p>দুটোর একটা খুব ছোট হলে F1-ও ছোট হয়। একটা দিয়ে অন্যটার ঘাটতি পোষানো যায় না।</p>
+</div>
+<ul>
+<li>রানার মডেল: ২ × ২২ ÷ (৪৪ + ৪ + ১৯) = ৪৪ ÷ ৬৭ ≈ <strong>০.৬৫৭</strong>। (প্রিসিশন-রিকল দিয়েও: ২ × ০.৮৪৬ × ০.৫৩৭ ÷ ১.৩৮৩ ≈ ০.৬৫৭।)</li>
+<li>"সবাই পচা" মডেল: TP = ৪১, FP = ৯৫৯, FN = ০। F1 = ৮২ ÷ (৮২ + ৯৫৯) = ৮২ ÷ ১০৪১ ≈ <strong>০.০৭৯</strong>। সাধারণ গড়ের ০.৫২ না, প্রায় শূন্য। ঠিক যা হওয়া উচিত।</li>
+</ul>
+<h2 id="_4">৫. থ্রেশহোল্ডের দড়ি টানাটানি</h2>
+<p>সপ্তম অধ্যায়ে দেখেছি থ্রেশহোল্ড সরালে এক ভুল কমে, অন্যটা বাড়ে। এবার সেটা প্রিসিশন-রিকলের ভাষায় পুরো ছবিতে দেখি। মডেল একই থাকে, শুধু "কত সম্ভাবনা হলে পচা বলব" সেই সীমা বদলাই:</p>
+<pre><code class="language-python">print(&quot;সীমা  ধরল  TP  FP  FN  প্রিসিশন  রিকল   F1   খরচ&quot;)
+for t in [0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9]:
+    tp, fp, fn, tn = counts(p &gt;= t, y_te)
+    prec, rec = tp / (tp + fp), tp / (tp + fn)
+    f1 = 2 * prec * rec / (prec + rec)
+    cost = 500 * fn + 50 * fp                 # গল্পের দাম, টাকায়
+    print(f&quot;{t:&lt;5} {tp+fp:&gt;4} {tp:&gt;3} {fp:&gt;3} {fn:&gt;3}   {prec:.3f}   {rec:.3f}  {f1:.3f}  {cost}&quot;)
+</code></pre>
+<pre><code class="language-text">সীমা  ধরল  TP  FP  FN  প্রিসিশন  রিকল   F1   খরচ
+0.05   147  37 110   4   0.252   0.902  0.394  7500
+0.1     99  36  63   5   0.364   0.878  0.514  5650
+0.2     63  35  28   6   0.556   0.854  0.673  4400
+0.3     46  31  15  10   0.674   0.756  0.713  5750
+0.5     26  22   4  19   0.846   0.537  0.657  9700
+0.7     15  14   1  27   0.933   0.341  0.500  13550
+0.9      9   9   0  32   1.000   0.220  0.360  16000
+</code></pre>
+<p>("খরচ" কলামটা পরের অংশে কাজে লাগবে।)</p>
+<figure>
+<svg viewBox="0 0 600 290" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<g stroke="#e2ddd0"><line x1="60" y1="30" x2="560" y2="30"/><line x1="60" y1="80" x2="560" y2="80"/><line x1="60" y1="130" x2="560" y2="130"/><line x1="60" y1="180" x2="560" y2="180"/></g>
+<line x1="60" y1="230" x2="560" y2="230" stroke="#333"/><line x1="60" y1="30" x2="60" y2="230" stroke="#333"/>
+<g fill="#5b6b67" font-size="11" text-anchor="end"><text x="54" y="234">০</text><text x="54" y="184">০.২৫</text><text x="54" y="134">০.৫</text><text x="54" y="84">০.৭৫</text><text x="54" y="34">১</text></g>
+<g fill="#5b6b67" font-size="11" text-anchor="middle"><text x="60" y="247">০</text><text x="160" y="247">০.২</text><text x="260" y="247">০.৪</text><text x="360" y="247">০.৬</text><text x="460" y="247">০.৮</text><text x="560" y="247">১</text></g>
+<line x1="160" y1="30" x2="160" y2="230" stroke="#7b5cc4" stroke-dasharray="4 4"/><line x1="310" y1="30" x2="310" y2="230" stroke="#999" stroke-dasharray="4 4"/>
+<polyline points="85,179.7 110,157.3 135,137.7 160,118.9 185,104.1 210,95.2 235,77.4 260,71.2 285,68.7 310,60.8 335,48.2 360,49.0 385,41.8 410,43.3 435,44.3 460,44.3 485,30.0 510,30.0 535,30.0" fill="none" stroke="#c0561f" stroke-width="3"/>
+<polyline points="85,49.5 110,54.4 135,54.4 160,59.3 185,64.1 210,78.8 235,88.5 260,98.3 285,108.0 310,122.7 335,132.4 360,137.3 385,152.0 410,161.7 435,166.6 460,166.6 485,171.5 510,186.1 535,200.7" fill="none" stroke="#0f6b5c" stroke-width="3"/>
+<g fill="#c0561f"><circle cx="160" cy="118.9" r="4.5"/><circle cx="310" cy="60.8" r="4.5"/></g>
+<g fill="#0f6b5c"><circle cx="160" cy="59.3" r="4.5"/><circle cx="310" cy="122.7" r="4.5"/></g>
+<text x="166" y="52" font-size="11" fill="#0f6b5c">০.৮৫</text><text x="166" y="132" font-size="11" fill="#c0561f">০.৫৬</text>
+<text x="304" y="56" font-size="11" fill="#c0561f" text-anchor="end">০.৮৫</text><text x="316" y="118" font-size="11" fill="#0f6b5c">০.৫৪</text>
+<text x="400" y="200" fill="#0f6b5c" font-weight="700">রিকল</text><text x="440" y="66" fill="#c0561f" font-weight="700">প্রিসিশন</text>
+<text x="160" y="22" text-anchor="middle" fill="#7b5cc4" font-size="12">০.২: খরচ সবচেয়ে কম</text><text x="310" y="22" text-anchor="middle" fill="#5b6b67" font-size="12">০.৫: সাধারণ সীমা</text>
+<text x="310" y="275" text-anchor="middle" fill="#5b6b67">থ্রেশহোল্ড (কত সম্ভাবনা হলে "পচা" বলব) →</text>
+</svg>
+<figcaption>যাচাইয়ের ১০০০ আমে থ্রেশহোল্ড ০.০৫ থেকে ০.৯৫ পর্যন্ত (০.০৫ পরপর) প্রিসিশন (কমলা) আর রিকল (সবুজ), কোড থেকে হিসাব করে আঁকা। সীমা বাড়ালে মডেল কম আমকে পচা বলে: প্রিসিশন ওঠে, রিকল নামে।</figcaption>
+</figure>
+
+<p>থ্রেশহোল্ড কমালে জাল বড় হয়: ০.০৫-এ মডেল ১৪৭টা আমকে পচা বলে, ৪১টা পচার ৩৭টা ধরে (রিকল ০.৯০২), সঙ্গে ১১০টা ভালো আম (প্রিসিশন ০.২৫২)। বাড়ালে জাল ছোট: ০.৯-এ মাত্র ৯টা ডাক, সবগুলো সত্যি পচা (প্রিসিশন ১), কিন্তু ৩২টা পচা ছাড়া পায়। রিকল সীমা বাড়লে কখনো বাড়ে না, কিন্তু প্রিসিশন ওপরের দিকে একটু কাঁপে (০.৫৫-এ ০.৯০৯, ০.৬-এ ০.৯০৫), কারণ সেখানে ডাক মাত্র ১০-২০টা, একটা আমই কয়েক শতাংশ নাড়িয়ে দেয়।</p>
+<p>F1 সবচেয়ে বেশি ০.৩-এ (০.৭১৩)। তাহলে কি ০.৩-ই সেরা? সেটা নির্ভর করে একটা প্রশ্নের ওপর, যেটা অঙ্ক জানে না।</p>
+<h2 id="_5">৬. কোন ভুলের দাম বেশি?</h2>
+<p>জব্বার মিয়া খাতা খুলে হিসাব দিলেন (গল্পের হিসাব):</p>
+<ul>
+<li>একটা পচা আম ঢাকায় গেলে (<strong>FN</strong>): ফেরত, ক্রেতার কাছে জবাবদিহি, পরের অর্ডারে টান। সব মিলিয়ে ধরো <strong>৫০০ টাকা</strong> ক্ষতি।</li>
+<li>একটা ভালো আম ভুল করে বাদ দিলে (<strong>FP</strong>): সেটা স্থানীয় বাজারে কম দামে যায়। ক্ষতি ধরো <strong>৫০ টাকা</strong>।</li>
+</ul>
+<p>তাহলে মোট খরচ = ৫০০ × FN + ৫০ × FP। এটাই টেবিলের শেষ কলাম। হাতে একটা মিলিয়ে দেখো: ০.২-এ FN = ৬, FP = ২৮, খরচ = ৩০০০ + ১৪০০ = <strong>৪৪০০ টাকা</strong>। সাধারণ সীমা ০.৫-এ খরচ ৯৫০০ + ২০০ = ৯৭০০ টাকা, দ্বিগুণেরও বেশি।</p>
+<p>তাই জব্বার মিয়ার জন্য সেরা সীমা <strong>০.২</strong>, F1-এর পছন্দ ০.৩ না। F1 দুই ভুলকে মোটামুটি সমান গুরুত্ব দেয়। এখানে একটা FN দশটা FP-এর সমান দামি, তাই আরও বড় জাল ফেলাই লাভজনক। মডেল বদলায়নি, এক লাইনের সীমা বদলেই প্রতি হাজার আমে ৫৩০০ টাকা বাঁচল।</p>
+<div class="box warn">
+<p><span class="t">কোন সংখ্যা দেখবে, আগে ঠিক করো</span></p>
+<p>দ্বাদশ অধ্যায়ের চতুর্থ নিয়ম এখানেও খাটে: মাপকাঠি আগে ঠিক করো, ফল দেখে পরে না। আর থ্রেশহোল্ড নিজেও একটা সেটিং, তাই সেটা বাছতে হবে ভ্যালিডেশন খামে। এখানে বোঝানোর সুবিধায় একই ১০০০ আমে সীমা বেছেছি আর খরচও মেপেছি। আসল কাজে এই খরচ একটু আশাবাদী হবে। সৎ মাপের জন্য নতুন আমে আরেকবার যাচাই লাগবে।</p>
+</div>
+<p>অন্য জায়গায় দাম উল্টে যেতে পারে:</p>
+<ul>
+<li><strong>স্প্যাম ফিল্টার</strong> (পজিটিভ = স্প্যাম): জরুরি চিঠি স্প্যামে যাওয়া (FP) সাধারণত একটা স্প্যাম ইনবক্সে আসার (FN) চেয়ে খারাপ। প্রিসিশন জরুরি, সীমা উঁচু।</li>
+<li><strong>রোগের পরীক্ষা</strong> (পজিটিভ = অসুখ): অসুস্থকে সুস্থ বলা (FN) বিপজ্জনক, রিকল জরুরি। কিন্তু রোগ বিরল হলে একটা চমক আছে।</li>
+</ul>
+<div class="box think">
+<p><span class="t">নিজে ভাবো: বিরল রোগের ধাঁধা</span></p>
+<p>একটা কাল্পনিক রোগ ১০০ জনে ১ জনের হয়। একটা কাল্পনিক পরীক্ষা অসুস্থদের ১০০ জনে ৯৯ জনকে ধরে (রিকল ০.৯৯), আর সুস্থদের ১০০ জনে ৫ জনকে ভুল করে "পজিটিভ" বলে। ১০,০০০ জনের পরীক্ষা হলো। কারও ফল পজিটিভ এলে, তার সত্যিই অসুখ থাকার সম্ভাবনা কত? মানে প্রিসিশন কত?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<ul>
+<li>অসুস্থ ১০০ জন, তাদের ৯৯ জন পজিটিভ (TP = ৯৯)।</li>
+<li>সুস্থ ৯৯০০ জন, তাদের ৫% মানে ৪৯৫ জন ভুল করে পজিটিভ (FP = ৪৯৫)।</li>
+<li>মোট পজিটিভ ৯৯ + ৪৯৫ = ৫৯৪। প্রিসিশন = ৯৯ ÷ ৫৯৪ ≈ <strong>০.১৬৭</strong>।</li>
+</ul>
+<p>মানে পজিটিভ ফল পাওয়া প্রায় ৬ জনে মাত্র ১ জনের আসলে অসুখ! পরীক্ষা খারাপ না, রোগটা বিরল বলে সুস্থ মানুষ এত বেশি যে তাদের ৫% ভুলই অসুস্থদের ছাপিয়ে যায়। একারণে প্রায়ই প্রথমে বড় জালের একটা পরীক্ষা হয় (উঁচু রিকল), তারপর যারা পজিটিভ তাদের আরেকটা নিখুঁত পরীক্ষা (উঁচু প্রিসিশন)। জব্বার মিয়ার ভাষায়: প্রথমে চোখে দেখে সন্দেহের আম আলাদা করো, তারপর সেগুলো কেটে দেখো।</p>
+</details>
+</div>
+<h2 id="_6">৭. দশ শ্রেণির রিপোর্ট</h2>
+<p>একাদশ অধ্যায়ের অঙ্ক চেনায় শ্রেণি দশটা। পজিটিভ কে? পালা করে প্রত্যেকে: "৫"-এর জন্য ৫ পজিটিভ, বাকি নয়টা নেগেটিভ। এভাবে প্রতিটা অঙ্কের নিজের প্রিসিশন-রিকল। একাদশ অধ্যায়ের মতোই এলোমেলো করে ১২০০টায় শেখাই, পরের ৩০০টায় (ভ্যালিডেশন খাম) দেখি। মডেল এবার দ্রুত চলে এমন একটা লজিস্টিক রিগ্রেশন (দশ শ্রেণিতে সফটম্যাক্স নিয়ে):</p>
+<pre><code class="language-python">from sklearn.datasets import load_digits
+from sklearn.metrics import classification_report, confusion_matrix
+
+digits = load_digits()
+Xd, yd = digits.data / 16.0, digits.target
+order = np.random.default_rng(0).permutation(len(yd))   # একাদশ অধ্যায়ের মতো এলোমেলো
+Xd, yd = Xd[order], yd[order]
+X_train, y_train = Xd[:1200], yd[:1200]
+X_val, y_val = Xd[1200:1500], yd[1200:1500]
+
+clf = LogisticRegression(max_iter=1000).fit(X_train, y_train)
+pred = clf.predict(X_val)
+print(confusion_matrix(y_val, pred))
+print(classification_report(y_val, pred, digits=2))
+</code></pre>
+<pre><code class="language-text">[[27  0  0  0  1  0  0  0  0  0]
+ [ 0 29  0  0  0  0  0  0  0  0]
+ [ 0  1 25  0  0  0  0  0  0  0]
+ [ 0  0  1 29  0  1  0  0  0  0]
+ [ 0  0  0  0 27  0  0  0  0  1]
+ [ 0  0  0  0  0 39  0  0  0  0]
+ [ 0  0  0  0  0  0 32  0  0  0]
+ [ 0  0  0  0  0  0  0 26  0  0]
+ [ 0  1  0  0  0  0  0  0 31  0]
+ [ 0  0  0  0  0  2  0  0  0 27]]
+              precision    recall  f1-score   support
+
+           0       1.00      0.96      0.98        28
+           1       0.94      1.00      0.97        29
+           2       0.96      0.96      0.96        26
+           3       1.00      0.94      0.97        31
+           4       0.96      0.96      0.96        28
+           5       0.93      1.00      0.96        39
+           6       1.00      1.00      1.00        32
+           7       1.00      1.00      1.00        26
+           8       1.00      0.97      0.98        32
+           9       0.96      0.93      0.95        29
+
+    accuracy                           0.97       300
+   macro avg       0.98      0.97      0.97       300
+weighted avg       0.97      0.97      0.97       300
+</code></pre>
+<p>ম্যাট্রিক্সে সারি আসল অঙ্ক, কলাম মডেলের উত্তর, একাদশ অধ্যায়ের মতোই। দুটো লাইন হাতে মিলিয়ে দেখি:</p>
+<ul>
+<li><strong>অঙ্ক ৫:</strong> কলাম ৫-এ মোট ১ + ৩৯ + ২ = ৪২টা ছবিকে মডেল "৫" বলেছে, ঠিক ৩৯টা। প্রিসিশন = ৩৯ ÷ ৪২ ≈ <strong>০.৯৩</strong>। সারি ৫-এ আসল ৫ আছে ৩৯টা, সবগুলো ধরা পড়েছে। রিকল = ৩৯ ÷ ৩৯ = <strong>১.০০</strong>।</li>
+<li><strong>অঙ্ক ৯:</strong> সারি ৯-এ ২৯টা আসল ৯, ঠিক ২৭টা (দুটোকে ৫ বলেছে)। রিকল = ২৭ ÷ ২৯ ≈ <strong>০.৯৩</strong>। কলাম ৯-এ মোট ২৮টা "৯" ডাক, একটা আসলে ৪। প্রিসিশন = ২৭ ÷ ২৮ ≈ <strong>০.৯৬</strong>।</li>
+</ul>
+<p>একাদশ অধ্যায়ের নেটওয়ার্কের মতো এই মডেলও ৯-কে দুবার ৫ ভেবেছে। একই দুর্বলতা রিপোর্টে দুই জায়গায় ধরা পড়ে: ৯-এর রিকল কম, ৫-এর প্রিসিশন কম।</p>
+<p><strong>support</strong> মানে ওই শ্রেণির আসল ছবি কয়টা। <strong>macro avg</strong> দশ শ্রেণির সাধারণ গড়, ছোট শ্রেণিও সমান গুরুত্ব পায়। <strong>weighted avg</strong> support দিয়ে ভারিত গড়, বড় শ্রেণির দাপট বেশি। এখানে শ্রেণিগুলো প্রায় সমান মাপের, তাই দুটো গড় প্রায় এক। কিন্তু পচা-ভালোর মতো একপেশে ডেটায় weighted avg-তে ৯৫৯টা ভালো আম দাপট দেখাবে, macro avg পচার দুর্বলতা লুকাতে দেবে না।</p>
+<h2 id="-">৮. ক্রস-ভ্যালিডেশন: পালা করে যাচাই</h2>
+<p>জব্বার মিয়ার পরের প্রশ্নটা আরও গভীর। "সপ্তম অধ্যায়ে কাশেম ২০০টা আম চেখেছিল। এখন অষ্টম অধ্যায়ের নিয়ম মানলে তার ৪০টা যাচাইয়ের জন্য সরিয়ে রাখতে হবে। ওই ৪০টায় যদি কঠিন আম বেশি পড়ে? বা সহজ আম? এত অল্প আমে একবারের যাচাই তো ভাগ্যের খেলা।"</p>
+<p>দ্বাদশ অধ্যায়ে আমরা এই ভাগ্য নিজের চোখে দেখেছি: শুধু <code>seed</code> বদলেই একই সেটিংয়ের ভ্যালিডেশন লস ০.০৫৪ থেকে ০.০৯২ পর্যন্ত ওঠানামা করেছিল। খাম ছোট হলে এই ঝামেলা বাড়ে।</p>
+<p>রানা বলল, "একটা পরীক্ষা দিয়ে কাউকে বিচার করলে ভুল হতে পারে, সেদিন হয়তো মাথা ধরেছিল। পাঁচটা ক্লাস টেস্টের গড় অনেক বেশি ভরসার।"</p>
+<p><strong>কে-ফোল্ড ক্রস-ভ্যালিডেশন</strong> <em>(k-fold Cross-Validation)</em> ঠিক এটাই:</p>
+<ol>
+<li>আমগুলো এলোমেলো করে k-টা সমান ঝুড়িতে ভাগ করো। ঝুড়ির নাম <strong>ফোল্ড</strong> <em>(Fold)</em>। k = ৫ হলে প্রতি ঝুড়িতে ৪০টা।</li>
+<li>পালা ১: ঝুড়ি ১ সরিয়ে রাখো, বাকি ১৬০টা দিয়ে একদম শুরু থেকে শেখাও, ঝুড়ি ১-এ মাপো। পালা ২ থেকে ৫: প্রতিবার আরেকটা ঝুড়ি যাচাইয়ে।</li>
+<li>পাঁচ ফলের <strong>গড়</strong> চূড়ান্ত মাপ। ফলগুলো কতটা <strong>ছড়ানো</strong>, সেটা বলে মাপটা কতটা ভরসার।</li>
+</ol>
+<p>প্রতিটা আম ঠিক একবার যাচাইয়ে যায়, চারবার শেখায়। কোনো আম নষ্ট হয় না।</p>
+<pre><code class="language-python">rng = np.random.default_rng(42)              # সপ্তম অধ্যায়ের ২০০ আম, হুবহু
+color = rng.uniform(0, 10, 200)
+soft = rng.uniform(0, 10, 200)
+sweet = (color + soft + rng.normal(0, 1.5, 200) &gt; 10).astype(int)
+Xm = np.column_stack([color, soft])
+
+idx = np.random.default_rng(1).permutation(200)
+folds = np.array_split(idx, 5)               # পাঁচ ঝুড়ি, প্রতিটায় ৪০টা
+scores = []
+for k in range(5):
+    val = folds[k]
+    train = np.concatenate([folds[j] for j in range(5) if j != k])
+    m = LogisticRegression().fit(Xm[train], sweet[train])
+    acc = np.mean(m.predict(Xm[val]) == sweet[val])
+    scores.append(acc)
+    print(f&quot;পালা {k+1}: শেখা {len(train)}টায়, যাচাই {len(val)}টায়, সঠিক {acc:.3f}&quot;)
+print(&quot;গড়:&quot;, round(np.mean(scores), 3), &quot; ছড়ানো (std):&quot;, round(np.std(scores), 3))
+</code></pre>
+<pre><code class="language-text">পালা 1: শেখা 160টায়, যাচাই 40টায়, সঠিক 0.850
+পালা 2: শেখা 160টায়, যাচাই 40টায়, সঠিক 0.925
+পালা 3: শেখা 160টায়, যাচাই 40টায়, সঠিক 0.950
+পালা 4: শেখা 160টায়, যাচাই 40টায়, সঠিক 0.850
+পালা 5: শেখা 160টায়, যাচাই 40টায়, সঠিক 0.925
+গড়: 0.9  ছড়ানো (std): 0.042
+</code></pre>
+<figure>
+<svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
+<g font-size="12" fill="#1f2d2b"><text x="20" y="45">পালা ১</text><text x="20" y="81">পালা ২</text><text x="20" y="117">পালা ৩</text><text x="20" y="153">পালা ৪</text><text x="20" y="189">পালা ৫</text></g>
+<g fill="#0f6b5c" opacity="0.85">
+<rect x="162" y="28" width="68" height="26" rx="4"/><rect x="234" y="28" width="68" height="26" rx="4"/><rect x="306" y="28" width="68" height="26" rx="4"/><rect x="378" y="28" width="68" height="26" rx="4"/>
+<rect x="90" y="64" width="68" height="26" rx="4"/><rect x="234" y="64" width="68" height="26" rx="4"/><rect x="306" y="64" width="68" height="26" rx="4"/><rect x="378" y="64" width="68" height="26" rx="4"/>
+<rect x="90" y="100" width="68" height="26" rx="4"/><rect x="162" y="100" width="68" height="26" rx="4"/><rect x="306" y="100" width="68" height="26" rx="4"/><rect x="378" y="100" width="68" height="26" rx="4"/>
+<rect x="90" y="136" width="68" height="26" rx="4"/><rect x="162" y="136" width="68" height="26" rx="4"/><rect x="234" y="136" width="68" height="26" rx="4"/><rect x="378" y="136" width="68" height="26" rx="4"/>
+<rect x="90" y="172" width="68" height="26" rx="4"/><rect x="162" y="172" width="68" height="26" rx="4"/><rect x="234" y="172" width="68" height="26" rx="4"/><rect x="306" y="172" width="68" height="26" rx="4"/>
+</g>
+<g fill="#7b5cc4"><rect x="90" y="28" width="68" height="26" rx="4"/><rect x="162" y="64" width="68" height="26" rx="4"/><rect x="234" y="100" width="68" height="26" rx="4"/><rect x="306" y="136" width="68" height="26" rx="4"/><rect x="378" y="172" width="68" height="26" rx="4"/></g>
+<g fill="#fff" font-size="11" text-anchor="middle"><text x="124" y="45">যাচাই</text><text x="196" y="81">যাচাই</text><text x="268" y="117">যাচাই</text><text x="340" y="153">যাচাই</text><text x="412" y="189">যাচাই</text></g>
+<g fill="#1f2d2b" font-weight="700"><text x="470" y="46">৮৫.০%</text><text x="470" y="82">৯২.৫%</text><text x="470" y="118">৯৫.০%</text><text x="470" y="154">৮৫.০%</text><text x="470" y="190">৯২.৫%</text></g>
+<line x1="460" y1="204" x2="560" y2="204" stroke="#1f2d2b"/><text x="470" y="224" fill="#c0561f" font-weight="700">গড় ৯০%</text>
+<rect x="90" y="214" width="14" height="12" fill="#0f6b5c" opacity="0.85"/><text x="110" y="225" font-size="12">শেখা (১৬০টা)</text><rect x="220" y="214" width="14" height="12" fill="#7b5cc4"/><text x="240" y="225" font-size="12">যাচাই (৪০টা)</text>
+</svg>
+<figcaption>৫-ফোল্ড ক্রস-ভ্যালিডেশন। প্রতিটা সারি একটা পালা, প্রতিটা খোপ ৪০টা আমের একটা ঝুড়ি। বেগুনি ঝুড়িটা সেই পালায় যাচাইয়ের। ডানের সংখ্যাগুলো ওপরের কোডের আসল ফল।</figcaption>
+</figure>
+
+<p>একই মডেল, একই আম, শুধু কোন ৪০টা যাচাইয়ে পড়ল তার ওপর ৮৫% থেকে ৯৫%! একবার ভাগ করলে হয়তো ৮৫% দেখে হতাশ হতাম, বা ৯৫% দেখে বেশি খুশি। গড় ৯০%, ছড়ানো মোটামুটি ±৪%: অনেক বেশি সৎ উত্তর। আর সপ্তম অধ্যায়ে শেখার ২০০ আমেই মাপা নির্ভুলতাও ছিল ৯০%। না-দেখা আমেও গড়ে তাই, মানে এই সরল মডেল মুখস্থ করছে না।</p>
+<div class="box math">
+<p><span class="t">ক্রস-ভ্যালিডেশনের হিসাব</span></p>
+<p><strong>CV স্কোর = (পালা ১-এর ফল + পালা ২-এর ফল + … + পালা k-এর ফল) ÷ k</strong></p>
+<p>এখানে: (০.৮৫০ + ০.৯২৫ + ০.৯৫০ + ০.৮৫০ + ০.৯২৫) ÷ ৫ = ৪.৫০০ ÷ ৫ = <strong>০.৯০০</strong>।</p>
+<ul>
+<li>k সাধারণত ৫ বা ১০। k বড় হলে প্রতি পালায় শেখার আম বেশি, কিন্তু মডেল k বার শেখাতে হয়, সময় k গুণ।</li>
+<li>k = মোট উদাহরণের সংখ্যা হলে প্রতি পালায় মাত্র একটা আম যাচাইয়ে। এর নাম <strong>লিভ-ওয়ান-আউট</strong> <em>(Leave-One-Out)</em>। খুব ছোট ডেটায় কাজের।</li>
+</ul>
+</div>
+<h3 id="-_1">টিউনিংয়ে ক্রস-ভ্যালিডেশন</h3>
+<p>অষ্টম অধ্যায়ে আটটা আমের দাম দিয়ে সরলরেখা (মাত্রা ১) আর জটিল রেখা (মাত্রা ৫) তুলনা করেছিলাম, দুটো আম (৪ আর ৭ নম্বর) লুকিয়ে। মাত্রা একটা হাইপারপ্যারামিটার। এবার লিভ-ওয়ান-আউট দিয়ে বিচার করি: আটটা পালা, প্রতিবার একটা আম লুকানো।</p>
+<pre><code class="language-python">x = np.array([1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0])
+y = np.array([95, 118, 148, 172, 193, 222, 243, 272])
+for degree in [1, 2, 3, 5]:
+    errs = []
+    for i in range(8):
+        train = [j for j in range(8) if j != i]
+        c = np.polyfit(x[train], y[train], degree)
+        errs.append((np.polyval(c, x[i]) - y[i]) ** 2)
+    print(f&quot;মাত্রা {degree}: আট পালার লস {np.round(errs, 1)}  গড় {np.mean(errs):.1f}&quot;)
+</code></pre>
+<pre><code class="language-text">মাত্রা 1: আট পালার লস [ 0.   8.9 11.2  3.7  7.7  3.3 12.7  5.2]  গড় 6.6
+মাত্রা 2: আট পালার লস [ 0.2  8.8 12.   4.4 12.7  3.4 12.6 27.9]  গড় 10.3
+মাত্রা 3: আট পালার লস [88.9 19.5  9.4  2.8 10.2 15.4  9.5 39.5]  গড় 24.4
+মাত্রা 5: আট পালার লস [2869.9   88.    12.6    0.    30.7   48.3  193.5 5020.7]  গড় 1033.0
+</code></pre>
+<p>সরলরেখা জিতল, অষ্টম অধ্যায়ের রায় টিকল। কিন্তু সেখানে জটিল রেখার ভ্যালিডেশন লস ছিল ৯৮.৯, আর এখানে প্রথম আর শেষ আমের পালায় ২৮৬৯.৯ আর ৫০২০.৭! কিনারার আম লুকালে জটিল রেখাকে বাকি আমের বাইরে আন্দাজ করতে হয়, সেখানে সে পাগলের মতো আচরণ করে। একবারের ভাগে এটা চোখেই পড়েনি, কারণ লুকানো দুটো আম ছিল মাঝখানের।</p>
+<p>দ্বাদশ অধ্যায়ের টিউনিংয়ে এটা বসাতে: টেস্ট খাম আগের মতোই বন্ধ রেখে ট্রেনিং আর ভ্যালিডেশন মিলিয়ে একটা স্তূপ বানাও (অঙ্কে ১২০০ + ৩০০ = ১৫০০)। প্রতিটা প্রার্থী সেটিংয়ের জন্য স্তূপে k-ফোল্ড চালিয়ে গড় নাও। সেরা গড়ের সেটিং দিয়ে পুরো স্তূপে একবার শেখাও। তারপর টেস্ট একবার। scikit-learn-এ k-ফোল্ডের অংশটা এক লাইন:</p>
+<pre><code class="language-python">from sklearn.model_selection import cross_val_score
+
+X_dev, y_dev = Xd[:1500], yd[:1500]          # ট্রেন + ভ্যালিডেশন; টেস্ট এখনও বন্ধ
+s = cross_val_score(LogisticRegression(max_iter=1000), X_dev, y_dev, cv=5)
+print(&quot;পাঁচ পালা:&quot;, np.round(s, 3), &quot; গড়:&quot;, round(s.mean(), 3))
+</code></pre>
+<pre><code class="language-text">পাঁচ পালা: [0.96  0.947 0.967 0.957 0.973]  গড়: 0.961
+</code></pre>
+<p>গড় ৯৬.১%, আর পালাভেদে ৯৪.৭% থেকে ৯৭.৩%। একটা সেটিংয়ের এই গড়কে অন্য সেটিংয়ের গড়ের সঙ্গে তুলনা করলেই টিউনিং।</p>
+<p>দাম একটাই: সময়, ৫-ফোল্ডে প্রতিটা সেটিং পাঁচবার শেখাতে হয়। তাই যে বড় নেটওয়ার্ক একবার শেখাতেই দিন লাগে, সেখানে সাধারণত একটা বড় ভ্যালিডেশন খামই রাখা হয়। ডেটা অল্প আর মডেল দ্রুত হলে ক্রস-ভ্যালিডেশন প্রায় সব সময় ভালো।</p>
+<div class="box warn">
+<p><span class="t">ক্রস-ভ্যালিডেশনের তিন ফাঁদ</span></p>
+<p><strong>১. পালার ভেতরে লিকেজ।</strong> ডেটা থেকে শেখা যেকোনো কিছু (যেমন নরমালাইজেশনের গড়) প্রতি পালায় শুধু সেই পালার শেখার অংশ থেকে হিসাব করো। নইলে যাচাইয়ের ঝুড়ির খবর চুপিচুপি শেখায় ঢোকে। (অঙ্কের ছবিকে সব সময় একই ১৬ দিয়ে ভাগ করেছি, সেটা ডেটা থেকে শেখা না, তাই নিরাপদ।)</p>
+<p><strong>২. একই উৎস দুই ঝুড়িতে।</strong> একাদশ অধ্যায়ের মতো একই মানুষের লেখা শেখায় আর যাচাইয়ে থাকলে ফল বেশি ভালো দেখায়। লেখক জানা থাকলে মানুষ ধরে ভাগ করো (<code>GroupKFold</code>)।</p>
+<p><strong>৩. বিরল শ্রেণি।</strong> ৪১টা পচা এলোমেলো ভাগে কোনো ঝুড়িতে খুব কম পড়তে পারে। প্রতি ঝুড়িতে শ্রেণির অনুপাত সমান রাখার ভাগ <strong>স্ট্র্যাটিফাইড</strong> <em>(Stratified)</em> (<code>StratifiedKFold</code>)। ক্লাসিফিকেশনে <code>cross_val_score(..., cv=5)</code> নিজে থেকেই এভাবে ভাগ করে।</p>
+</div>
+<h2 id="mae-rmse">৯. রিগ্রেশনের মাপ: MAE আর RMSE</h2>
+<p>"কত?" প্রশ্নে (রিগ্রেশন) ঠিক-ভুলের ঘর নেই, আছে ভুলের মাপ। <a href="04-loss.html">চতুর্থ অধ্যায়ে</a> দুটো মাপ এক নজর দেখেছিলাম, এবার পাশাপাশি:</p>
+<div class="box math">
+<p><span class="t">MAE আর RMSE</span></p>
+<p>প্রতিটা উদাহরণের ভুল = আন্দাজ − আসল।</p>
+<p><strong>MAE</strong> <em>(Mean Absolute Error)</em> = সব ভুলের পরম মানের (চিহ্ন বাদ দিয়ে) গড়।</p>
+<p><strong>RMSE</strong> <em>(Root Mean Squared Error)</em> = √(সব ভুলের বর্গের গড়) = √MSE।</p>
+<p>দুটোরই একক আসল জিনিসের এককে (এখানে টাকা)। RMSE সব সময় MAE-র সমান বা বড়। সব ভুল সমান মাপের হলে দুটো সমান।</p>
+</div>
+<p>রানার দুটো মডেল পাঁচ দিনের আমের দাম (টাকা/কেজি, গল্পের সংখ্যা) আন্দাজ করল:</p>
+<pre><code class="language-python">real = np.array([120, 135, 128, 140, 150])   # আসল দাম (টাকা/কেজি)
+a = np.array([118, 138, 127, 140, 160])      # মডেল ক
+b = np.array([124, 131, 132, 136, 154])      # মডেল খ
+for name, guess in [(&quot;ক&quot;, a), (&quot;খ&quot;, b)]:
+    err = guess - real
+    mae = np.mean(np.abs(err))
+    rmse = np.sqrt(np.mean(err ** 2))
+    print(f&quot;মডেল {name}: ভুল {err}  MAE {mae:.2f}  RMSE {rmse:.2f}&quot;)
+</code></pre>
+<pre><code class="language-text">মডেল ক: ভুল [-2  3 -1  0 10]  MAE 3.20  RMSE 4.77
+মডেল খ: ভুল [ 4 -4  4 -4  4]  MAE 4.00  RMSE 4.00
+</code></pre>
+<p>মডেল ক হাতে: পরম ভুল ২ + ৩ + ১ + ০ + ১০ = ১৬, গড় ১৬ ÷ ৫ = <strong>৩.২</strong>। বর্গ ৪ + ৯ + ১ + ০ + ১০০ = ১১৪, গড় ২২.৮, বর্গমূল ≈ <strong>৪.৭৭</strong>।</p>
+<p>MAE বলছে ক ভালো (৩.২ &lt; ৪), RMSE বলছে খ (৪ &lt; ৪.৭৭)। দুটোই সত্যি! ক প্রায় রোজ খুব কাছে, কিন্তু শেষ দিনে ১০ টাকা ফসকেছে। বর্গ করলে ওই ১০ হয় ১০০, তাই RMSE তাকে কঠিন শাস্তি দেয়। খ রোজ ৪ টাকা এদিক-ওদিক, কোনো চমক নেই। কোনটা বাছবে? আবার সেই প্রশ্ন: কোন ভুলের দাম বেশি। বড় চালানের দরে একটা বড় ভুলই সর্বনাশ হলে RMSE দেখো, মডেল খ নাও।</p>
+<div class="box think">
+<p><span class="t">নিজে করো</span></p>
+<p>জব্বার মিয়া খোঁজ নিয়ে দেখলেন, বাদ দেওয়া ভালো আম আসলে প্রায় বিক্রিই হয় না। এক আমের ক্ষতি তাই ৫০ না, ২০০ টাকা। পচা আম ঢাকায় গেলে আগের মতোই ৫০০। ৫ নম্বর অংশের টেবিল থেকে নতুন খরচ হিসাব করো। কোন থ্রেশহোল্ড এখন সেরা?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>খরচ = ৫০০ × FN + ২০০ × FP:</p>
+<table>
+<thead>
+<tr>
+<th>সীমা</th>
+<th>হিসাব</th>
+<th>খরচ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>০.০৫</td>
+<td>৫০০×৪ + ২০০×১১০</td>
+<td>২৪,০০০</td>
+</tr>
+<tr>
+<td>০.১</td>
+<td>৫০০×৫ + ২০০×৬৩</td>
+<td>১৫,১০০</td>
+</tr>
+<tr>
+<td>০.২</td>
+<td>৫০০×৬ + ২০০×২৮</td>
+<td>৮,৬০০</td>
+</tr>
+<tr>
+<td>০.৩</td>
+<td>৫০০×১০ + ২০০×১৫</td>
+<td><strong>৮,০০০</strong></td>
+</tr>
+<tr>
+<td>০.৫</td>
+<td>৫০০×১৯ + ২০০×৪</td>
+<td>১০,৩০০</td>
+</tr>
+<tr>
+<td>০.৭</td>
+<td>৫০০×২৭ + ২০০×১</td>
+<td>১৩,৭০০</td>
+</tr>
+<tr>
+<td>০.৯</td>
+<td>৫০০×৩২ + ২০০×০</td>
+<td>১৬,০০০</td>
+</tr>
+</tbody>
+</table>
+<p>এখন সেরা <strong>০.৩</strong>। ভালো আম ফেলার দাম বাড়তেই জাল একটু ছোট করা লাভজনক হলো। মডেল একই, শুধু ব্যবসার হিসাব বদলেছে।</p>
+</details>
+</div>
+<div class="box sum">
+<p><span class="t">সারকথা</span></p>
+<ul>
+<li>পজিটিভ শ্রেণি বিরল হলে <strong>নির্ভুলতা</strong> ধোঁকা দেয়: সব "ভালো" বলা অলস মডেলও ৯৫-৯৯% পায়।</li>
+<li>কনফিউশন ম্যাট্রিক্সের চার ঘর: <strong>TP, FP, FN, TN</strong>। দ্বিতীয় শব্দ মডেল কী বলল, প্রথম শব্দ সেটা ঠিক ছিল কিনা।</li>
+<li><strong>প্রিসিশন</strong> = TP ÷ (TP + FP): "পচা" ডাকের কতটা সত্যি। <strong>রিকল</strong> = TP ÷ (TP + FN): সব পচার কতটা ধরা পড়ল।</li>
+<li><strong>F1</strong> = দুটোর হারমোনিক গড়। একটা খারাপ হলে F1-ও খারাপ।</li>
+<li><strong>থ্রেশহোল্ড</strong> কমালে রিকল বাড়ে, প্রিসিশন কমে। কোন সীমা সেরা, সেটা ঠিক করে <strong>ভুলের দাম</strong>, F1 না। বিরল পজিটিভে ভালো পরীক্ষারও প্রিসিশন কম হতে পারে।</li>
+<li>অনেক শ্রেণিতে প্রতিটা শ্রেণির আলাদা প্রিসিশন-রিকল। <strong>macro avg</strong> ছোট শ্রেণিকেও সমান গুরুত্ব দেয়।</li>
+<li><strong>কে-ফোল্ড ক্রস-ভ্যালিডেশন</strong>: পালা করে প্রতিটা ঝুড়ি যাচাইয়ে, ফলের গড় আর ছড়ানো দেখো। টিউনিংয়ে একবারের ভ্যালিডেশনের চেয়ে বেশি ভরসার। টেস্ট খাম তবু শেষে একবার।</li>
+<li>রিগ্রেশনে <strong>MAE</strong> সব ভুল সমান গোনে, <strong>RMSE</strong> বড় ভুলকে বেশি শাস্তি দেয়।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-10-metrics" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-9-cluster.html"><small>← আগে</small>ক্লাস্টারিং</a><a class="next" href="t-11-regularization.html"><small>পরে →</small>রেগুলারাইজেশন</a></div></main></div>
+<script>
+(function(){
+  var KEY='lwy-done';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=(n+' / '+total).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>
