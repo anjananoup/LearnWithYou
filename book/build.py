@@ -43,7 +43,7 @@ for f in sorted((here / 'src').glob('*.md')):
     p['slug'] = 'index' if p['n'] == 0 else f.stem
     p['kind'] = 'chapter'
     chapters.append(p)
-for f in sorted((here / 'src' / 'topics').glob('*.md')):
+for f in sorted((here / 'src' / 'topics').glob('*.md'), key=lambda f: int(f.name.split('-')[0])):
     p = read(f)
     p['n'] = int(f.name.split('-')[0])
     p['slug'] = 't-' + f.stem
@@ -119,6 +119,8 @@ def page(p, body, prefix='', chp='', home='../index.html', up='../'):
 
 
 def md(text):
+    # hidden answers: let markdown inside <details> render (bold, lists, paragraphs)
+    text = re.sub(r'<details>(?=\s*<summary>)', '<details markdown="1">', text)
     return markdown.markdown(text, extensions=['md_in_html', 'tables', 'fenced_code', 'toc'])
 
 
@@ -180,7 +182,7 @@ home_body = f'''
 <div><b>১</b><strong>গল্প পড়ো</strong><small>প্রতিটা অধ্যায় জব্বার মিয়ার একটা সমস্যা দিয়ে শুরু। রানা সমাধান খুঁজতে গিয়ে একটা নতুন ধারণা শেখায়।</small></div>
 <div><b>২</b><strong>নিজে ভাবো</strong><small>বেগুনি বাক্সে থামো। উত্তর দেখার আগে খাতায় লেখো। ভুল থেকেই শেখা।</small></div>
 <div><b>৩</b><strong>কোড চালাও</strong><small>সব কোড Colab-এ তৈরি আছে। একটা সংখ্যা বদলে দেখো কী হয়।</small></div>
-<div><b>৪</b><strong>গভীরে যাও</strong><small>কোনো বিষয় আরও বুঝতে চাইলে নিচের শাখাগুলো খোলো: ম্যাট্রিক্স, ডেরিভেটিভ, CNN, ট্রান্সফর্মার।</small></div>
+<div><b>৪</b><strong>গভীরে যাও</strong><small>কোনো বিষয় আরও বুঝতে চাইলে নিচের শাখাগুলো খোলো: ম্যাট্রিক্স, ডিসিশন ট্রি, মডেল যাচাই, CNN, ট্রান্সফর্মার, LLM কাজে লাগানো।</small></div>
 </section>
 
 <h2 id="path">শেখার পথ · {num(n_ch)}টি অধ্যায়</h2>

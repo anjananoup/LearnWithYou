@@ -28,7 +28,14 @@
 <li><a data-page="t-4-network" href="t-4-network.html"><b>◆</b><span>নেটওয়ার্কের ভেতরে</span></a></li>
 <li><a data-page="t-5-optimizer" href="t-5-optimizer.html"><b>◆</b><span>অপ্টিমাইজার</span></a></li>
 <li><a data-page="t-6-cnn" href="t-6-cnn.html"><b>◆</b><span>CNN: ছবির নেটওয়ার্ক</span></a></li>
-<li><a data-page="t-7-transformer" href="t-7-transformer.html"><b>◆</b><span>ট্রান্সফর্মার ও LLM</span></a></li></ol>
+<li><a data-page="t-7-transformer" href="t-7-transformer.html"><b>◆</b><span>ট্রান্সফর্মার ও LLM</span></a></li>
+<li><a data-page="t-8-tree" href="t-8-tree.html"><b>◆</b><span>ডিসিশন ট্রি ও ফরেস্ট</span></a></li>
+<li><a data-page="t-9-cluster" href="t-9-cluster.html"><b>◆</b><span>ক্লাস্টারিং</span></a></li>
+<li><a data-page="t-10-metrics" href="t-10-metrics.html"><b>◆</b><span>যাচাইয়ের মাপকাঠি</span></a></li>
+<li><a data-page="t-11-regularization" href="t-11-regularization.html"><b>◆</b><span>রেগুলারাইজেশন</span></a></li>
+<li><a data-page="t-12-rnn" href="t-12-rnn.html"><b>◆</b><span>RNN ও LSTM</span></a></li>
+<li><a data-page="t-13-llm" href="t-13-llm.html"><b>◆</b><span>LLM কাজে লাগানো</span></a></li>
+<li><a data-page="t-14-ethics" href="t-14-ethics.html"><b>◆</b><span>দায়িত্বশীল AI</span></a></li></ol>
 <p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="../glossary.html">শব্দের মানে</a><a href="../story.html">রবার্টের বিজ্ঞানমেলা</a><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/jabbar.ipynb">সব কোড Colab-এ</a></p></nav>
 <main><div class="kicker">গভীরে যাও · শাখা ২</div><h1>ডেরিভেটিভ আর চেইন রুল</h1><p class="subtitle">"একটু বদলালে কতটা বদলায়", ক্যালকুলাস ছাড়াই ক্যালকুলাস</p><p class="backlinks">যুক্ত অধ্যায়: <a href="05-gradient.html">অধ্যায় ৫: গ্রেডিয়েন্ট ডিসেন্ট</a> · <a href="07-classification.html">অধ্যায় ৭: মিষ্টি না টক? ক্লাসিফিকেশন</a> · <a href="10-backprop.html">অধ্যায় ১০: ব্যাকপ্রপাগেশন</a></p><div class="box sum">
 <p><span class="t">এই পাতা কাদের জন্য</span></p>
@@ -85,22 +92,24 @@
 <p><strong>f′(x) ≈ [f(x + h) − f(x)] ÷ h</strong>, যখন h খুব ছোট।</p>
 <p>লেখার ধরন: f′(x), বা df/dx (পড়ো "ডি-এফ ডি-এক্স")। দুটোর মানে একই।</p>
 <p>এই "h খুব ছোট নিয়ে মাপা" পদ্ধতিটাই একাদশ অধ্যায়ের <strong>গ্রেডিয়েন্ট চেক</strong>। কম্পিউটার যখন সূত্র জানে না, তখনও এভাবে ডেরিভেটিভ মাপা যায়, শুধু ধীর আর একটু অনিখুঁত।</p>
+<p>একটা ছোট কৌশলে মাপা অনেক নিখুঁত হয়: শুধু ডানে না নেড়ে দুই দিকেই নাড়াও, <strong>[f(x + h) − f(x − h)] ÷ 2h</strong>। x² আর x = ৩, h = ০.০১ নিয়ে: (৯.০৬০১ − ৮.৯৪০১) ÷ ০.০২ = ০.১২ ÷ ০.০২ = <strong>৬</strong>, একদম ঠিক। একাদশ অধ্যায়ের গ্রেডিয়েন্ট চেকের কোডে <code>(up - down) / 2e-5</code> লাইনটা ঠিক এই দুই দিকের হিসাব।</p>
 </div>
 <h3 id="_3">জ্যামিতির চোখে</h3>
 <p>ডেরিভেটিভ হলো গ্রাফের ওই বিন্দুতে বক্ররেখাকে ছুঁয়ে যাওয়া রেখার (স্পর্শকের) ঢাল।</p>
 <figure>
 <svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="13">
-<line x1="40" y1="250" x2="500" y2="250" stroke="#333"/><line x1="260" y1="20" x2="260" y2="260" stroke="#333"/>
+<line x1="40" y1="250" x2="500" y2="250" stroke="#333"/><line x1="260" y1="20" x2="260" y2="255" stroke="#333"/>
 <path d="M60 30 Q260 470 460 30" fill="none" stroke="#0f6b5c" stroke-width="3"/>
-<line x1="300" y1="250" x2="470" y2="20" stroke="#c0561f" stroke-width="2" stroke-dasharray="6 4"/>
-<circle cx="380" cy="142" r="6" fill="#c0561f"/>
-<text x="390" y="160" fill="#c0561f">x = ৩: ঢাল ৬</text>
-<line x1="100" y1="170" x2="250" y2="170" stroke="#7b5cc4" stroke-width="2" stroke-dasharray="6 4"/>
-<circle cx="140" cy="142" r="6" fill="#7b5cc4"/><text x="60" y="130" fill="#7b5cc4">x = −৩: ঢাল −৬</text>
-<circle cx="260" cy="250" r="6" fill="#0f6b5c"/><text x="268" y="240" fill="#0f6b5c">x = ০: ঢাল ০</text>
-<text x="465" y="45" fill="#0f6b5c">f(x) = x²</text>
+<line x1="340" y1="241.75" x2="470" y2="27.25" stroke="#c0561f" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="410" cy="126.25" r="6" fill="#c0561f"/>
+<text x="382" y="205" fill="#c0561f">x = ৩: ঢাল ৬</text>
+<line x1="180" y1="241.75" x2="50" y2="27.25" stroke="#7b5cc4" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="110" cy="126.25" r="6" fill="#7b5cc4"/>
+<text x="138" y="205" fill="#7b5cc4" text-anchor="end">x = −৩: ঢাল −৬</text>
+<circle cx="260" cy="250" r="6" fill="#0f6b5c"/><text x="260" y="272" fill="#0f6b5c" text-anchor="middle">x = ০: ঢাল ০</text>
+<text x="260" y="40" fill="#0f6b5c" text-anchor="middle">f(x) = x²</text>
 </svg>
-<figcaption>x² এর গ্রাফ। ডানে যত যাও ঢাল তত খাড়া ধনাত্মক, বাঁয়ে খাড়া ঋণাত্মক, তলায় শূন্য। চতুর্থ অধ্যায়ের লসের বাটির মতোই।</figcaption>
+<figcaption>x² এর গ্রাফ (x = −৪ থেকে ৪)। ড্যাশ দেওয়া রেখাগুলো স্পর্শক। ডানে যত যাও ঢাল তত খাড়া ধনাত্মক, বাঁয়ে খাড়া ঋণাত্মক, তলায় শূন্য। চতুর্থ অধ্যায়ের লসের বাটির মতোই।</figcaption>
 </figure>
 
 <h2 id="_4">৩. কাজের নিয়মগুলো</h2>
@@ -175,10 +184,14 @@
 </ol>
 <details>
 <summary>উত্তর দেখো</summary>
-
-১. ৫। ধ্রুবক ৩-এর ডেরিভেটিভ ০, আর ৫x-এর ৫। সরলরেখার ঢাল সব জায়গায় একই, তাই x-এর ওপর নির্ভর করে না।
-
-২. নিয়মে: 3x² = ৩ × ৪ = ১২। হাতে: (২.০১)³ = ৮.১২০৬০১, পরিবর্তন ০.১২০৬০১, ভাগ ০.০১ = ১২.০৬। কাছাকাছি, h আরও ছোট করলে আরও কাছে যাবে।
+<ol>
+<li>
+<p>৫। ধ্রুবক ৩-এর ডেরিভেটিভ ০, আর ৫x-এর ৫। সরলরেখার ঢাল সব জায়গায় একই, তাই x-এর ওপর নির্ভর করে না।</p>
+</li>
+<li>
+<p>নিয়মে: 3x² = ৩ × ৪ = ১২। হাতে: (২.০১)³ = ৮.১২০৬০১, পরিবর্তন ০.১২০৬০১, ভাগ ০.০১ = ১২.০৬। কাছাকাছি, h আরও ছোট করলে আরও কাছে যাবে।</p>
+</li>
+</ol>
 </details>
 </div>
 <h2 id="_5">৪. অনেক চলক: আংশিক ডেরিভেটিভ</h2>
@@ -199,14 +212,25 @@
 <p>"x থেকে y পর্যন্ত হার = প্রতিটা ধাপের হারের গুণফল।"</p>
 </div>
 <h3 id="_7">উদাহরণ: আমের দাম থেকে লাভ</h3>
-<p>জব্বার মিয়ার হিসাব: প্রতি কেজি আমের দাম (x) ১ টাকা বাড়ালে দিনে বিক্রি (u) ৩ কেজি কমে। আর প্রতি কেজি কম বিক্রিতে লাভ (y) ২০ টাকা কমে।</p>
+<p>জব্বার মিয়ার হিসাব (সংখ্যাগুলো গল্পের জন্য): প্রতি কেজি আমের দাম (x) ১ টাকা বাড়ালে দিনে বিক্রি (u) ৩ কেজি কমে। আর প্রতি কেজিতে তাঁর লাভ ২০ টাকা, তাই প্রতি কেজি কম বিক্রিতে দিনের লাভ (y) ২০ টাকা কমে।</p>
 <ul>
 <li>du/dx = −৩ (দাম বাড়লে বিক্রি কমে)</li>
 <li>dy/du = ২০ (বিক্রি বাড়লে লাভ বাড়ে)</li>
 <li>dy/dx = ২০ × (−৩) = <strong>−৬০</strong></li>
 </ul>
-<p>মানে দাম ১ টাকা বাড়ালে লাভ ৬০ টাকা কমে (অন্য কিছু না বদলালে)। জব্বার মিয়া মাথা নাড়লেন। "এটা তো সোজা হিসাব।"</p>
+<p>মানে বিক্রি কমে যাওয়ার কারণে দাম ১ টাকা বাড়ালে লাভ ৬০ টাকা কমে। জব্বার মিয়া মাথা নাড়লেন। "এটা তো সোজা হিসাব।"</p>
 <p>"হ্যাঁ চাচা। চেইন রুল সোজা হিসাবই। শুধু AI-তে শিকলটা লম্বা।"</p>
+<div class="box math">
+<p><span class="t">পথ একাধিক হলে: প্রতিটা পথ গুণ করো, তারপর যোগ করো</span></p>
+<p>জব্বার মিয়া ভুরু কোঁচকালেন। "দাঁড়া। দাম বাড়ালে তো প্রতি কেজিতে আমি ১ টাকা বেশিও পাই!"</p>
+<p>ঠিক ধরেছেন। দাম থেকে লাভে যাওয়ার পথ আসলে দুটো। ধরো এখন দিনে ৫০ কেজি বিক্রি হয়:</p>
+<ul>
+<li><strong>পথ ১:</strong> দাম → বিক্রি → লাভ: (−৩) × ২০ = −৬০</li>
+<li><strong>পথ ২:</strong> দাম → সরাসরি লাভ: ৫০ কেজির প্রতিটায় ১ টাকা বেশি = +৫০</li>
+</ul>
+<p>মোট <strong>dy/dx = −৬০ + ৫০ = −১০</strong>। মানে এখনকার দাম থেকে ১ টাকা বাড়ালে দিনের লাভ মোটামুটি ১০ টাকা কমে।</p>
+<p>নিয়মটা: একটা চলক যদি কয়েকটা পথে ফলকে ছোঁয়, প্রতিটা পথের হার চেইন রুলে গুণ করে বের করো, তারপর সব পথের হার <strong>যোগ</strong> করো। নিউরাল নেটওয়ার্কে এটা সব সময় ঘটে: একটা ইনপুট অনেকগুলো নিউরনে যায়, তাই তার ঢাল হলো সব নিউরন থেকে ফিরে আসা ঢালের যোগফল।</p>
+</div>
 <h3 id="_8">উদাহরণ: বর্গ ভুলের ঢাল, আবার</h3>
 <p>পঞ্চম অধ্যায়ের হিসাবটা চেইন রুলের চোখে দেখো। L = (w·x + b − y)²।</p>
 <p>শিকলটা ভেঙে লিখি:</p>
@@ -236,7 +260,7 @@
 <li>dp/dz = p(1 − p) (সিগময়েডের নিয়ম)</li>
 <li>dL/dz = (−1/p) × p(1 − p) = −(1 − p) = <strong>p − 1</strong></li>
 </ol>
-<p>y = ১ ছিল, তাই এটা p − y। p কেটে গেল! টক আমের (y = ০) জন্য একই হিসাবে আসে p − ০। দুটো মিলিয়ে <strong>dL/dz = p − y</strong>। আর dz/dw = x, তাই dL/dw = (p − y)·x।</p>
+<p>y = ১ ছিল, তাই এটা p − y। ভাগের p কেটে গেল! টক আমের (y = ০) জন্য লস L = −log(1 − p)। তখন dL/dp = 1/(1 − p), আর তাকে p(1 − p) দিয়ে গুণ করলে আসে p = p − ০। দুটো মিলিয়ে <strong>dL/dz = p − y</strong>। আর dz/dw = x, তাই dL/dw = (p − y)·x।</p>
 <h2 id="_9">৬. কম্পিউটেশনাল গ্রাফ: ছবিতে চেইন রুল</h2>
 <p>লম্বা শিকল মাথায় রাখা কঠিন। তাই হিসাবটাকে একটা ছবি হিসেবে আঁকা হয়: প্রতিটা ছোট কাজ একটা বাক্স, তীর দিয়ে জোড়া। এর নাম <strong>কম্পিউটেশনাল গ্রাফ</strong> <em>(Computational Graph)</em>।</p>
 <figure>
@@ -247,9 +271,9 @@
 <g fill="#0f6b5c"><circle cx="140" cy="77" r="24"/><circle cx="270" cy="90" r="24"/><circle cx="400" cy="100" r="24"/><circle cx="530" cy="100" r="24"/></g>
 <g fill="#fff" text-anchor="middle"><text x="140" y="82">×</text><text x="270" y="95">+</text><text x="400" y="105">−</text><text x="530" y="105">( )²</text></g>
 <path d="M70 47 L118 70 M70 107 L118 84 M164 77 L246 87 M180 150 L258 112 M294 90 L376 98 M320 150 L390 123 M424 100 L506 100 M554 100 L600 100" stroke="#555" stroke-width="2" fill="none" marker-end="url(#cg)"/>
-<g font-size="13" fill="#0f6b5c" font-weight="700"><text x="140" y="45" text-anchor="middle">৬</text><text x="270" y="58" text-anchor="middle">৭</text><text x="400" y="68" text-anchor="middle">e = −৩</text><text x="615" y="95">L = ৯</text></g>
+<g font-size="13" fill="#0f6b5c" font-weight="700"><text x="140" y="45" text-anchor="middle">৬</text><text x="270" y="58" text-anchor="middle">৭</text><text x="400" y="68" text-anchor="middle">e = −৩</text><text x="590" y="85" text-anchor="middle">L = ৯</text></g>
 <g font-size="12" fill="#c0561f"><text x="530" y="150" text-anchor="middle">dL/de = 2e = −৬</text><text x="400" y="150" text-anchor="middle">−৬</text><text x="270" y="140" text-anchor="middle">−৬</text><text x="140" y="125" text-anchor="middle">−৬</text><text x="40" y="20" text-anchor="middle">−৬ × x = −১২</text><text x="180" y="215" text-anchor="middle">b: −৬</text></g>
-<text x="320" y="215" fill="#5b6b67" font-size="12" text-anchor="start">কালো: সামনে মান  ·  কমলা: পেছনে ঢাল</text>
+<text x="320" y="215" fill="#5b6b67" font-size="12" text-anchor="start">সবুজ: সামনে মান  ·  কমলা: পেছনে ঢাল</text>
 </svg>
 <figcaption>L = (w·x + b − y)² এর গ্রাফ। সামনে যাওয়ার সময় প্রতিটা বাক্সে মান বসে। পেছনে ফেরার সময় প্রতিটা বাক্স নিজের স্থানীয় হার দিয়ে ঢাল গুণ করে আগের দিকে পাঠায়।</figcaption>
 </figure>
@@ -261,9 +285,18 @@
 <li><strong>গুণ (×) বাক্স:</strong> প্রতিটা ইনপুটে পাঠায় "আসা ঢাল × <strong>অন্য</strong> ইনপুটের মান"। তাই w পায় −৬ × x = −৬ × ২ = −১২, আর x পায় −৬ × w = −১৮।</li>
 <li><strong>বর্গ বাক্স:</strong> আসা ঢাল × 2 × (নিজের ইনপুট)।</li>
 </ul>
-<p>PyTorch যখন <code>loss.backward()</code> চালায়, ঠিক এই কাজটাই করে। ফরওয়ার্ড পাসের সময় সে চুপচাপ এই গ্রাফটা বানিয়ে রাখে, প্রতিটা বাক্সের মান মনে রাখে। তারপর <code>backward()</code> ডাকলে শেষ থেকে শুরু করে প্রতিটা বাক্সের নিয়ম চালায়। একে বলে <strong>অটোমেটিক ডিফারেনশিয়েশন</strong> বা <strong>অটোগ্রাড</strong>।</p>
+<div class="box think">
+<p><span class="t">নিজে ভাবো</span></p>
+<p>ছবিতে y = ১০-এর ঢাল লেখা নেই। y-এর ঢাল কত? ধনাত্মক কেন, সেটা কথায় বলো।</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>y ঢোকে বিয়োগ বাক্সের দ্বিতীয় ইনপুটে, তাই সে পায় উল্টো চিহ্নে: −(−৬) = <strong>+৬</strong>।</p>
+<p>মানে: y একটু বাড়ালে লস বাড়ে। কারণ আন্দাজ ৭ এমনিতেই y-এর চেয়ে কম। y বাড়লে ভুল e আরও ঋণাত্মক হয়, আর e² বড় হয়। যাচাই: y = ১০.০১ হলে e = −৩.০১, L = ৯.০৬০১। লস বাড়ল ০.০৬, মানে ০.০১-এর প্রায় ৬ গুণ।</p>
+</details>
+</div>
+<p>PyTorch যখন <code>loss.backward()</code> চালায়, ঠিক এই কাজটাই করে। ফরওয়ার্ড পাসের সময় সে চুপচাপ এই গ্রাফটা বানিয়ে রাখে, প্রতিটা বাক্সের মান মনে রাখে। তারপর <code>backward()</code> ডাকলে শেষ থেকে শুরু করে প্রতিটা বাক্সের নিয়ম চালায়। একে বলে <strong>অটোমেটিক ডিফারেনশিয়েশন</strong> <em>(Automatic Differentiation)</em>। PyTorch-এ এই অংশের নাম <strong>অটোগ্রাড</strong> <em>(Autograd)</em>।</p>
 <h2 id="_10">৭. নিজে একটা মিনি অটোগ্রাড</h2>
-<p>বিশ্বাস না হলে নিজে বানিয়ে দেখো। ২০ লাইনে গুণ আর যোগ করতে পারে এমন একটা অটোগ্রাড:</p>
+<p>বিশ্বাস না হলে নিজে বানিয়ে দেখো। মোটামুটি ২০ লাইনে গুণ আর যোগ করতে পারে এমন একটা অটোগ্রাড:</p>
 <pre><code class="language-python">class Value:
     def __init__(self, data, parents=(), op=&quot;&quot;):
         self.data = data          # মান
@@ -292,7 +325,14 @@ out = w * x + b            # ৩ × ২ + ১ = ৭
 out.backward()
 print(out.data, w.grad, x.grad, b.grad)   # 7.0 2.0 3.0 1.0
 </code></pre>
-<p>w-এর ঢাল ২ (= x), x-এর ঢাল ৩ (= w), b-এর ঢাল ১। নিয়মগুলো ঠিক কাজ করছে। এই খেলনাটাকে বড় করে বিয়োগ, বর্গ, ReLU যোগ করলে একটা আসল নিউরাল নেটওয়ার্ক শেখানো যায়। (Andrej Karpathy-র "micrograd" প্রজেক্টটা ঠিক এটাই, ইন্টারনেটে খুঁজে দেখতে পারো।)</p>
+<p>w-এর ঢাল ২ (= x), x-এর ঢাল ৩ (= w), b-এর ঢাল ১। নিয়মগুলো ঠিক কাজ করছে।</p>
+<p><code>self.grad += grad</code> লাইনে <code>=</code> না লিখে <code>+=</code> কেন? কারণ একটা মান কয়েকটা পথে ব্যবহার হলে প্রতিটা পথ থেকে ঢাল আসে, আর ওপরের নিয়মে সেগুলো যোগ হতে হয়। পরীক্ষা করে দেখো, x নিজেকেই নিজে গুণ করুক:</p>
+<pre><code class="language-python">x = Value(3.0)
+y = x * x                  # x², এখানে x দুই পথে ঢুকেছে
+y.backward()
+print(y.data, x.grad)      # 9.0 6.0
+</code></pre>
+<p>দুই পথ থেকে ৩ আর ৩ এসে যোগ হয়ে ৬। আর x²-এর নিয়ম 2x বলে x = ৩-এ ঢাল ৬। মিলে গেল! <code>=</code> লিখলে উত্তর আসত ৩, যা ভুল। এই খেলনাটাকে বড় করে বিয়োগ, বর্গ, ReLU যোগ করলে (আর বড় গ্রাফে প্রতিটা বাক্স একবারই ঘোরার ব্যবস্থা করলে) একটা আসল নিউরাল নেটওয়ার্ক শেখানো যায়। (Andrej Karpathy-র "micrograd" প্রজেক্টটা ঠিক এটাই, ইন্টারনেটে খুঁজে দেখতে পারো।)</p>
 <div class="box sum">
 <p><span class="t">সারকথা</span></p>
 <ul>
@@ -300,7 +340,7 @@ print(out.data, w.grad, x.grad, b.grad)   # 7.0 2.0 3.0 1.0
 <li>হাতে মাপা যায়: [f(x + h) − f(x)] ÷ h, ছোট h দিয়ে (গ্রেডিয়েন্ট চেক)।</li>
 <li>কাজের নিয়ম: x² → 2x, eˣ → eˣ, log x → 1/x, ReLU → ০ বা ১, σ → σ(1−σ)।</li>
 <li><strong>আংশিক ডেরিভেটিভ</strong>: বাকি সব স্থির রেখে একটার হার। সবগুলো একসঙ্গে <strong>গ্রেডিয়েন্ট</strong>।</li>
-<li><strong>চেইন রুল</strong>: শিকলের প্রতিটা ধাপের হার গুণ করো।</li>
+<li><strong>চেইন রুল</strong>: শিকলের প্রতিটা ধাপের হার গুণ করো। একাধিক পথ থাকলে প্রতিটা পথের ফল যোগ করো।</li>
 <li><strong>কম্পিউটেশনাল গ্রাফ</strong>: প্রতিটা ছোট কাজ একটা বাক্স। পেছনে ফেরার সময় প্রতিটা বাক্স নিজের সরল নিয়ম চালায়। এটাই অটোগ্রাড।</li>
 </ul>
 </div><div class="done-row"><button id="done-btn" data-slug="t-2-derivative" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-1-matrix.html"><small>← আগে</small>ভেক্টর ও ম্যাট্রিক্স</a><a class="next" href="t-3-probability.html"><small>পরে →</small>সম্ভাবনা, exp ও log</a></div></main></div>

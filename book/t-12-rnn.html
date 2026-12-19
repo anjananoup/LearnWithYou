@@ -1,0 +1,451 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RNN: ক্রম মনে রাখা নেটওয়ার্ক · জব্বার মিয়ার AI পাঠশালা</title><meta name="description" content="বাংলায় গল্পে গল্পে AI আর মেশিন লার্নিং শেখো">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="menu"><button onclick="document.querySelector('nav.side').classList.toggle('open')" aria-label="অধ্যায়ের তালিকা">☰ অধ্যায়</button><a href="../index.html"><b>জব্বার মিয়ার AI পাঠশালা</b></a></div>
+<div class="layout"><nav class="side" aria-label="অধ্যায়"><a class="brand" href="../index.html">জব্বার মিয়ার <span>AI</span> পাঠশালা</a><small>গল্পে গল্পে মেশিন লার্নিং</small><ol><li><a data-page="index" href="index.html"><b></b><span>ভূমিকা</span></a></li>
+<li class="part">প্রথম ভাগ · মডেল কী জিনিস</li>
+<li><a data-page="01-ai-ki" href="01-ai-ki.html"><b>১</b><span>AI আবার কী জিনিস?</span></a></li>
+<li><a data-page="02-data" href="02-data.html"><b>২</b><span>ডেটা: মডেলের খাবার</span></a></li>
+<li><a data-page="03-model" href="03-model.html"><b>৩</b><span>প্রথম মডেল: সরলরেখা</span></a></li>
+<li class="part">দ্বিতীয় ভাগ · যন্ত্র কীভাবে শেখে</li>
+<li><a data-page="04-loss" href="04-loss.html"><b>৪</b><span>কতটা ভুল? লস</span></a></li>
+<li><a data-page="05-gradient" href="05-gradient.html"><b>৫</b><span>গ্রেডিয়েন্ট ডিসেন্ট</span></a></li>
+<li><a data-page="06-python" href="06-python.html"><b>৬</b><span>Python-এ প্রথম মডেল</span></a></li>
+<li class="part">তৃতীয় ভাগ · সিদ্ধান্ত নেওয়া</li>
+<li><a data-page="07-classification" href="07-classification.html"><b>৭</b><span>মিষ্টি না টক? ক্লাসিফিকেশন</span></a></li>
+<li><a data-page="08-overfitting" href="08-overfitting.html"><b>৮</b><span>মুখস্থ বনাম বোঝা</span></a></li>
+<li class="part">চতুর্থ ভাগ · নিউরাল নেটওয়ার্ক</li>
+<li><a data-page="09-neural-network" href="09-neural-network.html"><b>৯</b><span>নিউরন থেকে নেটওয়ার্ক</span></a></li>
+<li><a data-page="10-backprop" href="10-backprop.html"><b>১০</b><span>ব্যাকপ্রপাগেশন</span></a></li>
+<li class="part">পঞ্চম ভাগ · নিজের মডেল</li>
+<li><a data-page="11-project" href="11-project.html"><b>১১</b><span>প্রজেক্ট: অঙ্ক চেনা</span></a></li>
+<li><a data-page="12-tuning" href="12-tuning.html"><b>১২</b><span>টিউনিং</span></a></li>
+<li><a data-page="13-next" href="13-next.html"><b>১৩</b><span>এরপর কোথায়?</span></a></li>
+<li class="part deep">গভীরে যাও · বিস্তারিত শাখা</li>
+<li><a data-page="t-1-matrix" href="t-1-matrix.html"><b>◆</b><span>ভেক্টর ও ম্যাট্রিক্স</span></a></li>
+<li><a data-page="t-2-derivative" href="t-2-derivative.html"><b>◆</b><span>ডেরিভেটিভ ও চেইন রুল</span></a></li>
+<li><a data-page="t-3-probability" href="t-3-probability.html"><b>◆</b><span>সম্ভাবনা, exp ও log</span></a></li>
+<li><a data-page="t-4-network" href="t-4-network.html"><b>◆</b><span>নেটওয়ার্কের ভেতরে</span></a></li>
+<li><a data-page="t-5-optimizer" href="t-5-optimizer.html"><b>◆</b><span>অপ্টিমাইজার</span></a></li>
+<li><a data-page="t-6-cnn" href="t-6-cnn.html"><b>◆</b><span>CNN: ছবির নেটওয়ার্ক</span></a></li>
+<li><a data-page="t-7-transformer" href="t-7-transformer.html"><b>◆</b><span>ট্রান্সফর্মার ও LLM</span></a></li>
+<li><a data-page="t-8-tree" href="t-8-tree.html"><b>◆</b><span>ডিসিশন ট্রি ও ফরেস্ট</span></a></li>
+<li><a data-page="t-9-cluster" href="t-9-cluster.html"><b>◆</b><span>ক্লাস্টারিং</span></a></li>
+<li><a data-page="t-10-metrics" href="t-10-metrics.html"><b>◆</b><span>যাচাইয়ের মাপকাঠি</span></a></li>
+<li><a data-page="t-11-regularization" href="t-11-regularization.html"><b>◆</b><span>রেগুলারাইজেশন</span></a></li>
+<li><a data-page="t-12-rnn" href="t-12-rnn.html" aria-current="page"><b>◆</b><span>RNN ও LSTM</span></a></li>
+<li><a data-page="t-13-llm" href="t-13-llm.html"><b>◆</b><span>LLM কাজে লাগানো</span></a></li>
+<li><a data-page="t-14-ethics" href="t-14-ethics.html"><b>◆</b><span>দায়িত্বশীল AI</span></a></li></ol>
+<p class="side-links"><a href="../index.html">⌂ মূল পাতা</a><a href="../glossary.html">শব্দের মানে</a><a href="../story.html">রবার্টের বিজ্ঞানমেলা</a><a href="https://colab.research.google.com/github/anjananoup/LearnWithYou/blob/main/book/jabbar.ipynb">সব কোড Colab-এ</a></p></nav>
+<main><div class="kicker">গভীরে যাও · শাখা ১২</div><h1>RNN: ক্রম মনে রাখা নেটওয়ার্ক</h1><p class="subtitle">চলমান খাতা, সময় ধরে ব্যাকপ্রপ, হারানো ঢাল আর LSTM-এর দরজা</p><p class="backlinks">যুক্ত অধ্যায়: <a href="09-neural-network.html">অধ্যায় ৯: নিউরন থেকে নেটওয়ার্ক</a> · <a href="10-backprop.html">অধ্যায় ১০: ব্যাকপ্রপাগেশন</a> · <a href="13-next.html">অধ্যায় ১৩: এরপর কোথায়?</a></p><div class="box sum">
+<p><span class="t">এই পাতা কাদের জন্য</span></p>
+<p>নবম, দশম আর ত্রয়োদশ অধ্যায় পড়া থাকলে ভালো, আর <a href="t-4-network.html">নেটওয়ার্কের ভেতরে</a> পাতার "হারিয়ে যাওয়া ঢাল" মনে থাকলে আরও ভালো। শিখবে: যে ডেটায় <strong>ক্রম</strong> জরুরি, সেখানে নেটওয়ার্ক কীভাবে আগের কথা মনে রাখে, কেন সেই স্মৃতি ফিকে হয়, আর ভাষায় ট্রান্সফর্মার কেন জায়গা নিল। পড়তে লাগবে ২৫ মিনিট।</p>
+</div>
+<p>জব্বার মিয়া প্রতি সন্ধ্যায় খাতায় লেখেন, সেদিন এক মণ ফজলি কত টাকায় বিকোল। রানা জিজ্ঞেস করল, "চাচা, কাল দাম কত হবে?"</p>
+<p>"একটু বাড়বে। চার-পাঁচ দিন ধরে বাড়ছে, আর পরশু হাট।"</p>
+<p>"শুধু আজকের দাম দেখে বললে না?"</p>
+<p>"আজকের দাম একা কিছু বলে না। আগের কয়েক দিন কোন দিকে যাচ্ছিল, সেটা মাথায় আছে বলেই বলতে পারছি।"</p>
+<p>"আজকের বিষয় এটাই: এমন নেটওয়ার্ক, যার মাথায় আগের দিনগুলোর একটা সারাংশ থাকে।"</p>
+<h2 id="_1">১. ক্রমের ডেটা আর সাধারণ নেটওয়ার্কের সমস্যা</h2>
+<p>এতদিন আমাদের ডেটা ছিল আলাদা আলাদা জিনিস: একটা আম, একটা অঙ্কের ছবি। কোনটা আগে মাপা হলো, তাতে কিছু যায় আসে না। কিন্তু অনেক ডেটায় <strong>ক্রমটাই তথ্য</strong>। এমন ডেটাকে বলে <strong>সিকোয়েন্স</strong> <em>(Sequence)</em>:</p>
+<ul>
+<li><strong>প্রতিদিনের দাম:</strong> ৮০, ৯০, ১০০ মানে বাড়ছে, ১০০, ৯০, ৮০ মানে কমছে। একই তিনটা সংখ্যা, উল্টো খবর। সময় ধরে মাপা এমন সারিকে বলে <strong>টাইম সিরিজ</strong> <em>(Time Series)</em>।</li>
+<li><strong>বাক্য:</strong> "আম মিষ্টি, দাম বেশি না" আর "আম মিষ্টি না, দাম বেশি"। একই পাঁচটা শব্দ, শুধু "না" সরেছে, আর খুশি খদ্দের রাগী হয়ে গেল।</li>
+</ul>
+<p>আর ক্রমের ডেটার দৈর্ঘ্য এক না: একটা মেসেজ তিন শব্দের, আরেকটা তিরিশ।</p>
+<p>নবম অধ্যায়ের নেটওয়ার্ক নেয় নির্দিষ্ট মাপের ইনপুট। ক্রমের ডেটা খাওয়াতে তিনটা সহজ বুদ্ধি আসে, তিনটাতেই গোলমাল:</p>
+<ol>
+<li>
+<p><strong>সব মিলিয়ে গড় বা যোগ করো।</strong> বাড়তি আর কমতি সপ্তাহ, দুটোরই গড় ৯০। ওপরের দুই বাক্যের শব্দের এমবেডিং যোগ করলে হুবহু একই যোগফল, কারণ যোগে আগে-পরে নেই। একে বলে <strong>শব্দের থলি</strong> <em>(Bag of Words)</em>: থলিতে কী আছে জানা যায়, কোনটা আগে ছিল জানা যায় না।</p>
+</li>
+<li>
+<p><strong>শুধু শেষ দিনটা দাও।</strong> ৯০ শুনে মডেল জানে না দাম উঠছে নাকি নামছে।</p>
+</li>
+<li>
+<p><strong>শেষ সাত দিন সাতটা আলাদা ইনপুট করো।</strong> কিছুটা চলে, কিন্তু সাত দিনের আগের কিছু দেখে না, বাক্যের দৈর্ঘ্য তো ঠিকই নেই, আর প্রতিটা ঘরের আলাদা ওজন: "পরপর দুই দিন বাড়লে সাবধান" নিয়ম ঘর ১-২-এর জন্য শিখলে ঘর ৫-৬-এর জন্য আবার আলাদা শিখতে হয়।</p>
+</li>
+</ol>
+<p>জব্বার মিয়া এর কোনোটা করেন না। প্রতিদিন একই কাজ: আজকের দাম দেখেন, মাথার সারাংশটা একটু হালনাগাদ করেন। এক দিন চলুক বা এক বছর, নিয়ম একটাই।</p>
+<h2 id="_2">২. লুকানো অবস্থা: চলমান খাতা</h2>
+<p>ধরো জব্বার মিয়ার একটা খাতায় মাত্র এক লাইনের জায়গা। প্রতি সন্ধ্যায় তিনি আগের লাইন পড়েন, আজকের দাম দেখেন, দুটো মিলিয়ে লাইনটা নতুন করে লেখেন: "দাম বাড়তির দিকে, বেশ জোরে।" পুরো ইতিহাসের জায়গা নেই, শুধু যা জরুরি তার চাপা সারাংশ।</p>
+<p><strong>রিকারেন্ট নিউরাল নেটওয়ার্ক</strong> <em>(Recurrent Neural Network, RNN)</em> ঠিক এই খাতা রাখে। খাতার লাইনটা কয়েকটা সংখ্যার একটা ভেক্টর, নাম <strong>হিডেন স্টেট</strong> <em>(Hidden State)</em>, লেখা হয় <strong>h</strong>। "রিকারেন্ট" মানে ঘুরে আসা: প্রতিটা ধাপে নেটওয়ার্কের আগের আউটপুট আবার তার ইনপুটে ফেরে।</p>
+<div class="box math">
+<p><span class="t">RNN-এর এক ধাপ</span></p>
+<p>প্রতিটা সময়ের ধাপ t-তে (দিন ১, দিন ২, …):</p>
+<p><strong>hₜ = tanh(Wx · xₜ + Wh · hₜ₋₁ + b)</strong></p>
+<ul>
+<li><strong>xₜ</strong>: আজকের ইনপুট (আজকের দাম, বা আজকের শব্দের এমবেডিং)।</li>
+<li><strong>hₜ₋₁</strong>: গতকালের খাতা। শুরুতে খাতা ফাঁকা, h₀ = ০।</li>
+<li><strong>Wx</strong>, <strong>Wh</strong>: আজকের খবর আর গতকালের খাতাকে কতটা গুরুত্ব দেবে। <strong>b</strong>: বায়াস।</li>
+<li><strong>tanh</strong>: <a href="t-4-network.html">নেটওয়ার্কের ভেতরে</a> পাতার অ্যাক্টিভেশন। ফল −১ থেকে ১-এর মধ্যে রাখে, যেন যতদিনই চলুক খাতার সংখ্যা ফুলে না ওঠে।</li>
+</ul>
+<p>আন্দাজ লাগলে খাতা থেকে পড়ো: <strong>ŷₜ = Wy · hₜ + c</strong>। আসল মডেলে h একটা ভেক্টর (ধরো ১৬টা সংখ্যা), তখন Wx আর Wh ম্যাট্রিক্স।</p>
+</div>
+<p>সবচেয়ে জরুরি কথা: <strong>প্রতিটা দিনে একই Wx, Wh, b।</strong> নিয়ম একটাই, প্রতিদিন খাটে। তাই সিকোয়েন্স যত লম্বাই হোক, প্যারামিটার বাড়ে না। একে বলে <strong>ওজন ভাগাভাগি</strong> <em>(Weight Sharing)</em>। <a href="t-6-cnn.html">CNN শাখায়</a> একই জানালা ছবির সব জায়গায় সরত, এখানে একই নিয়ম সময়ের সব ধাপে চলে।</p>
+<h3 id="_3">হাতে তিন দিন</h3>
+<p>সবচেয়ে ছোট RNN, খাতায় একটাই সংখ্যা। ওজন গল্পের জন্য বানানো: <strong>Wx = ০.৫, Wh = ০.৮, b = ০</strong>। ইনপুট x: ১ মানে "আজ দাম বাড়ল", ০ মানে "স্থির"। তিন দিনের খবর <strong>x = [১, ১, ০]</strong>।</p>
+<p><strong>দিন ১:</strong> z₁ = ০.৫ × ১ + ০.৮ × ০ = ০.৫। h₁ = tanh(০.৫) ≈ <strong>০.৪৬২</strong>।</p>
+<p><strong>দিন ২:</strong> z₂ = ০.৫ × ১ + ০.৮ × ০.৪৬২ = ০.৫ + ০.৩৭০ = ০.৮৭০। h₂ = tanh(০.৮৭০) ≈ <strong>০.৭০১</strong>। পরপর দুই দিন বাড়ায় খাতার সংখ্যা বড় হলো।</p>
+<p><strong>দিন ৩:</strong> z₃ = ০.৫ × ০ + ০.৮ × ০.৭০১ = ০.৫৬১। h₃ = tanh(০.৫৬১) ≈ <strong>০.৫০৯</strong>। আজকের খবর শূন্য, তবু খাতা শূন্য হয়নি: আগের বাড়তির স্মৃতি আছে, একটু ফিকে হয়ে।</p>
+<figure>
+<svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="14">
+<defs><marker id="ar12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f2d2b"/></marker></defs>
+<text x="30" y="125" text-anchor="middle" fill="#5b6b67">h₀ = ০</text>
+<line x1="58" y1="120" x2="98" y2="120" stroke="#1f2d2b" stroke-width="1.5" marker-end="url(#ar12)"/>
+<g fill="#fff" stroke="#0f6b5c" stroke-width="2"><rect x="100" y="92" width="100" height="56" rx="10"/><rect x="280" y="92" width="100" height="56" rx="10"/><rect x="460" y="92" width="100" height="56" rx="10"/></g>
+<g text-anchor="middle" fill="#0f6b5c" font-weight="700"><text x="150" y="116">tanh</text><text x="330" y="116">tanh</text><text x="510" y="116">tanh</text></g>
+<g text-anchor="middle" fill="#5b6b67" font-size="12"><text x="150" y="137">দিন ১</text><text x="330" y="137">দিন ২</text><text x="510" y="137">দিন ৩</text></g>
+<g stroke="#1f2d2b" stroke-width="1.5"><line x1="200" y1="120" x2="278" y2="120" marker-end="url(#ar12)"/><line x1="380" y1="120" x2="458" y2="120" marker-end="url(#ar12)"/></g>
+<g text-anchor="middle" fill="#7b5cc4" font-size="12"><text x="240" y="112">Wh = ০.৮</text><text x="420" y="112">Wh = ০.৮</text></g>
+<g stroke="#c0561f" stroke-width="1.5"><line x1="150" y1="200" x2="150" y2="150" marker-end="url(#ar12)"/><line x1="330" y1="200" x2="330" y2="150" marker-end="url(#ar12)"/><line x1="510" y1="200" x2="510" y2="150" marker-end="url(#ar12)"/></g>
+<g text-anchor="middle" fill="#c0561f"><text x="150" y="222">x₁ = ১</text><text x="330" y="222">x₂ = ১</text><text x="510" y="222">x₃ = ০</text></g>
+<g text-anchor="middle" fill="#c0561f" font-size="12"><text x="185" y="180">Wx = ০.৫</text><text x="365" y="180">Wx = ০.৫</text><text x="545" y="180">Wx = ০.৫</text></g>
+<g stroke="#0f6b5c" stroke-width="1.5"><line x1="150" y1="90" x2="150" y2="52" marker-end="url(#ar12)"/><line x1="330" y1="90" x2="330" y2="52" marker-end="url(#ar12)"/><line x1="510" y1="90" x2="510" y2="52" marker-end="url(#ar12)"/></g>
+<g text-anchor="middle" fill="#1f2d2b" font-weight="700"><text x="150" y="40">h₁ = ০.৪৬২</text><text x="330" y="40">h₂ = ০.৭০১</text><text x="510" y="40">h₃ = ০.৫০৯</text></g>
+</svg>
+<figcaption>একই RNN তিন দিন ধরে "খুলে" আঁকা। তিনটা বাক্স আসলে একটাই বাক্স, একই ওজন দিয়ে। নিচ থেকে আজকের খবর ঢোকে, বাঁ থেকে গতকালের খাতা।</figcaption>
+</figure>
+
+<p>এবার একই খবর উল্টো ক্রমে: <strong>x = [০, ১, ১]</strong>। হিসাব করলে h = ০, ০.৪৬২, ০.৭০১। শেষ খাতা <strong>০.৭০১</strong>, আগের বার ছিল <strong>০.৫০৯</strong>। দুই ক্ষেত্রেই খবরের যোগফল ২, গড় করলে কোনো পার্থক্য পেতাম না। কিন্তু খাতা বলছে "বাড়তি এখনই চলছে" বনাম "বাড়তি ছিল, থেমেছে"। <strong>ক্রম ধরা পড়ল।</strong></p>
+<pre><code class="language-python">import numpy as np
+
+Wx, Wh, b = 0.5, 0.8, 0.0
+
+def run(xs):
+    h = 0.0                                   # শুরুতে খাতা ফাঁকা
+    for x in xs:
+        h = np.tanh(Wx * x + Wh * h + b)      # একই নিয়ম, প্রতিদিন
+        print(round(float(h), 3), end=&quot;  &quot;)
+    print()
+
+run([1, 1, 0])
+run([0, 1, 1])
+</code></pre>
+<pre><code class="language-text">0.462  0.701  0.509  
+0.0  0.462  0.701  
+</code></pre>
+<div class="box think">
+<p><span class="t">নিজে করো</span></p>
+<p>একই ওজনে খবর <strong>x = [১, ০, ০]</strong>: প্রথম দিন দাম বাড়ল, তারপর দুই দিন স্থির। হাতে h₁, h₂, h₃ বের করো। স্মৃতির কী হচ্ছে?</p>
+<details>
+<summary>উত্তর দেখো</summary>
+<p>h₁ = tanh(০.৫) ≈ ০.৪৬২। h₂ = tanh(০.৮ × ০.৪৬২) = tanh(০.৩৭০) ≈ ০.৩৫৪। h₃ = tanh(০.৮ × ০.৩৫৪) = tanh(০.২৮৩) ≈ ০.২৭৬।</p>
+<p>নতুন খবর না এলে খাতা প্রতিদিন মোটামুটি ০.৮ গুণ (tanh-এর চাপে আরও একটু) ছোট হয়। প্রথম দিনের খবর ধীরে ধীরে মুছে যাচ্ছে। এই ফিকে হওয়া একটু পরে ব্যাকপ্রপাগেশনে আরও বড় সমস্যা হয়ে ফিরবে।</p>
+</details>
+</div>
+<h2 id="_4">৩. সময়ে খুলে দেখা আর সময় ধরে ব্যাকপ্রপ</h2>
+<p>ওপরের ছবিতে RNN-কে তিন দিন ধরে খুলে আঁকা দেখতে তিন স্তরের সাধারণ নেটওয়ার্কের মতো, শুধু সব স্তরে একই ওজন। একে বলে <strong>আনরোলিং</strong> <em>(Unrolling)</em>। সিকোয়েন্স ১০০ দিনের হলে খোলা নেটওয়ার্ক ১০০ স্তর গভীর।</p>
+<p>শেখানো হয় দশম অধ্যায়ের ব্যাকপ্রপাগেশন দিয়েই, এই খোলা নেটওয়ার্কের ওপর। নাম <strong>ব্যাকপ্রপাগেশন থ্রু টাইম</strong> <em>(Backpropagation Through Time, BPTT)</em>:</p>
+<ol>
+<li><strong>সামনে:</strong> দিন ১ থেকে শেষ দিন পর্যন্ত খাতা হালনাগাদ করো, প্রতিটা h মনে রাখো। শেষে আন্দাজ আর লস।</li>
+<li><strong>পেছনে:</strong> দোষের খবর শেষ দিনের খাতা থেকে Wh আর tanh-এর ঢাল পেরিয়ে আগের দিনে যায়, তারপর তার আগের দিনে, দিন ১ পর্যন্ত।</li>
+<li><strong>যোগ:</strong> Wh একটাই, কিন্তু প্রতিদিন ব্যবহার হয়েছে। তাই প্রতিটা দিন থেকে আসা Wh-এর ঢাল <strong>যোগ</strong> করে মোট ঢাল। দশম অধ্যায়ের "পথ যোগ করো" নিয়মটাই।</li>
+<li>মোট ঢাল দিয়ে একবার গ্রেডিয়েন্ট ডিসেন্ট।</li>
+</ol>
+<p>হাতের উদাহরণে মেপে দেখি, দিন ৩-এর খাতা দিন ১-এর ওপর কতটা নির্ভর করে। চেইন রুলে প্রতিটা দিন পেরোতে খবর গুণ হয় <strong>Wh × tanh-এর ঢাল</strong> দিয়ে, আর tanh-এর ঢাল 1 − h²:</p>
+<ul>
+<li>দিন ৩ → ২: ০.৮ × (১ − ০.৫০৯²) = ০.৮ × ০.৭৪১ ≈ <strong>০.৫৯৩</strong></li>
+<li>দিন ২ → ১: ০.৮ × (১ − ০.৭০১²) = ০.৮ × ০.৫০৯ ≈ <strong>০.৪০৭</strong></li>
+<li>মোট: ০.৫৯৩ × ০.৪০৭ ≈ <strong>০.২৪১</strong></li>
+</ul>
+<p>মাত্র দুই দিন পেছনে যেতেই খবর চার ভাগের এক ভাগ। এবার ভাবো বিশ দিন।</p>
+<h2 id="_5">৪. হারিয়ে যাওয়া আর বিস্ফোরিত ঢাল</h2>
+<p>প্রতি ধাপে গুণকটা মোটামুটি একই থাকলে বিশ ধাপ পরে খবর হয় গুণক<sup>২০</sup>:</p>
+<table>
+<thead>
+<tr>
+<th>ধাপ পেছনে</th>
+<th>গুণক ০.৫</th>
+<th>গুণক ১.৫</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>৫</td>
+<td>০.০৩১</td>
+<td>৭.৬</td>
+</tr>
+<tr>
+<td>১০</td>
+<td>০.০০০৯৮</td>
+<td>৫৭.৭</td>
+</tr>
+<tr>
+<td>২০</td>
+<td>০.০০০০০০৯৫</td>
+<td>৩,৩২৫</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">for k in [5, 10, 20]:
+    print(k, &quot;ধাপ:&quot;, 0.5 ** k, round(1.5 ** k, 2))
+</code></pre>
+<pre><code class="language-text">5 ধাপ: 0.03125 7.59
+10 ধাপ: 0.0009765625 57.67
+20 ধাপ: 9.5367431640625e-07 3325.26
+</code></pre>
+<p>(<code>9.5367431640625e-07</code> মানে ৯.৫৪ × ১০⁻⁷, প্রায় দশ লাখ ভাগের এক ভাগ।)</p>
+<ul>
+<li><strong>গুণক ১-এর কম:</strong> বিশ দিন আগের দিনটা প্রায় কোনো খবরই পায় না, তাই মডেল শিখতে পারে না যে সেদিনের ঘটনা আজ জরুরি ছিল। এটাই <strong>ভ্যানিশিং গ্রেডিয়েন্ট</strong> <em>(Vanishing Gradient)</em>। RNN-এ সমস্যাটা তীব্র, কারণ খোলা নেটওয়ার্কের গভীরতা সিকোয়েন্সের দৈর্ঘ্যের সমান, আর প্রতি ধাপে <strong>একই</strong> Wh দিয়ে গুণ।</li>
+<li><strong>গুণক ১-এর বেশি:</strong> খবর তিন হাজার গুণ ফুলে ওঠে, ওজনে বিশাল লাফ, লস <code>nan</code>। এটা <strong>এক্সপ্লোডিং গ্রেডিয়েন্ট</strong> <em>(Exploding Gradient)</em>, <a href="t-3-probability.html">সম্ভাবনা</a> পাতার চক্রবৃদ্ধি সুদের মতো।</li>
+</ul>
+<p>জব্বার মিয়া মাথা নাড়লেন। "তোমার যন্ত্র ক'দিনেই ভোলে। অথচ রহিম গত মৌসুমে কী বাকি রেখেছিল, আমার মনে থাকে। ব্যবসায় ওটাই আসল।"</p>
+<p>ভাষায়ও তাই: "রহিম চাচা গত মৌসুমে চল্লিশ ঝুড়ি ফজলি নিয়ে অর্ধেক টাকা দিয়েছিলেন, বলেছিলেন বাকিটা ঈদের পরে দেবেন; এবার এলে আগে ……"। ফাঁকা জায়গার উত্তর ("পাওনা চাইতে হবে") নির্ভর করে অনেক শব্দ আগের কথার ওপর। সাধারণ RNN-এর খবর অতদূর পৌঁছায় না।</p>
+<div class="box warn">
+<p><span class="t">সাধারণ ভুল: বিস্ফোরণ না সামলানো</span></p>
+<p>RNN শেখাতে গিয়ে লস হঠাৎ <code>nan</code> হলে আগে এক্সপ্লোডিং গ্রেডিয়েন্ট সন্দেহ করো। প্রতিকার <strong>গ্রেডিয়েন্ট ক্লিপিং</strong> <em>(Gradient Clipping)</em>: ঢালের মোট মাপ একটা সীমার (ধরো ১) বেশি হলে পুরো ঢাল ছোট করে সীমায় নামাও, দিক একই থাকে। PyTorch-এ <code>loss.backward()</code> আর <code>opt.step()</code>-এর মাঝে এক লাইন: <code>torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)</code>।</p>
+<p>কিন্তু ক্লিপিং হারানো ঢাল ফেরায় না: ছোট জিনিস ছেঁটে লাভ নেই। তার জন্য নকশাই বদলাতে হয়।</p>
+</div>
+<h2 id="lstm-gru">৫. LSTM আর GRU: দরজাওয়ালা খাতা</h2>
+<p>সাধারণ RNN প্রতিদিন পুরো খাতা নতুন করে লেখে: পুরোনো লাইন Wh দিয়ে গুণ, তারপর tanh-এ চাপ। খবর টিকে থাকার সোজা রাস্তা নেই।</p>
+<p>জব্বার মিয়ার আসল খাতা এমন না। রহিমের বাকি পাতা থেকে পাতায় অপরিবর্তিত চলে যায়, যতদিন না শোধ হয়। প্রতিদিন তিনি শুধু তিনটা সিদ্ধান্ত নেন:</p>
+<table>
+<thead>
+<tr>
+<th>দরজা</th>
+<th>প্রশ্ন</th>
+<th>জব্বার মিয়ার খাতায়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ভুলে যাওয়ার দরজা</strong> <em>(Forget Gate)</em></td>
+<td>পুরোনো কোন লেখা মুছব?</td>
+<td>রহিম শোধ করলে বাকির লাইন কাটো</td>
+</tr>
+<tr>
+<td><strong>লেখার দরজা</strong> <em>(Input Gate)</em></td>
+<td>আজকের কোন খবর লিখব?</td>
+<td>নতুন বাকি হলে লিখে রাখো</td>
+</tr>
+<tr>
+<td><strong>দেখানোর দরজা</strong> <em>(Output Gate)</em></td>
+<td>এখন খাতার কোন অংশ লাগবে?</td>
+<td>দাম ঠিক করতে বাকির হিসাব লাগে না</td>
+</tr>
+</tbody>
+</table>
+<p>এই নকশার নাম <strong>LSTM</strong> <em>(Long Short-Term Memory)</em>, ১৯৯০-এর দশকের শেষে প্রস্তাব করা, ঠিক হারানো ঢাল সারাতে। প্রতিটা দরজা একটা ছোট সিগময়েড স্তর: আজকের ইনপুট আর গতকালের h দেখে ০ (বন্ধ) থেকে ১ (খোলা) একটা সংখ্যা দেয়, আর খাতার সংখ্যাকে তা দিয়ে গুণ করা হয়। হালনাগাদ কথায়:</p>
+<blockquote>
+<p><strong>নতুন খাতা = ভোলার দরজা × পুরোনো খাতা + লেখার দরজা × আজকের নতুন তথ্য</strong></p>
+</blockquote>
+<p>পুরোনো খাতা এখানে Wh দিয়ে গুণ হয়ে tanh-এ চাপা পড়ছে না, শুধু দরজার মান দিয়ে গুণ, তারপর <strong>যোগ</strong>। ভোলার দরজা ১-এর কাছে থাকতে শিখলে (ধরো ০.৯৫), দোষের খবরও পেছনে যেতে প্রতিদিন মোটামুটি ০.৯৫ দিয়ে গুণ হয়: বিশ দিনে ০.৯৫<sup>২০</sup> ≈ <strong>০.৩৬</strong>, দশ লাখ ভাগের এক ভাগ না। <a href="t-4-network.html">নেটওয়ার্কের ভেতরে</a> পাতার রেসিডুয়াল সংযোগের মতো, খবরের জন্য একটা এক্সপ্রেসওয়ে। আর কখন মনে রাখবে, কখন ভুলবে, সেটাও কেউ বলে দেয় না: দরজার ওজনও ব্যাকপ্রপাগেশনে শেখে।</p>
+<p><strong>GRU</strong> <em>(Gated Recurrent Unit)</em> LSTM-এর হালকা সংস্করণ, ২০১০-এর দশকে এসেছে। দরজা দুটো: একটা ঠিক করে পুরোনো খাতা কতটা রাখবে আর নতুন কতটা নেবে, আরেকটা ঠিক করে নতুন তথ্য বানাতে পুরোনো খাতার কতটা দেখবে। প্যারামিটার কম, অনেক কাজে LSTM-এর কাছাকাছি ফল। PyTorch-এ তিনটাই তৈরি: <code>nn.RNN</code>, <code>nn.LSTM</code>, <code>nn.GRU</code>।</p>
+<h2 id="-">৬. হাতে-কলমে: পরের দিনের দাম আন্দাজ</h2>
+<p>আসল দামের খাতা হাতে নেই, তাই সপ্তম অধ্যায়ের মতো নমুনা ডেটা বানাই (সংখ্যাগুলো গল্পের): ৩০০ দিনের দাম, তাতে একটা মাসিক ঢেউ (৩০ দিনে), একটা সাপ্তাহিক হাটের ঢেউ (৭ দিনে), আর একটু এলোমেলো গোলমাল।</p>
+<pre><code class="language-python">import torch
+from torch import nn
+
+rng = np.random.default_rng(0)
+t = np.arange(300)                                   # ৩০০ দিন
+price = (100 + 15 * np.sin(2 * np.pi * t / 30)       # মাসিক ঢেউ
+             + 5 * np.sin(2 * np.pi * t / 7)         # সাপ্তাহিক হাটের ঢেউ
+             + rng.normal(0, 2, 300))                # এলোমেলো গোলমাল
+print(price[:7].round(1))
+
+L = 14                                               # পেছনের ১৪ দিন দেখে
+mu, sd = price[:200].mean(), price[:200].std()
+s = (price - mu) / sd                                # নরমালাইজ
+X = np.stack([s[i:i + L] for i in range(len(s) - L)])
+y = s[L:]                                            # পরের দিনের দাম
+Xt = torch.tensor(X, dtype=torch.float32).unsqueeze(-1)   # (নমুনা, দিন, ১)
+yt = torch.tensor(y, dtype=torch.float32).unsqueeze(-1)
+n_tr = 200 - L                                       # প্রথম ২০০ দিন শেখার
+Xtr, ytr, Xte, yte = Xt[:n_tr], yt[:n_tr], Xt[n_tr:], yt[n_tr:]
+print(Xtr.shape, Xte.shape)
+</code></pre>
+<pre><code class="language-text">[100.3 106.8 112.3 111.2 107.9 108.8 113. ]
+torch.Size([186, 14, 1]) torch.Size([100, 14, 1])
+</code></pre>
+<p>প্রতিটা নমুনা পরপর ১৪ দিনের দাম, উত্তর ১৫তম দিনের দাম। আকার <code>(নমুনা, দিন, ১)</code>: প্রতিদিন ইনপুট একটা সংখ্যা (বাক্য হলে শেষের ১-এর জায়গায় এমবেডিংয়ের মাপ)। নরমালাইজের গড় আর প্রমিত বিচ্যুতি নিয়েছি <strong>শুধু প্রথম ২০০ দিন থেকে</strong>। প্রথম ২০০ দিন (১৮৬টা নমুনা) শেখার, শেষ ১০০ দিন পরীক্ষার।</p>
+<div class="box warn">
+<p><span class="t">সাধারণ ভুল: সময়ের ডেটা এলোমেলো করে ভাগ করা</span></p>
+<p><a href="08-overfitting.html">অষ্টম অধ্যায়ে</a> ডেটা এলোমেলো করে তিন খামে ভাগ করেছিলাম। টাইম সিরিজে তা করলে পরীক্ষার একটা দিনের ঠিক আগের আর পরের দিন শেখার খামে চলে যায়। মডেল কার্যত ভবিষ্যৎ দেখে ফেলে, পরীক্ষার ফল আসলের চেয়ে ভালো দেখায়: অষ্টম অধ্যায়ের <strong>ডেটা লিকেজ</strong>, নতুন চেহারায়। জব্বার মিয়া তো কালকের দাম জেনে আজ আন্দাজ করবেন না। তাই সময়ের ডেটা সব সময় <strong>সময় ধরে</strong> ভাগ করো: আগের অংশে শেখো, পরের অংশে পরীক্ষা।</p>
+</div>
+<p>মডেল: একটা <code>nn.RNN</code> (খাতায় ১৬টা সংখ্যা), তারপর শেষ দিনের খাতা থেকে একটা <code>nn.Linear</code> আন্দাজ দেয়।</p>
+<pre><code class="language-python">class PriceRNN(nn.Module):
+    def __init__(self, hidden=16):
+        super().__init__()
+        self.rnn = nn.RNN(input_size=1, hidden_size=hidden, batch_first=True)
+        self.out = nn.Linear(hidden, 1)
+
+    def forward(self, x):
+        hs, _ = self.rnn(x)              # hs: প্রতিটা দিনের খাতা
+        return self.out(hs[:, -1])       # শেষ দিনের খাতা থেকে আন্দাজ
+
+torch.manual_seed(0)
+model = PriceRNN()
+opt = torch.optim.Adam(model.parameters(), lr=0.01)
+loss_fn = nn.MSELoss()
+
+for epoch in range(301):
+    loss = loss_fn(model(Xtr), ytr)
+    opt.zero_grad()
+    loss.backward()                      # সময় ধরে ব্যাকপ্রপ, নিজে নিজে
+    opt.step()
+    if epoch % 50 == 0:
+        print(epoch, round(loss.item(), 4))
+</code></pre>
+<pre><code class="language-text">0 1.2436
+50 0.1286
+100 0.0509
+150 0.0346
+200 0.0304
+250 0.0276
+300 0.0246
+</code></pre>
+<ul>
+<li><code>nn.RNN</code> ভেতরে আমাদের হাতের সূত্রটাই চালায়, ১৪ দিন ধরে। <code>batch_first=True</code> মানে ইনপুটের প্রথম মাত্রা নমুনা, দ্বিতীয় মাত্রা দিন।</li>
+<li>প্যারামিটার: Wx-এ ১৬, Wh-এ ১৬ × ১৬ = ২৫৬, বায়াস ১৬ + ১৬ = ৩২ (PyTorch দুটো বায়াস রাখে), মোট ৩০৪। ১৪ দিন দেখুক বা ১৪০০ দিন, সংখ্যা একই।</li>
+<li><code>loss.backward()</code> খোলা নেটওয়ার্কের ওপর পুরো BPTT করে দেয়, ত্রয়োদশ অধ্যায়ের অটোগ্রাড। লস MSE, নরমালাইজ করা দামে, ১.২৪ থেকে ০.০২৫-এ নামল। অপ্টিমাইজার <a href="t-5-optimizer.html">Adam</a>।</li>
+</ul>
+<p>এবার পরীক্ষার ১০০ দিন। তুলনার জন্য সবচেয়ে সরল নিয়মও রাখি: "কালকের দাম = আজকের দাম"।</p>
+<pre><code class="language-python">with torch.no_grad():
+    pred = model(Xte).squeeze().numpy() * sd + mu    # টাকায় ফেরত
+true = price[200:]
+naive = price[199:299]                               # &quot;কাল = আজ&quot;
+
+def rmse(a, b):
+    return round(float(np.sqrt(np.mean((a - b) ** 2))), 2)
+
+print(&quot;RNN-এর গড় ভুল:&quot;, rmse(pred, true), &quot;টাকা&quot;)
+print(&quot;'কাল = আজ' নিয়মের ভুল:&quot;, rmse(naive, true), &quot;টাকা&quot;)
+print(&quot;আসল :&quot;, true[:5].round(1))
+print(&quot;আন্দাজ:&quot;, pred[:5].round(1))
+</code></pre>
+<pre><code class="language-text">RNN-এর গড় ভুল: 2.76 টাকা
+'কাল = আজ' নিয়মের ভুল: 5.14 টাকা
+আসল : [83.5 79.6 78.  86.5 91.3]
+আন্দাজ: [87.1 82.2 80.7 83.1 89.7]
+</code></pre>
+<p>"গড় ভুল" মানে চতুর্থ অধ্যায়ের <strong>RMSE</strong>, টাকায়। RNN ভুল করছে প্রায় <strong>২.৭৬ টাকা</strong>, সরল নিয়ম <strong>৫.১৪</strong>, প্রায় দ্বিগুণ। ডেটায় আমরা নিজেরাই ২ টাকার এলোমেলো গোলমাল ঢুকিয়েছি, যা কোনো মডেল আগে থেকে জানতে পারে না, তাই ২-এর কাছে নামা মানেই বেশ ভালো। (শেখার দিনগুলোতে ভুল √০.০২৪৬ × ১১.০৪ ≈ ১.৭ টাকা, যেখানে ১১.০৪ হলো <code>sd</code>। গোলমালের চেয়েও কম, মানে একটু মুখস্থও করেছে।)</p>
+<figure>
+<svg viewBox="0 0 600 270" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans Bengali, sans-serif" font-size="12">
+<rect x="10" y="10" width="580" height="250" rx="14" fill="#fff" stroke="#e2ddd0"/>
+<g stroke="#e2ddd0" stroke-width="1"><line x1="50" y1="196.7" x2="580" y2="196.7"/><line x1="50" y1="130" x2="580" y2="130"/><line x1="50" y1="63.3" x2="580" y2="63.3"/></g>
+<g fill="#5b6b67" font-size="11" text-anchor="end"><text x="45" y="200">৮০</text><text x="45" y="134">১০০</text><text x="45" y="67">১২০</text></g>
+<g fill="#5b6b67" font-size="11" text-anchor="middle"><text x="50" y="250">দিন ২০০</text><text x="320" y="250">দিন ২৩০</text><text x="565" y="250">দিন ২৫৯</text></g>
+<polyline points="50,185 59,198 68,203 77,175 86,159 95,160 104,159 113,175 122,170 131,144 140,129 149,91 158,99 167,90 176,101 185,99 194,96 203,84 212,73 221,46 230,80 239,114 248,121 257,118 266,123 275,108 284,117 293,144 302,170 311,190 319,191 328,187 337,159 346,153 355,179 364,188 373,195 382,179 391,171 400,135 409,105 418,115 427,111 436,120 445,94 454,85 463,72 472,47 481,75 490,98 499,102 508,106 517,94 526,103 535,98 544,117 553,152 562,165 571,178 580,152" fill="none" stroke="#1f2d2b" stroke-width="1.8"/>
+<polyline points="50,173 59,189 68,194 77,186 86,164 95,148 104,156 113,167 122,162 131,148 140,120 149,98 158,93 167,102 176,106 185,101 194,90 203,82 212,73 221,75 230,76 239,95 248,124 257,121 266,115 275,114 284,116 293,135 302,167 311,188 319,187 328,173 337,165 346,161 355,167 364,185 373,196 382,185 391,159 400,135 409,125 418,114 427,119 436,120 445,107 454,88 463,72 472,63 481,69 490,94 499,115 508,96 517,96 526,97 535,102 544,116 553,143 562,165 571,170 580,164" fill="none" stroke="#c0561f" stroke-width="2.2" stroke-dasharray="6 3"/>
+<line x1="70" y1="30" x2="100" y2="30" stroke="#1f2d2b" stroke-width="1.8"/><text x="106" y="34" fill="#1f2d2b">আসল দাম (টাকা)</text>
+<line x1="230" y1="30" x2="260" y2="30" stroke="#c0561f" stroke-width="2.2" stroke-dasharray="6 3"/><text x="266" y="34" fill="#c0561f">RNN-এর আগের দিনে করা আন্দাজ</text>
+</svg>
+<figcaption>পরীক্ষার প্রথম ৬০ দিন, কোডের আসল সংখ্যা থেকে আঁকা। RNN মাসিক বড় ঢেউ আর সাপ্তাহিক ছোট ঢেউ দুটোই ধরেছে, এলোমেলো ঝাঁকুনি ধরেনি (পারার কথাও না)।</figcaption>
+</figure>
+
+<p>মডেল কি সত্যিই ক্রম ব্যবহার করছে? প্রতিটা নমুনার ১৪ দিনের ক্রম এলোমেলো করে দেখি:</p>
+<pre><code class="language-python">torch.manual_seed(1)
+shuffled = Xte[:, torch.randperm(L)]                 # ১৪ দিনের ক্রম এলোমেলো
+with torch.no_grad():
+    pred_sh = model(shuffled).squeeze().numpy() * sd + mu
+print(&quot;ক্রম এলোমেলো করলে ভুল:&quot;, rmse(pred_sh, true), &quot;টাকা&quot;)
+</code></pre>
+<pre><code class="language-text">ক্রম এলোমেলো করলে ভুল: 6.73 টাকা
+</code></pre>
+<p>একই ১৪টা দাম, শুধু আগে-পরে বদল, আর ভুল ২.৭৬ থেকে ৬.৭৩, "কাল = আজ"-এর চেয়েও খারাপ। খাতা ক্রমের ওপরই দাঁড়িয়ে।</p>
+<div class="box think">
+<p><span class="t">নিজে করো</span></p>
+<ol>
+<li>
+<p>ক্লাসে <code>nn.RNN</code> বদলে <code>nn.GRU</code>, তারপর <code>nn.LSTM</code> লেখো, শেখার আর পরীক্ষার কোড আবার চালাও। দরজাওয়ালা মডেল কি অনেক ভালো করল?</p>
+</li>
+<li>
+<p><code>nn.RNN</code>-এ ফিরে ডেটার কোডে <code>L = 3</code> করো, পরের সব কোড আবার চালাও। ভুল কত? কেন?</p>
+</li>
+</ol>
+<details>
+<summary>উত্তর দেখো</summary>
+<ol>
+<li>
+<p>GRU-তে প্রায় ২.৯২, LSTM-এ প্রায় ২.৯৫ টাকা, RNN-এ ছিল ২.৭৬। ভালো করেনি। জানালা মাত্র ১৪ দিনের, এত কাছের দূরত্বে সাধারণ RNN-এর ঢাল খুব একটা হারায় না। দরজার আসল লাভ দূরের তথ্য মনে রাখায়, যেমন লম্বা বাক্যে। আর দরজায় প্যারামিটার বেশি, তাই এই ছোট ডেটায় একটু বেশি মুখস্থ করে (শেখার লস কম, পরীক্ষার ভুল বেশি)। বড় যন্ত্র সব সময় ভালো না।</p>
+</li>
+<li>
+<p>প্রায় ৪.৩৫ টাকা। "কাল = আজ"-এর (৫.১৪) চেয়ে ভালো, ১৪ দিনের চেয়ে অনেক খারাপ: তিন দিনে সাপ্তাহিক হাটের পুরো ঢেউটাই চোখে পড়ে না। (<code>L = 7</code> আর <code>L = 28</code>-এ প্রায় ৪.০৮ আর ২.৬০।)</p>
+</li>
+</ol>
+</details>
+</div>
+<h2 id="rnn-">৭. ট্রান্সফর্মার কেন RNN-কে সরিয়ে দিল</h2>
+<p>২০১০-এর দশকে অনুবাদ, কথা চেনা, লেখা তৈরির মতো কাজে LSTM আর GRU ছিল প্রধান হাতিয়ার। তারপর <a href="t-7-transformer.html">ট্রান্সফর্মার</a> এসে ভাষায় প্রায় সব জায়গা নিয়ে নিল। কারণ তিনটা, আর তিনটাই এই পাতা থেকে বোঝা যায়:</p>
+<ul>
+<li><strong>লাইনে দাঁড়ানো:</strong> RNN-এ দিন ৫-এর খাতা লিখতে দিন ৪-এর খাতা লাগে। হাজার শব্দে হাজার ধাপ, একটার পর একটা, আর GPU-র হাজারটা হাত বসে থাকে। ট্রান্সফর্মার শেখার সময় সব শব্দ <strong>একসঙ্গে</strong> দেখে, তাই অনেক বেশি লেখা থেকে শেখা যায়।</li>
+<li><strong>দূরের খবর:</strong> RNN-এ প্রথম শব্দের খবর প্রতিটা ধাপ পেরিয়ে ফিকে হতে হতে আসে। LSTM তা কমায়, পুরো দূর করে না। অ্যাটেনশনে যেকোনো দুটো শব্দ <strong>এক ধাপে</strong> একে অপরকে দেখে, মাঝে যত শব্দই থাকুক।</li>
+<li><strong>ছোট খাতা:</strong> RNN-এর পুরো অতীত চাপতে হয় নির্দিষ্ট মাপের h-এ (আমাদের ১৬টা সংখ্যা)। ট্রান্সফর্মার প্রতিটা আগের শব্দের ভেক্টর আলাদা রাখে।</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>RNN / LSTM</th>
+<th>ট্রান্সফর্মার</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>পড়ে</td>
+<td>একটা একটা করে</td>
+<td>শেখার সময় সব একসঙ্গে</td>
+</tr>
+<tr>
+<td>দূরের শব্দ</td>
+<td>অনেক ধাপ পেরিয়ে, ফিকে হয়ে</td>
+<td>এক ধাপে, অ্যাটেনশনে</td>
+</tr>
+<tr>
+<td>ক্রম জানে</td>
+<td>গঠন থেকেই</td>
+<td>অবস্থানের সংকেত যোগ করে</td>
+</tr>
+<tr>
+<td>প্রতি নতুন শব্দে খরচ</td>
+<td>ছোট, স্থির</td>
+<td>লেখা লম্বা হলে বাড়ে</td>
+</tr>
+</tbody>
+</table>
+<p>শেষ দুই সারি দেখো: সব দিকে ট্রান্সফর্মার জেতে না। RNN ক্রম জানে নিজের গঠন থেকেই, আর প্রতি নতুন ধাপে তার খরচ শুধু খাতা হালনাগাদ। তাই ছোট যন্ত্রে, চলতে থাকা সংকেতে, ছোট টাইম সিরিজে RNN-ধাঁচের মডেল এখনো কাজের, আর গবেষণায় "চলমান খাতা"র ধারণা নতুন রূপে ফিরেও আসছে।</p>
+<p>জব্বার মিয়া খাতা বন্ধ করে হাসলেন। "তাহলে আমি হলাম RNN: একটা একটা দিন দেখি, মাথায় সারাংশ রাখি। আর তোমার ট্রান্সফর্মার এমন মুনশি, যে পুরো খাতা মেলে ধরে যেকোনো পাতায় একসঙ্গে চোখ রাখে।"</p>
+<div class="box sum">
+<p><span class="t">সারকথা</span></p>
+<ul>
+<li><strong>সিকোয়েন্স</strong> ডেটায় (দাম, বাক্য) ক্রমটাই তথ্য, দৈর্ঘ্যও এক না। গড় বা <strong>শব্দের থলি</strong> ক্রম মুছে দেয়।</li>
+<li><strong>RNN</strong> চলমান খাতা রাখে: <strong>hₜ = tanh(Wx·xₜ + Wh·hₜ₋₁ + b)</strong>, প্রতি ধাপে <strong>একই</strong> ওজন। হাতের উদাহরণে [১, ১, ০] আর [০, ১, ১]-এর যোগফল এক, শেষ খাতা ০.৫০৯ বনাম ০.৭০১।</li>
+<li>সময়ে <strong>খুলে</strong> দেখলে RNN একটা গভীর নেটওয়ার্ক, শেখায় <strong>BPTT</strong>: পেছনে যাও, প্রতি ধাপের Wh-এর ঢাল যোগ করো।</li>
+<li>প্রতি ধাপে একই গুণক: ০.৫<sup>২০</sup> ≈ ০.০০০০০০৯৫ (<strong>হারানো ঢাল</strong>), ১.৫<sup>২০</sup> ≈ ৩,৩২৫ (<strong>বিস্ফোরিত ঢাল</strong>, সামলাও <strong>ক্লিপিং</strong> দিয়ে)।</li>
+<li><strong>LSTM</strong> আর <strong>GRU</strong> দরজা দিয়ে ঠিক করে কী ভুলবে, কী লিখবে, কী দেখাবে। গুণ-আর-যোগের খাতায় খবর অনেক দূর টেকে।</li>
+<li>ছোট <code>nn.RNN</code> পরের দিনের দামে ২.৭৬ টাকা ভুল করল, "কাল = আজ"-এর ৫.১৪-এর প্রায় অর্ধেক। সময়ের ডেটা ভাগ করো <strong>সময় ধরে</strong>।</li>
+<li>ভাষায় <strong>ট্রান্সফর্মার</strong> জিতল: সব শব্দ একসঙ্গে শেখে, দূরের শব্দ এক ধাপে দেখে, ছোট খাতায় সব চাপতে হয় না।</li>
+</ul>
+</div><div class="done-row"><button id="done-btn" data-slug="t-12-rnn" type="button">এই পাতা পড়া শেষ ✓</button></div><div class="pager"><a class="" href="t-11-regularization.html"><small>← আগে</small>রেগুলারাইজেশন</a><a class="next" href="t-13-llm.html"><small>পরে →</small>LLM কাজে লাগানো</a></div></main></div>
+<script>
+(function(){
+  var KEY='lwy-done';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function paint(){
+    var done=load();
+    document.querySelectorAll('[data-page]').forEach(function(a){
+      a.classList.toggle('done',done.indexOf(a.dataset.page)>=0)});
+    var b=document.getElementById('done-btn');
+    if(b){var on=done.indexOf(b.dataset.slug)>=0;
+      b.textContent=on?'✓ পড়া শেষ (আবার না-পড়া করতে চাপো)':'এই পাতা পড়া শেষ ✓';
+      b.classList.toggle('on',on)}
+    var bar=document.getElementById('prog-bar');
+    if(bar){var total=+bar.dataset.total,n=done.filter(function(s){return /^\d\d-/.test(s)}).length;
+      bar.style.width=Math.round(100*n/total)+'%';
+      document.getElementById('prog-text').textContent=(n+' / '+total).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})+' অধ্যায় শেষ';
+      var next=document.querySelector('[data-chapter]:not(.done)');
+      var go=document.getElementById('continue');
+      if(go&&next){go.href=next.getAttribute('href');go.querySelector('span').textContent=next.dataset.title;}
+      if(go&&!next){go.querySelector('span').textContent='সব অধ্যায় শেষ! এবার শাখাগুলো ঘুরে দেখো';go.href='#deep';}
+    }
+  }
+  var b=document.getElementById('done-btn');
+  if(b)b.onclick=function(){var d=load(),i=d.indexOf(b.dataset.slug);
+    if(i>=0)d.splice(i,1);else d.push(b.dataset.slug);save(d);paint();};
+  paint();
+  var side=document.querySelector('nav.side');
+  document.querySelectorAll('nav.side a').forEach(function(a){a.addEventListener('click',function(){side&&side.classList.remove('open')})});
+})();
+</script>
+</body></html>
